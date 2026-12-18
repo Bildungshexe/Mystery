@@ -1,0 +1,1519 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Turmuhr – Lernende</title>
+<style>*{box-sizing:border-box}
+html,body{margin:0}
+body{font:17px/1.45 system-ui,"Segoe UI",Arial,sans-serif;color:#eef4ff;background:#0c1d2e;min-height:100vh}
+.kopf{display:flex;align-items:center;gap:12px;padding:10px 18px;background:#071522;border-bottom:2px solid #c8102e}
+.kopf b{font-size:22px}.kopf span{color:#b9cbe0}
+.probe{margin-top:24px;border-top:2px dashed #e0b84c;border-bottom:2px solid #e0b84c}
+main,#leit{max-width:1180px;margin:0 auto;padding:16px 18px}
+h1{font-size:26px;margin:0 0 6px}h2{font-size:20px;margin:0 0 6px}
+.hero{display:flex;justify-content:space-between;align-items:center;gap:16px;background:#0f2a1f;border:2px solid #1f7a4d;border-radius:12px;padding:14px 18px;margin-bottom:16px}
+.code{font:800 56px/1 Georgia,serif;letter-spacing:.18em;color:#e0b84c}
+.klein{font-size:14px;color:#b9cbe0}
+.spalten{display:grid;grid-template-columns:1.4fr 1fr;gap:16px;align-items:start}
+.karte{background:#12283d;border:1px solid #2c4a6b;border-radius:10px;padding:14px 16px;margin:0 0 14px}
+.karte.zu{opacity:.6}
+.kopfzeile{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.chip{display:inline-block;font-size:13px;padding:2px 9px;border-radius:12px;color:#fff;background:#556}
+.chip.ok{background:#1f7a4d}.chip.no{background:#8a3a2e}
+.aufg{padding:5px 0;border-bottom:1px dotted #37567a}.loes{font-size:13.5px;color:#9fb3cc}
+.ok{color:#7fe0a8}.no{color:#ff9b8a}.warn{color:#ffd27a}.dim{color:#8fa3bd}
+.einl{color:#c9d9ee}
+.aufg2{background:#0c1d2e;border:1px solid #2c4a6b;border-radius:9px;padding:12px;margin:10px 0}
+.aufg2.geloest{border-color:#1f7a4d;opacity:.85}
+.titel{font-weight:700;margin-bottom:4px}
+.karte-text{color:#c9d9ee;font-size:16px;margin:4px 0 8px}
+.opt{display:block;background:#12283d;border:1px solid #2c4a6b;border-radius:7px;padding:8px 10px;margin:6px 0;cursor:pointer}
+.opt input{margin-right:8px}
+input[type=text],input:not([type]),input[type=url]{font:inherit;padding:9px 11px;border-radius:7px;border:1px solid #3d5c80;background:#071522;color:#eef4ff;width:100%;margin:4px 0}
+.zeile{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:8px}
+.zeile input{flex:1;min-width:140px}
+.rueck{font-weight:700}
+.btn{font:inherit;font-size:16px;padding:9px 15px;border-radius:8px;border:0;background:#c8102e;color:#fff;cursor:pointer;font-weight:700}
+.btn.ghost{background:#24415f}.btn.small{font-size:14px;padding:5px 10px}
+.btn:hover{filter:brightness(1.1)}
+.aktionen{display:flex;gap:8px}
+.bild{display:block;width:100%;height:auto;border-radius:8px;margin:6px 0 10px;border:1px solid #2c4a6b;box-shadow:0 6px 18px rgba(0,0,0,.45)}
+.titelbild{display:block;width:100%;max-height:260px;object-fit:cover;border-radius:10px;margin:0 0 14px;box-shadow:0 8px 24px rgba(0,0,0,.5)}
+.teil{background:#2b2a14;border-left:4px solid #e0b84c;padding:6px 10px;margin:6px 0}
+.status{color:#b9cbe0;margin:4px 0 12px}
+.qrbox{display:flex;gap:12px;align-items:center}
+.qr{background:#fff;border-radius:6px;width:180px;height:180px}
+label.klein{display:block;margin-top:8px}
+p{margin:6px 0}
+@media (max-width:820px){.spalten{grid-template-columns:1fr}.code{font-size:40px}}
+@media print{.hero,.aktionen,button{display:none}body{background:#fff;color:#000}}
+
+/* Gruppen-Ansicht (Lernende) */
+.gruppe{border-left:4px solid #e0b84c}
+.notizen{max-height:160px;overflow:auto;margin:6px 0;padding:6px 8px;background:#0c1d2e;border:1px solid #2c4a6b;border-radius:6px;color:#c9d9ee}
+.notizen p{margin:3px 0}
+.fall{border-color:#e0b84c}
+/* Material und digitale Ansichten (Hybrid-Aufgaben) */
+.material{margin:6px 0;font-size:.95em;color:#c9d9ee}
+.material ul{margin:4px 0 0 18px;padding:0}
+.dtab{margin:8px 0;background:#0c1d2e;border:1px solid #2c4a6b;border-radius:6px;padding:6px 8px;overflow-x:auto}
+.dtab table{width:100%;border-collapse:collapse;font-size:.9em;color:#eef4ff}
+.dtab th,.dtab td{border-bottom:1px solid #2c4a6b;padding:4px 6px;text-align:left}
+.dtab th{background:#1f4a35;color:#fff}
+
+.leit{width:100%;border-collapse:collapse;margin:6px 0}.leit th,.leit td{border-bottom:1px solid #2c4a6b;padding:6px 8px;text-align:left;font-size:15px}.leit th{background:#12283d;color:#e0b84c}
+
+.zusatz{border:1px solid #e0b84c;border-radius:10px;padding:10px 12px;margin-top:10px;background:#0c1d2e}
+.ber{display:grid;grid-template-columns:1fr 1.4fr;gap:12px;margin-top:8px}@media(max-width:800px){.ber{grid-template-columns:1fr}}
+.ber-pool,.ber-abschnitt{border:1px solid #2c4a6b;border-radius:10px;padding:8px;background:#0c1d2e}
+.ber-abschnitt{margin-bottom:8px;min-height:44px}
+.ber-karte{border:1px solid #2c4a6b;border-radius:8px;padding:6px 8px;margin:6px 0;background:#12283d;color:#eef4ff;font-size:15px;line-height:1.5}
+.ber-karte.pool{cursor:pointer}.ber-karte.sel{outline:2px solid #e0b84c;background:#1b3a58}
+.ber-karte input,.ber-karte select{background:#0c1d2e;color:#eef4ff;border:1px solid #e0b84c;border-radius:4px;padding:2px 4px;font:inherit;max-width:100%}
+.ber-ctl{display:block;margin-top:4px}.ber-ctl .btn{margin-right:4px}
+.luecke{display:inline-block;min-width:3.5em;border-bottom:2px solid #e0b84c}
+.kontrolle{border:1px solid #e0b84c;border-radius:10px;padding:10px 12px;margin:8px 0;background:#12283d}
+.berichttext{background:#0c1d2e;border:1px solid #2c4a6b;border-radius:8px;padding:6px 12px;margin:6px 0}.berichttext h3{margin:8px 0 2px;font-size:15px;color:#e0b84c}.berichttext p{margin:2px 0}
+/* Arbeitsmappe */
+.mappe .mtabs{display:flex;gap:8px;margin:8px 0}
+.mlayout{display:grid;grid-template-columns:260px 1fr;gap:14px;align-items:start}
+.mliste{background:#0c1d2e;border:1px solid #2c4a6b;border-radius:9px;padding:8px 10px;font-size:15px}
+.mliste summary{cursor:pointer;font-weight:700;margin:4px 0}.mliste details details{margin-left:12px}
+.mdatei{display:block;width:100%;text-align:left;font:inherit;font-size:14.5px;color:#d8e6f8;background:transparent;border:0;border-radius:6px;padding:5px 8px;margin:2px 0 2px 6px;cursor:pointer}
+.mdatei:hover{background:#17314b}.mdatei.sel{background:#e0b84c;color:#1a1204;font-weight:700}
+.mwerkzeug{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.mstift{font:inherit;font-size:14.5px;border:2px solid #3d5c80;border-radius:8px;background:#12283d;color:#eef4ff;padding:5px 11px;cursor:pointer}
+.mstift.an{outline:3px solid #fff;outline-offset:1px}
+.mstift.mk-gelb{background:#f2e24a;color:#1a1500}.mstift.mk-gruen{background:#8fdc7b;color:#0b2a05}.mstift.mk-rosa{background:#ff9fc2;color:#33091a}.mstift.radier{background:#e6e6ea;color:#222}
+.mviewer{background:#cfc9bd;border-radius:10px;padding:14px;overflow:auto}
+.mviewer .dok{max-width:760px;margin:0 auto;font-size:17px;min-height:260px;box-shadow:0 .3em 1em rgba(0,0,0,.35)}
+.mviewer.stift{cursor:text}.mviewer.stift ::selection{background:rgba(70,120,255,.35)}
+.mviewer .dtab{background:#fff;color:#111;padding:10px;border-radius:6px}.mviewer .dtab table{color:#111}
+mark.mk{color:inherit;border-radius:.15em;padding:0 .03em}
+mark.mk-gelb{background:rgba(250,225,40,.62)}mark.mk-gruen{background:rgba(110,210,90,.55)}mark.mk-rosa{background:rgba(255,120,175,.5)}
+@media(max-width:820px){.mlayout{grid-template-columns:1fr}}
+/* Hilfe und Tipps */
+.tippbox{margin-top:12px;border:2px solid #e0b84c;border-radius:10px;padding:10px 12px;background:#1a2433}
+.tippbox textarea{width:100%;font:inherit;padding:8px;border-radius:7px;border:1px solid #3d5c80;background:#071522;color:#eef4ff;margin:8px 0}
+.tippbox select{font:inherit;background:#071522;color:#eef4ff;border:1px solid #3d5c80;border-radius:6px;padding:3px 6px}
+.tippdatei{display:block;font-size:15px;margin:3px 0}
+.tipp-banner{position:sticky;top:0;z-index:50;background:#e0b84c;color:#1a1204;border-radius:10px;padding:12px 16px;margin:0 0 14px;box-shadow:0 4px 18px rgba(0,0,0,.45)}
+.tipp-banner p{margin:6px 0;font-size:18px}
+.tippdateien{margin:4px 0;font-size:15px}
+.tippliste p{margin:6px 0}
+table.leit td:last-child{white-space:nowrap}
+.tippbox input[type=checkbox]{flex:none;min-width:0;width:auto;margin-right:6px}
+
+@font-face{font-family:"WM Kalam";src:url(assets/fonts/kalam-latin-400-normal.woff2) format("woff2");font-weight:400}
+@font-face{font-family:"WM Kalam";src:url(assets/fonts/kalam-latin-700-normal.woff2) format("woff2");font-weight:700}
+@font-face{font-family:"WM Caveat";src:url(assets/fonts/caveat-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"WM Patrick";src:url(assets/fonts/patrick-hand-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"WM Elite";src:url(assets/fonts/special-elite-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"WM Prime";src:url(assets/fonts/courier-prime-latin-400-normal.woff2) format("woff2");font-weight:400}
+@font-face{font-family:"WM Prime";src:url(assets/fonts/courier-prime-latin-700-normal.woff2) format("woff2");font-weight:700}
+@font-face{font-family:"WM Fell";src:url(assets/fonts/im-fell-english-latin-400-normal.woff2) format("woff2")}
+
+/* Unterlagen des Weihnachtsmysteriums: eine Formensprache für Papier und Bildschirm.
+   Alle Maße in em, damit dasselbe Blatt gedruckt (pt) und am Bildschirm (px) gleich aussieht.
+   Texturen: assets/material/*.png (Raster). Schriften: schriften.css. */
+.dok{--tinte:#1c3f94;--bleistift:#4a4a4f;--rot:#a3202c;position:relative;box-sizing:border-box;overflow:hidden;
+  font:1em/1.42 "Liberation Sans",Arial,sans-serif;color:#1b1b1b;padding:1.6em 1.8em 1.4em;text-align:left}
+.dok *{box-sizing:border-box}
+.dok::before{content:"";position:absolute;inset:0;background:url(assets/material/wolken.png) 0 0/100% 100%,url(assets/material/korn.png) 0 0/220px;pointer-events:none;z-index:0}
+.dok>*{position:relative;z-index:1}
+.dok.falz::after{content:"";position:absolute;inset:0;background:url(assets/material/falz.png) 0 0/100% 100%;pointer-events:none;z-index:4}
+.dok p{margin:.5em 0}.dok h1,.dok h2,.dok h3{margin:0;font-weight:700}
+.dok .fach{position:absolute;top:0;right:1.4em;z-index:6;background:#1b1b1b;color:#fff;font:700 .62em/1 "Liberation Sans",Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:.55em .8em .6em;border-radius:0 0 .5em .5em;opacity:.82}
+.dok .stp{position:absolute;mix-blend-mode:multiply;z-index:5;pointer-events:none}
+.dok .kaffee{position:absolute;width:9em;height:9em;background:url(assets/material/kaffee.png) center/contain no-repeat;z-index:3;pointer-events:none}
+.dok .band{position:absolute;width:8em;height:2.1em;background:url(assets/material/klebeband.png) center/100% 100% no-repeat;z-index:5;pointer-events:none}
+/* Handschriften und Maschinenschrift */
+.tinte{font-family:"WM Kalam","Comic Sans MS",cursive;color:var(--tinte);line-height:1.5}
+.bleistift{font-family:"WM Patrick","Comic Sans MS",cursive;color:var(--bleistift);line-height:1.45}
+.fuellfeder{font-family:"WM Caveat","Segoe Script",cursive;color:#2a2058;font-size:1.22em;line-height:1.28}
+.maschine{font-family:"WM Elite","Courier New",monospace;color:#222;line-height:1.5}
+.kurier{font-family:"WM Prime","Courier New",monospace;color:#1f1f1f;line-height:1.45}
+.buch{font-family:"WM Fell","Liberation Serif",Georgia,serif;color:#2b1d0e;line-height:1.55}
+.rot{color:var(--rot)}.klein{font-size:.84em}.fett{font-weight:700}
+.durch{text-decoration:line-through;text-decoration-thickness:.08em}
+.gross{text-transform:uppercase;letter-spacing:.02em}
+
+/* ---- 1 Formblatt der Verwaltung: Messblatt mit Gitternetz (Spurenprotokoll) ---- */
+.messblatt{background:linear-gradient(#a9bccb .07em,transparent .07em) 0 0/1.5em 1.5em,linear-gradient(90deg,#a9bccb .07em,transparent .07em) 0 0/1.5em 1.5em,#e4ebf0;border:.12em solid #51606b}
+.messblatt .formkopf{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:.14em solid #1b1b1b;padding-bottom:.35em;margin-bottom:.6em;font:.74em/1.25 "WM Prime","Courier New",monospace;text-transform:uppercase;letter-spacing:.04em}
+.messblatt .formkopf b{font-size:1.25em;display:block}
+.messblatt .feld{display:inline-block;border-bottom:.07em solid #333;min-width:6em;padding:0 .4em;font-family:"WM Kalam",cursive;color:var(--tinte);text-transform:none;letter-spacing:0}
+.messblatt table{width:100%;border-collapse:collapse;margin:.5em 0;background:rgba(255,255,255,.55)}
+.messblatt th{font:.7em/1.2 "WM Prime","Courier New",monospace;text-transform:uppercase;letter-spacing:.05em;text-align:left;border:.07em solid #333;padding:.3em .5em;background:rgba(190,205,216,.75)}
+.messblatt td{border:.07em solid #7b8791;padding:.2em .5em;font-family:"WM Kalam",cursive;color:var(--tinte);vertical-align:top}
+/* ---- 2 Zettel der Wache: Packpapier mit Klebeband, Schreibmaschine ---- */
+.packzettel{background:#d9bf93;border-radius:.1em;box-shadow:inset 0 0 2.2em rgba(90,60,20,.35)}
+.packzettel .kopf{font:700 .8em/1 "WM Prime","Courier New",monospace;letter-spacing:.18em;text-transform:uppercase;border:.14em solid #2a2216;display:inline-block;padding:.35em .7em;margin:.5em 0 .7em}
+.packzettel .liste{list-style:none;margin:.5em 0;padding:0;font:.95em/1.5 "WM Prime","Courier New",monospace}
+.packzettel .liste li{display:flex;gap:.4em;align-items:baseline}
+.packzettel .liste li i{flex:1;border-bottom:.1em dotted #4b3a1e;margin:0 .1em;transform:translateY(-.25em)}
+/* ---- 3 Vernehmungsprotokoll: weißes Behördenpapier, Schreibmaschine, Randspalte ---- */
+.protokoll{background:#f7f4ec;border:.08em solid #b9b3a3;box-shadow:.15em .2em .6em rgba(0,0,0,.22)}
+.protokoll .briefkopf{text-align:center;font:.78em/1.3 "WM Prime","Courier New",monospace;letter-spacing:.22em;text-transform:uppercase;border-bottom:.1em double #333;padding-bottom:.45em;margin-bottom:.7em}
+.protokoll .briefkopf b{display:block;letter-spacing:.3em;font-size:1.05em}
+.protokoll dl{margin:.3em 0;display:grid;grid-template-columns:4.2em 1fr;column-gap:.6em;row-gap:.25em;font-family:"WM Elite","Courier New",monospace;font-size:.93em;line-height:1.34}
+.protokoll dt{font:700 .7em/1.9 "WM Prime","Courier New",monospace;text-transform:uppercase;letter-spacing:.08em;color:#555;text-align:right}
+.protokoll dd{margin:0}
+.protokoll .vermerk{margin-top:.7em;border-top:.06em solid #555;padding-top:.4em;font:.82em/1.4 "WM Prime","Courier New",monospace}
+/* ---- 4 Notizbuchseite: Karopapier, Spiralbindung, Bleistift ---- */
+.notizbuch{background:linear-gradient(#b7c6e2 .06em,transparent .06em) 0 0/1.25em 1.25em,linear-gradient(90deg,#b7c6e2 .06em,transparent .06em) 0 0/1.25em 1.25em,#fdfcf6;padding-left:3.4em;border-radius:.2em;box-shadow:.1em .15em .5em rgba(0,0,0,.25)}
+.notizbuch::after{content:"";position:absolute;left:.7em;top:0;bottom:0;width:1.1em;background:radial-gradient(circle at 50% 50%,#1b1b1b 0 .16em,#8d8d92 .17em .27em,transparent .28em) 0 .9em/100% 2.5em repeat-y;z-index:3}
+.notizbuch .datum{font:.78em/1 "WM Patrick",cursive;color:var(--bleistift);text-align:right;margin-bottom:.4em}
+.notizbuch .haken{display:grid;grid-template-columns:1.4em 1fr auto;column-gap:.4em;align-items:baseline;margin:.18em 0;font-family:"WM Patrick",cursive;color:var(--bleistift)}
+.notizbuch .haken b{font-size:1.2em;color:#2b2b30}
+.notizbuch .haken u{text-decoration:none;color:#2b2b30;border-bottom:.08em solid #777}
+
+/* ---- Logbücher (Schleife): vier verschiedene Bücher, derselbe Eintrag ---- */
+.logbuch .z{display:grid;grid-template-columns:3.1em 1fr;column-gap:.7em;padding:.16em 0 .12em;border-bottom:.05em solid var(--linie,rgba(60,60,90,.28))}
+.logbuch .z b{font-weight:400;text-align:right;opacity:.85}
+.logbuch .kopfzeile{display:flex;justify-content:space-between;align-items:baseline;font-size:.8em;margin-bottom:.5em}
+.logbuch .kopfzeile h2{display:block}
+.logbuch .letzter{font-size:1.12em;margin:.45em 0 .7em;padding:.5em .8em .55em;position:relative}
+.logbuch .letzter .sig{display:block;text-align:right;margin-top:.1em}
+.logbuch .nachsatz{margin-top:.8em;font-size:.86em}
+.logbuch .nachsatz h3{font-size:.85em;letter-spacing:.14em;text-transform:uppercase;margin:0 0 .25em}
+.logbuch .nachsatz div{display:flex;justify-content:space-between;gap:1em;border-bottom:.05em dotted currentColor;padding:.08em 0}
+/* Brummel: Kontorbuch */
+.kontor{--linie:rgba(70,90,150,.35);background:#f1e7cf}
+.kontor .z{column-gap:0}.kontor .z b{padding-right:.5em;border-right:.2em double #b4302f}.kontor .z span{padding-left:.7em}
+.kontor .kopfzeile{font-family:"WM Fell",serif;color:#4a2d1b;font-size:.85em;letter-spacing:.06em;border-bottom:.12em double #4a2d1b;padding-bottom:.3em}
+.kontor .kopfzeile h2{font:400 1.7em/1 "WM Fell",serif;letter-spacing:.1em;text-transform:uppercase}
+.kontor .z{font:1.1em/1.25 "WM Caveat",cursive;color:#1f2f6b;font-size:1.22em}.kontor .z b{font-family:"WM Prime",monospace;font-size:.62em;color:#8a2b24;padding-top:.3em}
+.kontor .letzter{border:.14em double #4a2d1b;background:rgba(255,250,235,.6)}
+.kontor .nachsatz{font-family:"WM Fell",serif;color:#4a2d1b}
+/* Zwirn: Nähbuch mit Maßband und Punktraster */
+.naeh{background:radial-gradient(circle,#c9a9cf .09em,transparent .1em) 0 0/1.3em 1.3em,#f7eff7;padding-top:3em}
+.naeh::after{content:"";position:absolute;left:0;right:0;top:.9em;height:1.45em;background:repeating-linear-gradient(90deg,#1b1b1b 0 .05em,transparent .05em .45em) 0 100%/100% .55em no-repeat,repeating-linear-gradient(90deg,#1b1b1b 0 .06em,transparent .06em 2.25em) 0 100%/100% 1.05em no-repeat,#f0d98a;box-shadow:0 .1em .25em rgba(0,0,0,.3);z-index:2;transform:rotate(-.5deg)}
+.naeh .kopfzeile{margin-top:2.3em;color:#6a3a7a;font:1em "WM Kalam",cursive;border-bottom:.1em dashed #b58cc1;padding-bottom:.3em}
+.naeh .kopfzeile h2{font:700 1.5em/1 "WM Kalam",cursive;color:#7a2f6d}
+.naeh .z{font:1.04em/1.35 "WM Kalam",cursive;color:#5b2a86;--linie:rgba(150,100,170,.3)}.naeh .z b{font-size:.78em;padding-top:.25em;color:#a53a82}
+.naeh .letzter{font:1.1em/1.3 "WM Kalam",cursive;color:#5b2a86;background:#fff;border:.1em solid #d9a8d6;border-radius:.5em;transform:rotate(-.5deg);box-shadow:.1em .15em .4em rgba(0,0,0,.18)}
+.naeh .nachsatz{color:#6a3a7a;font-family:"WM Kalam",cursive}
+/* Pinzette: Stallbuch mit grünem Leinenrücken */
+.stallbuch{--linie:rgba(80,100,60,.35);background:linear-gradient(90deg,#365a43 0,#365a43 1.9em,#254230 1.9em,#254230 2em,transparent 2em),#e6dfbf;padding-left:3.6em}
+.stallbuch::after{content:"";position:absolute;left:.95em;top:0;bottom:0;width:0;border-left:.14em dotted #d8d3a8;z-index:2}
+.stallbuch .kopfzeile{font:700 1.05em "WM Patrick",cursive;color:#254230;border-bottom:.12em solid #254230;padding-bottom:.25em}
+.stallbuch .kopfzeile h2{font:400 1.7em/1 "WM Elite","Courier New",monospace;letter-spacing:.1em;text-transform:uppercase}
+.stallbuch .z{font:1.08em/1.45 "WM Patrick",cursive;color:#1f4b5e}.stallbuch .z b{font-size:.9em;color:#7a3a1c}
+.stallbuch .letzter{font:1.12em/1.4 "WM Patrick",cursive;color:#1f4b5e;background:rgba(255,255,255,.55);border-left:.28em solid #254230}
+.stallbuch .nachsatz{font-family:"WM Patrick",cursive;color:#254230}
+/* Knapp: Wachbuch, gedrucktes Formular mit Lochung */
+.wachbuch{--linie:rgba(40,50,40,.45);background:radial-gradient(circle at 1.3em 4em,#555 0 .5em,#c5c9c1 .52em .8em,transparent .82em),radial-gradient(circle at 1.3em 50%,#555 0 .5em,#c5c9c1 .52em .8em,transparent .82em),radial-gradient(circle at 1.3em calc(100% - 4em),#555 0 .5em,#c5c9c1 .52em .8em,transparent .82em),#d3d8cf;padding-left:5em}
+.wachbuch .z{column-gap:0}.wachbuch .z b{border-right:.1em solid rgba(40,50,40,.6);padding-right:.5em}.wachbuch .z span{padding-left:.6em}.wachbuch .kopfzeile{display:block}
+.wachbuch .kopfzeile{font:700 .95em "WM Prime",monospace;letter-spacing:.12em;text-transform:uppercase;border:.1em solid #222;padding:.35em .6em}
+.wachbuch .kopfzeile h2{font-size:1.25em;letter-spacing:.2em}
+.wachbuch .z{font:.95em/1.38 "WM Prime",monospace;color:#171717;text-transform:uppercase;grid-template-columns:3.4em 1fr}
+.wachbuch .z b{font-weight:700;opacity:1}
+.wachbuch .letzter{border:.14em solid #222;background:rgba(255,255,255,.5);font-family:"WM Prime",monospace;text-transform:uppercase}
+.wachbuch .nachsatz{font-family:"WM Prime",monospace;text-transform:uppercase}
+
+/* ======== Alibi (A1-4) ======== */
+/* Stenoblock: Pinzette */
+.steno{background:linear-gradient(90deg,transparent calc(50% - .05em),rgba(180,60,60,.55) calc(50% - .05em),rgba(180,60,60,.55) calc(50% + .05em),transparent calc(50% + .05em)),repeating-linear-gradient(0deg,transparent 0 1.52em,rgba(70,130,100,.3) 1.52em 1.57em),#e6f0dc;padding-top:2.4em}
+.steno::after{content:"";position:absolute;left:0;right:0;top:0;height:1.5em;background:radial-gradient(circle at 50% 50%,#222 0 .17em,#9a9a9a .18em .28em,transparent .29em) 0 0/1.7em 100% repeat-x,#2c4a3a;z-index:3}
+.steno .kopf{font:.78em/1.2 "WM Prime",monospace;text-transform:uppercase;letter-spacing:.1em;color:#2c4a3a;margin-bottom:.4em;display:flex;justify-content:space-between}
+.steno .sp{display:grid;grid-template-columns:1fr 1fr;column-gap:1.5em}
+.steno .f,.steno .a{font:1.02em/1.5 "WM Kalam",cursive;color:#1b2f45;margin:.12em 0}
+.steno .f{color:#6a3030}.steno .f::before{content:"F ";font-weight:700}.steno .a::before{content:"A ";font-weight:700}
+.steno .stimme{grid-column:1/-1;margin-top:.5em;font:.8em/1.35 "WM Prime",monospace;color:#2c4a3a;border-top:.06em solid #2c4a3a;padding-top:.3em}
+/* Tonbandabschrift: Brummel */
+.abschrift{background:#f3f0e8;background-image:linear-gradient(90deg,transparent 2.6em,rgba(190,60,60,.35) 2.6em,rgba(190,60,60,.35) 2.66em,transparent 2.66em);font-family:"WM Prime",monospace;padding-left:3.4em}
+.abschrift .kopf{font-size:.78em;text-transform:uppercase;letter-spacing:.1em;border-bottom:.1em solid #222;padding-bottom:.3em;margin-bottom:.5em}
+.abschrift .zeile{display:grid;grid-template-columns:3.6em 1fr;column-gap:.5em;margin:.2em 0;font-size:.92em;line-height:1.42}
+.abschrift .zeile i{font-style:normal;color:#8a2b24;font-size:.82em;padding-top:.2em}
+.abschrift .zeile.sp b{font-weight:700}
+.abschrift .nr{position:absolute;left:.8em;font-size:.6em;color:#8a2b24}
+/* Zeugenaussage-Formular: Zwirn */
+.zeugin{background:#eef2f6;border:.1em solid #8c9bb0}
+.zeugin .titel{font:700 1.05em "WM Prime",monospace;text-transform:uppercase;letter-spacing:.1em;border-bottom:.14em solid #2d4a7a;color:#2d4a7a;padding-bottom:.3em;margin-bottom:.5em}
+.zeugin .feldr{border:.08em solid #70829c;background:rgba(255,255,255,.7);margin:.35em 0;padding:.2em .5em .3em}
+.zeugin .feldr small{display:block;font:.64em/1.2 "WM Prime",monospace;text-transform:uppercase;letter-spacing:.08em;color:#4a5f7f}
+.zeugin .feldr span{font-family:"WM Caveat",cursive;font-size:1.22em;color:#2a2058;line-height:1.2}
+/* Aktenvermerk (Protokollführung) */
+.aktenvermerk{background:#fbf8ef;border:.08em solid #bbb}
+.aktenvermerk .titel{font:700 .9em "WM Prime",monospace;letter-spacing:.3em;text-transform:uppercase;border-bottom:.08em solid #222;padding-bottom:.2em;margin-bottom:.5em}
+.aktenvermerk p{font-family:"WM Elite",monospace;font-size:.92em}
+.aktenvermerk .rand{position:absolute;right:.8em;top:4.4em;width:7.2em;transform:rotate(3deg);font:1.05em/1.1 "WM Caveat",cursive;color:#2a4a8a;z-index:3}
+/* Ausweisliste und Lageplan */
+.ausweise{background:#dfe6e4}
+.ausweise .titel{font:700 1.05em "WM Prime",monospace;letter-spacing:.14em;text-transform:uppercase;border-bottom:.12em solid #3b5b5b;padding-bottom:.25em;color:#2b4747}
+.ausweise .karten{display:grid;grid-template-columns:repeat(3,1fr);gap:.7em;margin:.7em 0}
+.ausweise .ausweis{background:#fdfdf8;border:.08em solid #7b8e8b;border-radius:.6em;padding:.5em .7em .6em;box-shadow:.1em .15em .3em rgba(0,0,0,.2)}
+.ausweis small{font:.64em "WM Prime",monospace;text-transform:uppercase;letter-spacing:.08em;color:#4a6460;display:block}
+.ausweis b.chip{display:block;font:700 2em/1 "WM Prime",monospace;color:#1f3d3a}
+.ausweis span{font-size:.95em}
+.ausweise .planrahmen{border:.35em solid #fdfdf8;box-shadow:0 .15em .5em rgba(0,0,0,.35);transform:rotate(-.6deg);margin:.8em .3em .5em;background:#fdfdf8}
+.ausweise .planrahmen img{display:block;width:100%}
+.ausweise .legende{font-size:.9em}
+
+/* ======== Akt 2 ======== */
+/* Küchenblock (gelbes Schreibpapier) */
+.kuechenblock{background:repeating-linear-gradient(0deg,transparent 0 1.52em,rgba(70,110,170,.35) 1.52em 1.57em),linear-gradient(90deg,transparent 3.2em,rgba(200,60,60,.5) 3.2em,rgba(200,60,60,.5) 3.26em,transparent 3.26em),#f7e98a;padding-left:4em;padding-top:2.2em}
+.kuechenblock .kopf{font:700 1.05em "WM Patrick",cursive;color:#7a3a1c;text-transform:uppercase;letter-spacing:.1em;border-bottom:.1em solid #7a3a1c;margin-bottom:.4em}
+.kuechenblock p,.kuechenblock .z2{font:1.08em/1.45 "WM Patrick",cursive;color:#1f4b5e}
+.kuechenblock .z2{display:grid;grid-template-columns:3em 1fr;column-gap:.5em}
+.kuechenblock .z2 b{font-weight:400;color:#8a2b24}
+/* Inventurformular */
+.inventur{background:#e6f3f1;border:.1em solid #5aa0a0}
+.inventur .titel{background:#1f7a7a;color:#fff;font:700 1em "WM Prime",monospace;letter-spacing:.14em;text-transform:uppercase;padding:.35em .6em;margin:-.3em -.5em .6em}
+.inventur table{width:100%;border-collapse:collapse;font-size:.95em;background:rgba(255,255,255,.65)}
+.inventur th{font:.68em/1.2 "WM Prime",monospace;text-transform:uppercase;letter-spacing:.06em;text-align:left;border:.07em solid #3d8d8d;padding:.3em .5em;background:#bfe0de}
+.inventur td{border:.07em solid #7fb3b1;padding:.25em .5em;font-family:"WM Caveat",cursive;font-size:1.2em;color:#17304d;vertical-align:top;line-height:1.15}
+.inventur td:first-child{font:.85em "WM Prime",monospace;color:#1b1b1b}
+.inventur .bem{font:.84em/1.4 "WM Prime",monospace;margin:.4em 0}
+/* Glossar der Akademie */
+.glossar{background:#eef3e7;border:.1em solid #4d7a5a;font-family:"WM Fell",serif;color:#1d3326}
+.glossar .titel{text-align:center;font:400 1.5em/1.1 "WM Fell",serif;letter-spacing:.06em;border-top:.1em solid #2f6b4a;border-bottom:.1em solid #2f6b4a;padding:.25em 0;margin-bottom:.5em}
+.glossar .titel small{display:block;font-size:.5em;letter-spacing:.2em;text-transform:uppercase;color:#4d7a5a}
+.glossar dl{margin:.3em 0;columns:2;column-gap:1.4em}
+.glossar dt{font-weight:700;font-size:1.1em;margin-top:.5em;break-after:avoid}
+.glossar dt::first-letter{color:#2f6b4a}
+.glossar dd{margin:0 0 .3em;font-size:1em;line-height:1.38}
+.glossar .gebrauch{border-top:.06em dotted #2f6b4a;margin-top:.5em;padding-top:.3em;font-style:italic;font-size:.95em}
+/* Pinnwand mit Zetteln (Pinzettes Zettel, Zeitanker-Notizen) */
+.pinnwand{background:radial-gradient(circle at 20% 30%,rgba(90,60,30,.25) 0 .2em,transparent .25em) 0 0/1.1em 1.1em,radial-gradient(circle at 70% 60%,rgba(255,235,200,.22) 0 .18em,transparent .22em) 0 0/1.4em 1.4em,#b98c58;box-shadow:inset 0 0 1.5em rgba(60,30,0,.5);border:.35em solid #6a4421}
+.pinnwand .zettel{position:relative;background:#fffdf3;padding:.7em .9em;margin:0 0 .9em;box-shadow:.1em .2em .4em rgba(0,0,0,.35)}
+.pinnwand .zettel::before{content:"";position:absolute;top:-.35em;left:50%;width:.8em;height:.8em;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f77 0,#b22 60%,#611 100%);box-shadow:.1em .15em .15em rgba(0,0,0,.45)}
+.pinnwand .gelb{background:#fff1a0}.pinnwand .blau{background:#d9ecf7}.pinnwand .rosa{background:#fbd7e3}.pinnwand .gruen{background:#dcefc8}
+.pinnwand .dreh1{transform:rotate(-1.2deg)}.pinnwand .dreh2{transform:rotate(1.1deg)}.pinnwand .dreh3{transform:rotate(-.5deg)}
+.pinnwand .strich{font:700 1.7em/1 "WM Caveat",cursive;letter-spacing:.15em;color:#2a2058}
+.pinnwand .amt{font:.88em/1.4 "WM Prime",monospace;color:#222}
+.pinnwand .amt h3{font:700 .85em "WM Prime",monospace;letter-spacing:.14em;text-transform:uppercase;margin-bottom:.3em}
+
+/* ======== Akt 3 ======== */
+.lesebuch{background:#f0e0b4;font-family:"WM Fell",serif;color:#2b1d0e;border:.15em double #7a5a2b;box-shadow:inset 0 0 0 .5em #f0e0b4,inset 0 0 0 .56em rgba(122,90,43,.6)}
+.lesebuch h2{font:400 1.15em/1.2 "WM Fell",serif;text-align:center;letter-spacing:.06em;color:#5a3a12;border-bottom:.06em solid #7a5a2b;padding-bottom:.35em;margin:0 3.2em .6em}
+.lesebuch p.t{font-size:1.02em;line-height:1.6;margin:.55em 0;text-align:justify;hyphens:auto}
+.lesebuch p.t:first-of-type::first-letter{float:left;font-size:3.3em;line-height:.8;padding:.05em .1em 0 0;color:#8a1f1f}
+.lesebuch .rand{font:1.25em/1.25 "WM Caveat",cursive;color:#4a4a4f;border-left:.12em solid #4a4a4f;padding-left:.6em;margin:.7em 0 .7em 1em;transform:rotate(-.8deg)}
+.lesebuch .bild{border:.12em solid #7a5a2b;margin:.5em auto;max-width:46%;display:block;filter:sepia(.35)}
+.lesebuch .verwischt{letter-spacing:.2em;color:rgba(70,50,30,.5);filter:blur(.6px)}
+.lesebuch .fuss{font:.8em "WM Fell",serif;text-align:center;color:#7a5a2b;position:absolute;left:0;right:0;bottom:1.4em}
+/* Schmierzettel mit abgerissenem Eckstück */
+.schmier{background:#fbfaf1;clip-path:polygon(0 1.2%,6% 0,14% 1%,23% 0,35% 1.2%,48% 0,61% 1%,74% 0,86% 1.2%,100% .4%,100% 99%,92% 100%,80% 99%,66% 100%,50% 99.2%,34% 100%,18% 99%,7% 100%,0 99%)}
+.schmier .zeile2{font:1.2em/1.5 "WM Patrick",cursive;color:#3b3b42;margin:.55em 0}
+.schmier .weg{text-decoration:line-through;text-decoration-thickness:.1em;opacity:.7}
+.schmier .eck{position:relative;background:#f4ecd0;border:0;padding:1.2em 1.6em 1.3em 1.4em;margin:1em 2.6em 1em 1em;font:1.3em/1.55 "WM Elite",monospace;color:#2a2018;transform:rotate(-2deg);box-shadow:.1em .2em .4em rgba(0,0,0,.35);clip-path:polygon(0 4%,12% 0,30% 3%,52% 0,74% 4%,100% 0,97% 30%,100% 55%,96% 80%,100% 100%,62% 97%,30% 100%,0 96%,3% 60%,0 30%)}
+.schmier .krakel{font:1.1em "WM Patrick",cursive;color:#3b3b42;border:.08em dashed rgba(60,60,70,.45);padding:.3em .5em;transform:rotate(1.2deg);display:inline-block}
+/* Brauchbuch mit Leihkarte */
+.brauch{background:#dde7c8;font-family:"WM Fell",serif;color:#1f3320;border:.35em solid #4b6b3a;box-shadow:inset 0 0 0 .1em #8aa371}
+.brauch h2{font:400 1.7em/1.1 "WM Fell",serif;text-align:center;letter-spacing:.08em;color:#2f4b22}
+.brauch h2 small{display:block;font-size:.45em;letter-spacing:.24em;text-transform:uppercase}
+.brauch .eintrag{border-top:.07em solid #4b6b3a;padding:.45em 0 .5em}
+.brauch .eintrag h3{font:700 1.15em "WM Fell",serif;display:flex;justify-content:space-between}
+.brauch .eintrag h3 span{font:400 .75em "WM Prime",monospace;letter-spacing:.04em}
+.brauch .eintrag p{margin:.15em 0;font-size:1.02em;line-height:1.4}
+.brauch .eintrag em{font-size:.9em;color:#4b6b3a}
+.brauch .leihkarte{margin-top:.6em;background:#f4ecd0;border:.08em solid #8a7a50;padding:.5em .8em;font:.9em/1.5 "WM Prime",monospace;box-shadow:.1em .15em .3em rgba(0,0,0,.25);transform:rotate(.6deg)}
+.brauch .leihkarte b{letter-spacing:.2em;text-transform:uppercase}
+.brauch .leihkarte div{display:grid;grid-template-columns:1fr 6em 5em;border-bottom:.06em solid #8a7a50}
+
+/* ======== Akt 4 ======== */
+/* Fundzettel: rosa Durchschlag */
+.durchschlag{background:#fbd9d2;border-left:.9em dotted #d96c58;padding-left:2.2em}
+.durchschlag .titel{font:700 1em "WM Prime",monospace;text-transform:uppercase;letter-spacing:.1em;color:#9a2f1f;border-bottom:.12em solid #9a2f1f;padding-bottom:.25em;margin-bottom:.4em}
+.durchschlag dl{display:grid;grid-template-columns:7em 1fr;gap:.2em .6em;margin:.4em 0;font:.95em/1.35 "WM Prime",monospace}
+.durchschlag dt{font-size:.72em;text-transform:uppercase;letter-spacing:.06em;color:#9a2f1f;padding-top:.25em}
+.durchschlag dd{margin:0;border-bottom:.06em dotted #9a2f1f}
+.durchschlag .nachtrag{font:1.25em/1.3 "WM Caveat",cursive;color:#4a2a7a;margin-top:.5em}
+.durchschlag .hinweis{font:.82em/1.35 "WM Prime",monospace;margin-top:.5em}
+/* Aussage Frau Nadel */
+.nadel{background:#f6efdc;border:.1em solid #a79869;border-radius:.2em}
+.nadel .kopf{display:flex;justify-content:space-between;font:.78em "WM Prime",monospace;border-bottom:.1em solid #3c6e47;color:#3c6e47;padding-bottom:.25em;margin-bottom:.4em;text-transform:uppercase;letter-spacing:.08em}
+.nadel .zitat{font:1.04em/1.5 "WM Kalam",cursive;color:#27492f;margin:.5em 0;padding-left:.8em;border-left:.15em solid #3c6e47}
+.nadel .anm{font:.82em/1.4 "WM Prime",monospace;border-top:.06em solid #3c6e47;padding-top:.3em;margin-top:.5em}
+/* Dienstanweisung */
+.anweisung{background:#fbfaf6;border:.08em solid #b9a9ac}
+.anweisung .briefkopf{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:.2em solid #7a1f2b;margin-bottom:.5em;padding-bottom:.25em}
+.anweisung .briefkopf b{font:400 1.5em/1 "WM Fell",serif;color:#7a1f2b;letter-spacing:.08em}
+.anweisung .briefkopf span{font:.7em "WM Prime",monospace;text-transform:uppercase;letter-spacing:.1em}
+.anweisung ol{margin:.3em 0 .4em 1.5em;padding:0;font-size:.98em}.anweisung ol li{margin:.1em 0}
+.anweisung .gegen{display:grid;grid-template-columns:1fr 1fr;border:.07em solid #7a1f2b;margin:.4em 0;font-size:.92em}
+.anweisung .gegen div{padding:.2em .6em;border-bottom:.05em solid #c9a9ae}.anweisung .gegen div:nth-child(odd){background:#f3dde0;text-decoration:line-through;text-decoration-color:#7a1f2b}
+.anweisung .gegen div:nth-child(even){background:#e5efdf}
+.anweisung .gegen .kopfz{background:#7a1f2b!important;color:#fff;text-decoration:none!important;font:700 .72em "WM Prime",monospace;letter-spacing:.1em;text-transform:uppercase}
+.anweisung .randnotiz{font:1.2em/1.25 "WM Caveat",cursive;color:#1c3f94;transform:rotate(-1deg);margin:.4em 0;max-width:75%}
+/* Merkblatt zur Abgabe */
+.merkblatt{background:#e9eef7;border:.1em solid #6580b6}
+.merkblatt .titel{background:#1d3f8a;color:#fff;font:700 1em "WM Prime",monospace;letter-spacing:.12em;text-transform:uppercase;padding:.35em .6em;margin:-.3em -.5em .6em}
+.merkblatt .vier{display:grid;grid-template-columns:1fr 1fr;gap:.5em;margin:.5em 0}
+.merkblatt .vier div{background:#fff;border:.08em solid #6580b6;border-top:.3em solid #1d3f8a;padding:.3em .6em .4em;font-size:.93em;line-height:1.3}
+.merkblatt .vier b{display:block;font:700 .8em "WM Prime",monospace;letter-spacing:.1em;text-transform:uppercase;color:#1d3f8a}
+.merkblatt .zwei{background:#fff6c9;border:.08em dashed #a58a00;padding:.35em .7em;margin:.4em 0;font-size:.97em}
+.merkblatt .zettel2{font:1.2em/1.25 "WM Caveat",cursive;color:#2a2058;margin-top:.4em}
+
+/* ======== Zeitanker (A4-2) ======== */
+.technik{background:linear-gradient(#cfd9df .06em,transparent .06em) 0 0/1.1em 1.1em,linear-gradient(90deg,#cfd9df .06em,transparent .06em) 0 0/1.1em 1.1em,#eef2f4;border:.5em solid #222;box-shadow:inset 0 0 0 .1em #eef2f4,inset 0 0 0 .18em #222}
+.technik .tk{background:#222;color:#ffd24a;font:700 1.05em "WM Prime",monospace;letter-spacing:.1em;padding:.4em .7em;margin-bottom:.6em;text-transform:uppercase}
+.technik h2{font:700 .85em "WM Prime",monospace;letter-spacing:.14em;text-transform:uppercase;margin:.7em 0 .2em;border-bottom:.1em solid #222;padding-bottom:.1em}
+.technik table{width:100%;border-collapse:collapse;background:rgba(255,255,255,.72);margin:.3em 0;font-size:.95em}
+.technik th{font:.72em "WM Prime",monospace;text-transform:uppercase;letter-spacing:.06em;background:#c9d4da;border:.07em solid #333;padding:.2em .5em;text-align:left}
+.technik td{border:.07em solid #555;padding:.15em .5em;vertical-align:top}
+.technik .regel{border:.12em solid #222;background:rgba(255,255,255,.8);padding:.3em .7em;margin:.5em 0;position:relative}
+.technik .regel b.rn{display:inline-block;background:#222;color:#ffd24a;font:700 .8em "WM Prime",monospace;padding:0 .5em;margin-right:.4em}
+.technik .bsp{font-size:.92em;color:#333;border-top:.06em dashed #555;margin-top:.2em;padding-top:.15em}
+.technik p{margin:.3em 0}
+.anleitung{background:#fbfbf8;border:.08em solid #aaa;box-shadow:.1em .2em .5em rgba(0,0,0,.25)}
+.anleitung .tk{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:.2em solid #234a9a;padding-bottom:.25em;margin-bottom:.4em}
+.anleitung .tk b{font:700 1.15em "WM Prime",monospace;letter-spacing:.06em;color:#234a9a;text-transform:uppercase}
+.anleitung .tk span{font:.72em "WM Prime",monospace}
+.anleitung h2{font:700 .85em "WM Prime",monospace;letter-spacing:.14em;text-transform:uppercase;color:#234a9a;margin:.7em 0 .2em}
+.anleitung ol.schritte{list-style:none;counter-reset:s;margin:.3em 0;padding:0}
+.anleitung ol.schritte li{counter-increment:s;display:grid;grid-template-columns:1.7em 1fr;gap:.5em;margin:.2em 0}
+.anleitung ol.schritte li::before{content:counter(s);background:#234a9a;color:#fff;border-radius:50%;width:1.5em;height:1.5em;text-align:center;font:700 .85em/1.5em "WM Prime",monospace}
+.anleitung .warn{background:#fff1b0;border-left:.35em solid #d49a00;padding:.3em .7em;margin:.5em 0}
+.anleitung .warn b.rn{font:700 .8em "WM Prime",monospace;letter-spacing:.06em}
+.anleitung table{width:100%;border-collapse:collapse;font-size:.93em;margin:.3em 0}
+.anleitung th{font:.7em "WM Prime",monospace;text-transform:uppercase;letter-spacing:.06em;background:#dfe7f7;border-bottom:.1em solid #234a9a;text-align:left;padding:.2em .5em}
+.anleitung td{border-bottom:.05em solid #bbb;padding:.15em .5em;vertical-align:top}
+.anleitung td:first-child{font:700 .9em "WM Prime",monospace;color:#9a2020}
+.anleitung p{margin:.3em 0}
+.wartung{background:#fff4c4;border:.1em solid #c9741f}
+.wartung .tk{background:#c9741f;color:#fff;font:700 1.05em "WM Prime",monospace;letter-spacing:.1em;text-transform:uppercase;padding:.35em .7em;margin:-.3em -.4em .5em}
+.wartung table{width:100%;border-collapse:collapse;font-size:.9em;background:rgba(255,255,255,.55)}
+.wartung th{font:.68em "WM Prime",monospace;text-transform:uppercase;letter-spacing:.05em;background:#f2c27a;border:.06em solid #8a5413;padding:.15em .4em;text-align:left}
+.wartung td{border:.06em solid #b88a4a;padding:.08em .4em;font-family:"WM Caveat",cursive;font-size:1.1em;color:#17304d;line-height:1.15}
+.wartung td:nth-child(1),.wartung td:nth-child(2){font:.85em "WM Prime",monospace;color:#222}
+.wartung tr.sys td{color:#555;font-style:italic}
+.wartung .bem{font:.88em/1.35 "WM Prime",monospace;margin:.25em 0}
+.wartung .bem b{color:#8a5413}
+</style></head>
+<body data-rolle="schueler">
+<div id="app"></div>
+<script src="assets/peerjs.min.js"></script>
+<script>/* ===== SPIELKERN · gemeinsame Mechanik für Bewertungsspiele (Eilmeldung-Vorlage) =====
+   Keine Spielinhalte und keine Oberfläche hier. Enthält:
+   Vernetzung (Leitstand/Tablets), Zufallsreihenfolge, Bewertungsmodus, Protokoll,
+   Auswertung (Personen, Fragen, Verwechslungen), Notenschlüssel, Excel- und Druckexport. */
+const KERN = (() => {
+  const K = {};
+  K.BC = typeof location !== "undefined" && /[?#&]bc\b/.test(location.href); /* lokaler Test ohne Internet */
+  /* Schulnetz-Modus: Ein Windows-Rechner läuft als Spielserver (Spielserver.ps1) und reicht Nachrichten zwischen den Geräten weiter.
+     Aktiv mit ?lan=1 in der Adresse (Leitstelle) oder automatisch, wenn die Seite von einem Spielserver kommt (Lernende). */
+  K.HTTP = typeof location !== "undefined" && /^https?:$/.test(location.protocol);
+  K.LAN = K.HTTP && /[?&]lan=1\b/.test(location.search);
+  K.lanInfo = null;   /* {ips:[...], port:n}, sobald der Spielserver geantwortet hat */
+  K.lanProbe = () => (K.HTTP ? fetch("/lan/info", { cache: "no-store" }).then(r => { if (!r.ok) throw 0; return r.json(); }).then(j => { if (j && j.ips) { K.lanInfo = j; K.LAN = true; } return K.lanInfo; }).catch(() => null) : Promise.resolve(null));
+  if (K.HTTP) K.lanProbe();
+
+  /* ---------- QR-Code (eigener Generator, keine Bibliothek, funktioniert ohne Internet) ----------
+     K.qr(text, ecl) -> Matrix (Array von Zeilen mit true = dunkel). Byte-Modus (UTF-8), Version 1 bis 20, ecl "L" | "M" | "Q" | "H".
+     K.qrDraw(canvas, text, px, ecl) zeichnet den Code mit weißem Rand (Ruhezone) als Rasterbild. */
+  const QR_ECC = { L: [7,10,15,20,26,18,20,24,30,18,20,24,26,30,22,24,28,30,28,28], M: [10,16,26,18,24,16,18,22,22,26,30,22,22,24,24,28,28,26,26,26],
+    Q: [13,22,18,26,18,24,18,22,20,24,28,26,24,20,30,24,28,28,26,30], H: [17,28,22,16,22,28,26,26,24,28,24,28,22,24,24,30,28,28,26,28] };
+  const QR_BLK = { L: [1,1,1,1,1,2,2,2,2,4,4,4,4,4,6,6,6,6,7,8], M: [1,1,2,2,2,4,4,4,5,5,5,8,9,9,10,10,11,13,14,16],
+    Q: [1,1,2,2,4,4,6,6,8,8,8,10,12,16,12,17,16,18,21,20], H: [1,1,2,4,4,4,5,6,8,8,11,11,16,16,18,16,19,21,25,25] };
+  const QR_FMT = { L: 1, M: 0, Q: 3, H: 2 };
+  const qrRaw = v => { let r = (16 * v + 128) * v + 64; if (v >= 2) { const a = Math.floor(v / 7) + 2; r -= (25 * a - 10) * a - 55; if (v >= 7) r -= 36; } return r; };
+  const qrGexp = [], qrGlog = []; (() => { let x = 1; for (let i = 0; i < 255; i++) { qrGexp[i] = x; qrGlog[x] = i; x <<= 1; if (x & 256) x ^= 0x11D; } })();
+  const qrMul = (a, b) => (a && b) ? qrGexp[(qrGlog[a] + qrGlog[b]) % 255] : 0;
+  const qrRsDiv = n => { const r = new Array(n).fill(0); r[n - 1] = 1; let root = 1; for (let i = 0; i < n; i++) { for (let j = 0; j < n; j++) { r[j] = qrMul(r[j], root); if (j + 1 < n) r[j] ^= r[j + 1]; } root = qrMul(root, 2); } return r; };
+  const qrRsRem = (data, div) => { const r = new Array(div.length).fill(0); data.forEach(b => { const f = b ^ r.shift(); r.push(0); div.forEach((c, i) => { r[i] ^= qrMul(c, f); }); }); return r; };
+  K.qr = (text, ecl) => {
+    ecl = ecl || "M"; const bytes = Array.from(new TextEncoder().encode(text)); let ver = 0, cap = 0;
+    for (let v = 1; v <= 20; v++) { const dc = Math.floor(qrRaw(v) / 8) - QR_ECC[ecl][v - 1] * QR_BLK[ecl][v - 1]; if (4 + (v <= 9 ? 8 : 16) + bytes.length * 8 <= dc * 8) { ver = v; cap = dc; break; } }
+    if (!ver) throw new Error("Text zu lang für den QR-Code");
+    const bits = []; const put = (val, n) => { for (let i = n - 1; i >= 0; i--) bits.push((val >>> i) & 1); };
+    put(4, 4); put(bytes.length, ver <= 9 ? 8 : 16); bytes.forEach(b => put(b, 8)); put(0, Math.min(4, cap * 8 - bits.length)); while (bits.length % 8) bits.push(0);
+    for (let pad = 0xEC; bits.length < cap * 8; pad ^= 0xEC ^ 0x11) put(pad, 8);
+    const data = []; for (let i = 0; i < bits.length; i += 8) { let b = 0; for (let j = 0; j < 8; j++) b = (b << 1) | bits[i + j]; data.push(b); }
+    const nb = QR_BLK[ecl][ver - 1], eccLen = QR_ECC[ecl][ver - 1], raw = Math.floor(qrRaw(ver) / 8), nShort = nb - raw % nb, shortLen = Math.floor(raw / nb), div = qrRsDiv(eccLen), blocks = [];
+    for (let i = 0, k = 0; i < nb; i++) { const len = shortLen - eccLen + (i < nShort ? 0 : 1), d = data.slice(k, k + len); k += len; const e = qrRsRem(d, div); if (i < nShort) d.push(0); blocks.push({ d, e, pad: i < nShort }); }
+    const all = []; for (let i = 0; i < blocks[blocks.length - 1].d.length; i++) blocks.forEach((b, j) => { if (i !== shortLen - eccLen || !b.pad) all.push(b.d[i]); }); for (let i = 0; i < eccLen; i++) blocks.forEach(b => all.push(b.e[i]));
+    const size = ver * 4 + 17, M = Array.from({ length: size }, () => new Array(size).fill(false)), F = Array.from({ length: size }, () => new Array(size).fill(false));
+    const setF = (x, y, d) => { if (x >= 0 && x < size && y >= 0 && y < size) { M[y][x] = d; F[y][x] = true; } };
+    for (let i = 0; i < size; i++) { setF(6, i, i % 2 === 0); setF(i, 6, i % 2 === 0); }
+    [[3, 3], [size - 4, 3], [3, size - 4]].forEach(([cx, cy]) => { for (let dy = -4; dy <= 4; dy++) for (let dx = -4; dx <= 4; dx++) { const d = Math.max(Math.abs(dx), Math.abs(dy)); setF(cx + dx, cy + dy, d !== 2 && d !== 4); } });
+    if (ver >= 2) { const na = Math.floor(ver / 7) + 2, step = ver === 32 ? 26 : Math.ceil((ver * 4 + 4) / (na * 2 - 2)) * 2, pos = [6]; for (let p = size - 7; pos.length < na; p -= step) pos.splice(1, 0, p);
+      pos.forEach((cx, i) => pos.forEach((cy, j) => { if ((i === 0 && j === 0) || (i === 0 && j === na - 1) || (i === na - 1 && j === 0)) return; for (let dy = -2; dy <= 2; dy++) for (let dx = -2; dx <= 2; dx++) setF(cx + dx, cy + dy, Math.max(Math.abs(dx), Math.abs(dy)) !== 1); })); }
+    const fmt = mask => { const d = (QR_FMT[ecl] << 3) | mask; let r = d; for (let i = 0; i < 10; i++) r = (r << 1) ^ ((r >>> 9) * 0x537); const b = ((d << 10) | r) ^ 0x5412, g = i => ((b >>> i) & 1) !== 0;
+      for (let i = 0; i <= 5; i++) setF(8, i, g(i)); setF(8, 7, g(6)); setF(8, 8, g(7)); setF(7, 8, g(8)); for (let i = 9; i < 15; i++) setF(14 - i, 8, g(i));
+      for (let i = 0; i < 8; i++) setF(size - 1 - i, 8, g(i)); for (let i = 8; i < 15; i++) setF(8, size - 15 + i, g(i)); setF(8, size - 8, true); };
+    fmt(0);
+    if (ver >= 7) { let r = ver; for (let i = 0; i < 12; i++) r = (r << 1) ^ ((r >>> 11) * 0x1F25); const b = (ver << 12) | r; for (let i = 0; i < 18; i++) { const bit = ((b >>> i) & 1) !== 0, a = size - 11 + i % 3, c = Math.floor(i / 3); setF(a, c, bit); setF(c, a, bit); } }
+    let bi = 0; for (let right = size - 1; right >= 1; right -= 2) { if (right === 6) right = 5; for (let v = 0; v < size; v++) for (let j = 0; j < 2; j++) { const x = right - j, up = ((right + 1) & 2) === 0, y = up ? size - 1 - v : v;
+      if (!F[y][x] && bi < all.length * 8) { M[y][x] = ((all[bi >>> 3] >>> (7 - (bi & 7))) & 1) !== 0; bi++; } } }
+    const MASK = [(x, y) => (x + y) % 2 === 0, (x, y) => y % 2 === 0, (x, y) => x % 3 === 0, (x, y) => (x + y) % 3 === 0, (x, y) => (Math.floor(x / 3) + Math.floor(y / 2)) % 2 === 0,
+      (x, y) => x * y % 2 + x * y % 3 === 0, (x, y) => (x * y % 2 + x * y % 3) % 2 === 0, (x, y) => ((x + y) % 2 + x * y % 3) % 2 === 0];
+    const apply = m => { for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) if (!F[y][x] && MASK[m](x, y)) M[y][x] = !M[y][x]; };
+    const penalty = () => { let p = 0; const line = get => { let run = 1, hist = []; for (let i = 1; i <= size; i++) { if (i < size && get(i) === get(i - 1)) run++; else { hist.push(run); if (run >= 5) p += 3 + run - 5; run = 1; } }
+        const s = hist.join(","); const pat = /(^|,)(\d+),1,3,1,1(,|$)/; if (hist.length >= 5) for (let k = 0; k + 4 < hist.length; k++) { const [a, b, c, d, e] = hist.slice(k, k + 5); if (b === 1 && c === 3 && d === 1 && e === 1 && (a >= 4 || (hist[k + 5] || 0) >= 4)) p += 40; } };
+      for (let y = 0; y < size; y++) line(i => M[y][i]); for (let x = 0; x < size; x++) line(i => M[i][x]);
+      for (let y = 0; y < size - 1; y++) for (let x = 0; x < size - 1; x++) if (M[y][x] === M[y][x + 1] && M[y][x] === M[y + 1][x] && M[y][x] === M[y + 1][x + 1]) p += 3;
+      let dark = 0; M.forEach(r => r.forEach(c => { if (c) dark++; })); p += Math.floor(Math.abs(dark * 20 - size * size * 10) / (size * size)) * 10; return p; };
+    let best = 0, bp = Infinity; for (let m = 0; m < 8; m++) { apply(m); fmt(m); const p = penalty(); if (p < bp) { bp = p; best = m; } apply(m); }
+    apply(best); fmt(best); return M;
+  };
+  K.qrDraw = (cv, text, px, ecl) => { const M = K.qr(text, ecl), n = M.length, q = 4, sz = n + 2 * q; cv.width = cv.height = sz * px; const g = cv.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, cv.width, cv.height); g.fillStyle = "#000";
+    for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) if (M[y][x]) g.fillRect((x + q) * px, (y + q) * px, px, px); return M; };
+  K.rid = () => Math.random().toString(36).slice(2, 9);
+  K.esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  K.newCode = () => { const A = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"; let s = ""; for (let i = 0; i < 5; i++) s += A[Math.floor(Math.random() * A.length)]; return s; };
+  K.shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  /* Gleicher Seed = gleiche Reihenfolge (Bewertungsmodus: alle bekommen dieselbe Abfolge) */
+  K.seeded = (a, seed) => { a = a.slice(); let x = seed >>> 0; const rnd = () => { x = (x + 0x6D2B79F5) >>> 0; let t = x; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+    for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  K.med = a => { if (!a.length) return 0; const s = a.slice().sort((x, y) => x - y), h = s.length >> 1; return s.length % 2 ? s[h] : (s[h - 1] + s[h]) / 2; };
+  K.cnt = arr => { const o = {}; arr.forEach(x => { if (x != null && x !== "") o[x] = (o[x] || 0) + 1; }); return Object.entries(o).sort((a, b) => b[1] - a[1]); };
+  K.pc = x => Math.round(x * 100) + " %";
+
+  /* ---------- Vernetzung: Host = Leitstand, Gäste = Tablets ----------
+     on (Host): {open(), msg(cid, m), close(cid), err(e)}; send(cid, m)
+     on (Gast): {open(), msg(m), lost(), err(text)}; send(m) */
+  /* Transport über den Spielserver: Nachrichten gehen per POST /lan/send?to=ID in die Warteschlange des Empfängers,
+     jedes Gerät holt seine Warteschlange regelmäßig mit GET /lan/poll?me=ID ab. Die Schicht ist wie PeerJS gekapselt. */
+  const lanSend = (to, obj) => fetch("/lan/send?to=" + encodeURIComponent(to), { method: "POST", body: JSON.stringify(obj) }).then(r => r.ok).catch(() => false);
+  const lanPoll = me => fetch("/lan/poll?me=" + encodeURIComponent(me), { cache: "no-store" }).then(r => { if (!r.ok) throw 0; return r.json(); });
+  K.lanHost = (code, pfx, on) => {
+    const me = pfx + code, seen = {}, gone = {}; let alive = true, opened = false;
+    const tick = () => { if (!alive) return;
+      lanPoll(me).then(list => { if (!opened) { opened = true; on.open(); }
+        list.forEach(o => { if (!o || !o.from) return; seen[o.from] = Date.now();
+          if (gone[o.from]) { delete gone[o.from]; lanSend(o.from, { m: { __k: "back" } }); }
+          if (o.m && o.m.__k === "hi") { lanSend(o.from, { m: { __k: "ack" } }); return; }
+          if (o.m && o.m.__k === "ping") return;
+          on.msg(o.from, o.m); }); })
+        .catch(() => { if (!opened) on.err({ type: "lan", message: "Spielserver nicht erreichbar" }); })
+        .finally(() => { if (alive) setTimeout(tick, 350); }); };
+    const sweep = setInterval(() => { const t = Date.now(); Object.keys(seen).forEach(id => { if (t - seen[id] > 20000) { delete seen[id]; gone[id] = 1; on.close(id); } }); }, 5000);
+    tick();
+    return { send(cid, m) { lanSend(cid, { from: me, m }); }, destroy() { alive = false; clearInterval(sweep); } };
+  };
+  K.lanPlayer = (code, pfx, on) => {
+    const me = "p" + K.rid() + K.rid(), host = pfx + code; let alive = true, linked = false, lastOk = Date.now(), asked = 0, lost = false;
+    const hi = () => { if (!alive || linked) return; lanSend(host, { from: me, m: { __k: "hi" } });
+      if (++asked === 4) on.err("Raum nicht gefunden. Stimmt der Code? Ist die Leitstelle im Schulnetz geöffnet?"); setTimeout(hi, 2000); };
+    const tick = () => { if (!alive) return;
+      lanPoll(me).then(list => { lastOk = Date.now(); if (lost) { lost = false; linked = false; asked = 0; hi(); }
+        list.forEach(o => { if (!o || !o.m) return;
+          if (o.m.__k === "ack") { if (!linked) { linked = true; on.open(); } return; }
+          if (o.m.__k === "back") { if (linked) on.open(); return; }
+          if (linked) on.msg(o.m); }); })
+        .catch(() => { if (!lost && Date.now() - lastOk > 6000) { lost = true; if (linked) on.lost(); } })
+        .finally(() => { if (alive) setTimeout(tick, 450); }); };
+    const ping = setInterval(() => { if (linked) lanSend(host, { from: me, m: { __k: "ping" } }); }, 6000);
+    hi(); tick();
+    return { send(m) { lanSend(host, { from: me, m }); }, destroy() { alive = false; clearInterval(ping); } };
+  };
+  K.hostNet = (code, pfx, on) => {
+    if (K.BC) { const ch = new BroadcastChannel("kern-" + pfx + code);
+      ch.onmessage = e => { const m = e.data; if (m.to === "host") on.msg(m.from, m.m); };
+      setTimeout(on.open, 50);
+      return { send(cid, m) { ch.postMessage({ to: cid, m }); }, destroy() { ch.close(); } }; }
+    if (K.LAN) return K.lanHost(code, pfx, on);
+    const conns = {}; const peer = new Peer(pfx + code, { debug: 0 });
+    peer.on("open", () => on.open());
+    peer.on("connection", c => {
+      c.on("open", () => { conns[c.peer] = c; });
+      c.on("data", d => { conns[c.peer] = c; let m = d; if (typeof d === "string") { try { m = JSON.parse(d); } catch (e) { return; } } on.msg(c.peer, m); });
+      c.on("close", () => { if (conns[c.peer] === c) { delete conns[c.peer]; on.close(c.peer); } });
+      c.on("error", () => {});
+    });
+    peer.on("disconnected", () => setTimeout(() => { try { peer.reconnect(); } catch (e) {} }, 1500));
+    peer.on("error", e => on.err(e));
+    return { send(cid, m) { const c = conns[cid]; if (c && c.open) { try { c.send(JSON.stringify(m)); } catch (e) {} } }, destroy() { try { peer.destroy(); } catch (e) {} } };
+  };
+  K.playerNet = (code, pfx, on) => {
+    if (K.BC) { const me = "p" + K.rid(); const ch = new BroadcastChannel("kern-" + pfx + code);
+      ch.onmessage = e => { const m = e.data; if (m.to === me) on.msg(m.m); };
+      setTimeout(on.open, 50);
+      return { send(m) { ch.postMessage({ to: "host", from: me, m }); } }; }
+    if (K.LAN) return K.lanPlayer(code, pfx, on);
+    let conn = null; const peer = new Peer({ debug: 0 });
+    const connect = () => { conn = peer.connect(pfx + code, { reliable: true, serialization: "json" });
+      conn.on("open", () => on.open());
+      conn.on("data", d => { let m = d; if (typeof d === "string") { try { m = JSON.parse(d); } catch (e) { return; } } on.msg(m); });
+      conn.on("close", () => { on.lost(); setTimeout(connect, 2500); });
+      conn.on("error", () => {}); };
+    peer.on("open", connect);
+    peer.on("error", e => { if (e.type === "peer-unavailable") { on.err("Raum nicht gefunden. Stimmt der Code? Ist die Leitstelle geöffnet?"); setTimeout(connect, 4000); } else on.err("Verbindungsproblem: " + (e.type || e)); });
+    peer.on("disconnected", () => { try { peer.reconnect(); } catch (e) {} });
+    return { send(m) { if (conn && conn.open) { try { conn.send(JSON.stringify(m)); } catch (e) {} } } };
+  };
+
+  /* ---------- Bewertung ----------
+     g = { w: Gewicht Lösungsgrad in %, ziel: Entscheidungen für vollen Umfang, scale: "punkte"|"noten",
+           th: {punkte:[...], noten:[...]} Schwellen in %, over: {tid: manuelle Note} }
+     Gesamtwert = w·Lösungsgrad + (1−w)·Umfang                                           */
+  K.gsDefault = maxDec => ({ w: 70, ziel: Math.max(10, Math.round(maxDec * 0.8)), scale: "punkte",
+    th: { punkte: [95, 90, 85, 80, 75, 70, 65, 60, 55, 50, 45, 40, 33, 27, 20, 0], noten: [85, 70, 55, 40, 20, 0] }, over: {} });
+  K.grade = (g, score) => { const th = g.th[g.scale];
+    for (let i = 0; i < th.length; i++) if (score * 100 >= th[i]) return g.scale === "punkte" ? String(15 - i) : String(i + 1);
+    return g.scale === "punkte" ? "0" : "6"; };
+  /* cfg = { actN: {S:"Senden",…}, errN: {Einordnung:"…"}, rankOf(team) -> Text } */
+  K.personStats = (log, teams, g, cfg) => teams.map(t => {
+    const all = log.filter(e => e.tid === t.tid), dec = all.filter(e => e.k !== "skip"), n = dec.length, ok = dec.filter(e => e.ok).length, bad = n - ok;
+    const arch = n ? dec.filter(e => e.docs > 0).length / n : 0, fast = dec.filter(e => e.ms < 8000 && !e.docs).length, skips = all.length - n;
+    const errs = K.cnt(dec.filter(e => !e.ok).map(e => e.err));
+    const conf = K.cnt(dec.filter(e => !e.ok && e.err === "Einordnung").map(e => cfg.actN[e.a] + " statt " + cfg.actN[e.sol]));
+    const rep = K.cnt(dec.filter(e => !e.ok).map(e => e.id)).filter(x => x[1] > 1).length;
+    const quote = n ? ok / n : 0, umf = Math.min(1, n / Math.max(1, g.ziel)), score = (g.w / 100) * quote + (1 - g.w / 100) * umf;
+    const ws = [];
+    if (n < 3) ws.push("zu wenige Entscheidungen für eine Aussage");
+    else {
+      ws.push(arch >= .7 ? "prüft fast immer im Archiv nach" : arch >= .4 ? "nutzt das Archiv bei etwa der Hälfte" : "entscheidet meist ohne Blick ins Archiv");
+      if (fast / n >= .3) ws.push("viele schnelle Entscheidungen ohne Prüfung");
+      if (skips >= 3) ws.push("stellt schwierige Meldungen oft zurück");
+      if (rep) ws.push("wiederholt Fehler bei derselben Meldung");
+      if (bad >= 2 && errs[0]) ws.push("Fehlerschwerpunkt: " + (cfg.errN[errs[0][0]] || errs[0][0]) + (errs[0][0] === "Einordnung" && conf[0] ? " (meist " + conf[0][0] + ")" : ""));
+    }
+    const auto = K.grade(g, score), fin = g.over[t.tid] != null && g.over[t.tid] !== "" ? g.over[t.tid] : auto;
+    return { t, name: t.name, rank: cfg.rankOf ? cfg.rankOf(t) : "", n, ok, bad, quote, fq: n ? bad / n : 0, arch,
+      medS: Math.round(K.med(dec.map(e => Math.min(e.ms, 300000))) / 1000), fast, skips, rueges: t.rueges || 0,
+      eW: dec.filter(e => e.err === "Einordnung").length, rep, umf, score, auto, fin, ws: ws.join("; ") };
+  }).sort((a, b) => a.name.localeCompare(b.name, "de"));
+  /* itemInfo(id) -> {lab, txt, sol, solTxt, exp} */
+  K.itemStats = (log, itemInfo, actN) => { const L = log.filter(e => e.k !== "skip"), by = {};
+    L.forEach(e => { (by[e.id] = by[e.id] || []).push(e); });
+    return Object.entries(by).map(([id, es]) => { const I = itemInfo(id), bad = es.filter(e => !e.ok);
+      return { I, n: es.length, bad: bad.length, fq: bad.length / es.length, wAct: K.cnt(bad.map(e => actN[e.a])), errs: K.cnt(bad.map(e => e.err)), who: new Set(es.map(e => e.tid)).size }; })
+      .sort((a, b) => b.bad - a.bad || b.fq - a.fq); };
+  /* Verwechslungen: Zeile = richtige Entscheidung, Spalte = gewählte Entscheidung */
+  K.confusion = (log, letters) => { const M = {}; letters.forEach(s => { M[s] = {}; letters.forEach(t => { M[s][t] = 0; }); });
+    log.filter(e => e.k !== "skip" && M[e.sol] && M[e.sol][e.a] != null).forEach(e => { M[e.sol][e.a]++; }); return M; };
+
+  /* ---------- Export ohne Bibliothek: Excel (xlsx) und Druckbericht (PDF über den Druckdialog) ---------- */
+  const CRCT = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+  K.crc32 = u => { let c = 0xFFFFFFFF; for (let i = 0; i < u.length; i++) c = CRCT[(c ^ u[i]) & 255] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; };
+  K.zipStore = files => { const enc = new TextEncoder(), parts = [], cen = []; let off = 0;
+    files.forEach(f => { const name = enc.encode(f.name), data = enc.encode(f.data), crc = K.crc32(data);
+      const h = new DataView(new ArrayBuffer(30)); h.setUint32(0, 0x04034b50, true); h.setUint16(4, 20, true); h.setUint16(6, 0x0800, true); h.setUint32(14, crc, true); h.setUint32(18, data.length, true); h.setUint32(22, data.length, true); h.setUint16(26, name.length, true);
+      parts.push(new Uint8Array(h.buffer), name, data);
+      const c = new DataView(new ArrayBuffer(46)); c.setUint32(0, 0x02014b50, true); c.setUint16(4, 20, true); c.setUint16(6, 20, true); c.setUint16(8, 0x0800, true); c.setUint32(16, crc, true); c.setUint32(20, data.length, true); c.setUint32(24, data.length, true); c.setUint16(28, name.length, true); c.setUint32(42, off, true);
+      cen.push(new Uint8Array(c.buffer), name); off += 30 + name.length + data.length; });
+    const csz = cen.reduce((s, x) => s + x.length, 0), e = new DataView(new ArrayBuffer(22)); e.setUint32(0, 0x06054b50, true); e.setUint16(8, files.length, true); e.setUint16(10, files.length, true); e.setUint32(12, csz, true); e.setUint32(16, off, true);
+    return new Blob([...parts, ...cen, new Uint8Array(e.buffer)], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" }); };
+  K.colL = i => { let s = ""; i++; while (i) { const m = (i - 1) % 26; s = String.fromCharCode(65 + m) + s; i = Math.floor((i - 1) / 26); } return s; };
+  K.xe = s => String(s == null ? "" : s).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  K.sheetXml = (rows, widths) => `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews>`
+    + `<cols>${widths.map((w, i) => `<col min="${i + 1}" max="${i + 1}" width="${w}" customWidth="1"/>`).join("")}</cols><sheetData>`
+    + rows.map((r, ri) => `<row r="${ri + 1}">` + r.map((v, ci) => { const ref = K.colL(ci) + (ri + 1), s = ri === 0 ? ' s="1"' : (v && typeof v === "object" && v.p != null ? ' s="2"' : "");
+        if (v && typeof v === "object" && v.p != null) return `<c r="${ref}"${s}><v>${v.p}</v></c>`;
+        if (typeof v === "number" && isFinite(v)) return `<c r="${ref}"${s}><v>${v}</v></c>`;
+        return `<c r="${ref}" t="inlineStr"${s}><is><t xml:space="preserve">${K.xe(v)}</t></is></c>`; }).join("") + `</row>`).join("")
+    + `</sheetData></worksheet>`;
+  /* sheets = [{name, rows, widths}]; Zellen: Zahl, Text oder {p: 0.83} für Prozent */
+  K.xlsx = (filename, sheets) => {
+    const ct = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>${sheets.map((_, i) => `<Override PartName="/xl/worksheets/sheet${i + 1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join("")}</Types>`;
+    const files = [{ name: "[Content_Types].xml", data: ct },
+      { name: "_rels/.rels", data: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>` },
+      { name: "xl/workbook.xml", data: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets>${sheets.map((s, i) => `<sheet name="${K.xe(s.name)}" sheetId="${i + 1}" r:id="rId${i + 1}"/>`).join("")}</sheets></workbook>` },
+      { name: "xl/_rels/workbook.xml.rels", data: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${sheets.map((_, i) => `<Relationship Id="rId${i + 1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet${i + 1}.xml"/>`).join("")}<Relationship Id="rId${sheets.length + 1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>` },
+      { name: "xl/styles.xml", data: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><numFmts count="1"><numFmt numFmtId="164" formatCode="0%"/></numFmts><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font></fonts><fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill></fills><borders count="1"><border/></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="3"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1" applyAlignment="1"><alignment wrapText="1" vertical="top"/></xf><xf numFmtId="164" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/></cellXfs><cellStyles count="1"><cellStyle name="Standard" xfId="0" builtinId="0"/></cellStyles></styleSheet>` }]
+      .concat(sheets.map((s, i) => ({ name: `xl/worksheets/sheet${i + 1}.xml`, data: K.sheetXml(s.rows, s.widths) })));
+    const a = document.createElement("a"); a.href = URL.createObjectURL(K.zipStore(files)); a.download = filename; document.body.appendChild(a); a.click();
+    setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500); };
+  /* html = fertiger Berichtsinhalt; öffnet den Druckdialog (als PDF speichern) */
+  K.printHtml = (title, html) => { const w = window.open("", "_blank"); if (!w) { alert("Bitte Pop-ups erlauben, dann klappt der Druck."); return; }
+    w.document.write(`<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><title>${K.esc(title)}</title><style>@page{size:A4;margin:14mm}body{font:11pt/1.35 sans-serif;color:#000}h1{font-size:16pt;margin:0 0 6px}h2{font-size:13pt;margin:14px 0 6px}table{border-collapse:collapse;width:100%;margin-bottom:8px}td,th{border:1px solid #888;padding:3px 5px;vertical-align:top;text-align:left}th{background:#e8e8e8}</style></head><body>${html}</body></html>`);
+    w.document.close(); setTimeout(() => { w.focus(); w.print(); }, 300); };
+  /* ganzes, fertiges Dokument (A4-Seiten) in neuem Fenster drucken; das Dokument rechnet seine Schriftgrößen selbst */
+  K.printSeite = doc => { const w = window.open("", "_blank"); if (!w) { alert("Bitte Pop-ups erlauben, dann klappt der Druck."); return; }
+    w.document.write(doc); w.document.close(); setTimeout(() => { w.focus(); w.print(); }, 1800); };
+  return K;
+})();
+</script>
+<script>const FALL0 = {"titel": "Der Schlüssel zur Turmuhr", "titelbild": "titel", "akte": [], "mappe": [], "bericht": null}; let FALL = FALL0;</script>
+<script>/* ===== Turmuhr · Spiellogik und Oberfläche =====
+   Eine Datei für Leitstelle (Lehrkraft-Datei) und Schülerdatei. Die Leitstelle ist die Datenbank:
+   Sie bildet Gruppen, prüft alle Antworten, verteilt die Karten je Rolle und hält den Fallstand.
+   Die Schülerdatei enthält keine Lösungen und keine Karten. */
+const WM = (() => {
+  const K = KERN;
+  const ROLLE = document.body.dataset.rolle;
+  const PFX = "wm-";
+  const app = document.getElementById("app");
+  const $ = id => document.getElementById(id);
+  const esc = K.esc;
+  const norm = s => String(s == null ? "" : s).toLowerCase().replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue").replace(/ß/g, "ss").replace(/[^a-z0-9]/g, "");
+  const ALLE = [];
+  /* ---------- Einstellungen: Schule und 3. Advent ----------
+     Die Texte in inhalt.json enthalten Platzhalter ({schule}, {do}, {fr}, {vorfr}, {adv3}, {adv4}).
+     einstellen() setzt sie in allen Aufgaben, Unterlagen und im Bericht ein. Do = 3. Advent + 4 Tage, Fr = + 5,
+     Fr davor = 3. Advent - 2, 4. Advent = + 7. Uhrzeiten und Zahlen bleiben jedes Jahr gleich. */
+  const p2 = n => String(n).padStart(2, "0");
+  const isoVon = d => d.getFullYear() + "-" + p2(d.getMonth() + 1) + "-" + p2(d.getDate());
+  const tagVon = iso => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso || "")); return m ? new Date(+m[1], +m[2] - 1, +m[3]) : null; };
+  const plusTage = (d, n) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
+  const kurz = d => p2(d.getDate()) + "." + p2(d.getMonth() + 1) + ".";
+  /* 4. Advent = Sonntag am oder vor dem 24.12.; der 3. Advent liegt eine Woche davor */
+  const adventDrei = jahr => { const w = new Date(jahr, 11, 24); return plusTage(w, -w.getDay() - 7); };
+  const standardEin = () => {
+    const h = new Date(), a = adventDrei(h.getFullYear());
+    return { schule: "Lindenschule", adv3: isoVon(h > plusTage(a, 16) ? adventDrei(h.getFullYear() + 1) : a) };
+  };
+  const einBereinigt = e => {
+    const s = standardEin(), r = Object.assign({}, s, e || {});
+    r.schule = String(r.schule || "").replace(/[<>&"'{}\\]/g, "").trim().slice(0, 40) || s.schule;
+    if (!tagVon(r.adv3)) r.adv3 = s.adv3;
+    return r;
+  };
+  const platzhalter = ein => { const d = tagVon(ein.adv3);
+    return { schule: ein.schule, do: kurz(plusTage(d, 4)), fr: kurz(plusTage(d, 5)), vorfr: kurz(plusTage(d, -2)), adv3: kurz(d), adv4: kurz(plusTage(d, 7)) }; };
+  const ersetze = (x, t) => typeof x === "string" ? x.replace(/\{(schule|do|fr|vorfr|adv3|adv4)\}/g, (_, n) => t[n])
+    : Array.isArray(x) ? x.map(v => ersetze(v, t)) : x && typeof x === "object" ? Object.fromEntries(Object.entries(x).map(([k, v]) => [k, ersetze(v, t)])) : x;
+  let EIN = null;
+  function einstellen(e) {
+    EIN = einBereinigt(e);
+    FALL = ersetze(FALL0, platzhalter(EIN));
+    ALLE.length = 0;
+    FALL.akte.forEach(a => a.aufgaben.forEach(t => ALLE.push({ akt: a.nr, t })));
+    return EIN;
+  }
+  einstellen(ROLLE === "lehrkraft" ? JSON.parse(localStorage.getItem("wm_ein") || "null") : null);
+  const finde = id => ALLE.find(x => x.t.id === id);
+  const BUCHSTABEN = ["A", "B", "C"];
+  /* Eine Aufgabe ist komplett, wenn die Hauptfrage und (falls vorhanden) die Zusatzfrage gelöst sind */
+  const komplett = (loes, t) => !!(loes[t.id] && (!t.frage2 || loes[t.id + "b"]));
+  const zeitNorm = v => String(v == null ? "" : v).toLowerCase().replace(/uhr|\s/g, "").replace(/\./g, ":").replace(/^0+(?=\d)/, "");
+  const wertNorm = (typ, v) => { v = String(v == null ? "" : v).trim(); if (typ === "zeit") return zeitNorm(v); if (/^\d/.test(v)) return v.replace(/[^\d]/g, ""); return norm(v); };
+
+  /* ---------- Leitstelle: Personen, Gruppen, Fortschritt ----------
+     H.spieler[pid] = {name, punkte, gruppe}   (gruppe = Index in H.gruppen, -1 = wartet)
+     H.gruppen[i]   = {mitglieder: [pid, ...], loes: {aufgabe: true}, notizen: []}
+     H.sperren      = [[pidA, pidB], ...]  Paare, die nicht in dieselbe Gruppe sollen */
+  const H = { loesungen: false, code: "", solo: false, net: null, spieler: {}, adressen: {}, gesendet: {}, von2pid: {}, sperren: [], gruppen: [], gestartet: false, einRechner: !/[?&]je-kind\b/.test(location.search), material: "papier", kinder: 3, frei: {}, fehler: "", hinweis: "", webadr: localStorage.getItem("wm_webadr") || "" };
+
+  const gruppeVon = pid => (H.spieler[pid] ? H.spieler[pid].gruppe : -1);
+  const klasseLoest = id => H.gruppen.some(g => g.loes[id]);
+  const gruppeLoest = (g, id) => !!(g >= 0 && H.gruppen[g] && H.gruppen[g].loes[id]);
+  /* Akt offen: freigegeben für alle, oder die Gruppe hat den Vorakt vollständig gelöst */
+  function offen(nr, pid) {
+    if (nr === 1 || H.frei[nr]) return true;
+    const g = gruppeVon(pid); if (g < 0) return false;
+    const vorher = FALL.akte.find(a => a.nr === nr - 1);
+    return vorher.aufgaben.every(t => komplett(H.gruppen[g].loes, t));
+  }
+  /* Zuteilung der Unterlagen: Dreiergruppe = je Kind eine Rolle (A, B, C). Zweiergruppe = A und B fest, die Unterlagen der
+     Rolle C werden aufgabenweise so verteilt, dass beide Kinder gleich viele Blätter haben (CZ). Ein Rechner = alle Rollen,
+     die Kinder teilen sich die Blätter untereinander (Schüler 1 bis 3, bei zwei Kindern wie bei der Zweiergruppe). */
+  const gew = (t, r) => (t.material || []).filter(m => m.rolle === r).length;
+  const CZ = (() => {
+    let a = 0, b = 0; ALLE.forEach(x => { a += gew(x.t, "A"); b += gew(x.t, "B"); });
+    const z = {};
+    ALLE.forEach(x => { const w = gew(x.t, "C"); if (w) { if (a <= b) { z[x.t.id] = 0; a += w; } else { z[x.t.id] = 1; b += w; } } });
+    return z;
+  })();
+  const gruppenGroesse = g => (H.einRechner ? (g.groesse || 3) : g.mitglieder.length);
+  function kindVon(g, t) {
+    const n = gruppenGroesse(g);
+    if (n >= 3) return { A: 0, B: 1, C: 2 };
+    if (n === 2) return { A: 0, B: 1, C: CZ[t.id] || 0 };
+    return { A: 0, B: 0, C: 0 };
+  }
+  const traegerName = (g, t, r) => { const i = kindVon(g, t)[r]; return H.einRechner ? "Schüler " + (i + 1) : (H.spieler[g.mitglieder[i]] || { name: "Schüler " + (i + 1) }).name; };
+  function rollenJe(g, pid, t) {
+    if (H.einRechner || g.mitglieder.length === 1) return ["A", "B", "C"];
+    const idx = kindVon(g, t), i = g.mitglieder.indexOf(pid);
+    return BUCHSTABEN.filter(r => idx[r] === i);
+  }
+  /* Grundrollen einer Person (für Anzeigen): Dreiergruppe A, B, C; Zweiergruppe A oder B und ein Teil von C */
+  function rollenVon(g, pid) {
+    const m = g.mitglieder, n = m.length, i = m.indexOf(pid);
+    if (n === 1) return ["A", "B", "C"];
+    return [BUCHSTABEN[i]];
+  }
+  function stand(pid) {
+    const gi = gruppeVon(pid), g = gi >= 0 ? H.gruppen[gi] : null;
+    const karten = {}, rollenJeAufgabe = {}, halter = {};
+    if (g) {
+      ALLE.forEach(x => {
+        rollenJeAufgabe[x.t.id] = rollenJe(g, pid, x.t);
+        halter[x.t.id] = Object.fromEntries(BUCHSTABEN.map(r => [r, traegerName(g, x.t, r)]));
+        if (offen(x.akt, pid)) karten[x.t.id] = (x.t.karten || []).filter(c => rollenJeAufgabe[x.t.id].includes(c.rolle));
+      });
+    }
+    return {
+      ein: EIN, gestartet: H.gestartet, einRechner: H.einRechner, material: H.material, wartet: H.gestartet && !g,
+      gruppe: g ? { nummer: gi + 1, mitglieder: g.mitglieder.map(p => H.spieler[p].name), rollen: rollenVon(g, pid), groesse: gruppenGroesse(g) } : null,
+      rollenJe: rollenJeAufgabe, halter,
+      offen: Object.fromEntries(FALL.akte.map(a => [a.nr, offen(a.nr, pid)])),
+      akteInfo: FALL.akte.map(a => ({ nr: a.nr, titel: a.titel })),
+      andere: g ? ALLE.filter(x => x.t.typ !== "bericht").every(x => komplett(g.loes, x.t)) : false,
+      geloest: g ? Object.fromEntries(Object.keys(g.loes).map(id => [id, true])) : {},
+      karten,
+      notizen: g ? g.notizen.slice(-15) : [],
+      tipps: g ? (g.tipps || []).slice(-6) : [],
+      teile: ALLE.filter(x => klasseLoest(x.t.id) && x.t.teil).map(x => ({ id: x.t.id, text: x.t.teil })),
+      bericht: g && g.bericht ? g.bericht : null,
+      fertig: g ? ALLE.every(x => g.loes[x.t.id]) : false,
+      gesamt: ALLE.length
+    };
+  }
+  function pruefe(id, wert, pid) {
+    const x = finde(id);
+    if (!x) return { ok: false, msg: "Diese Aufgabe gibt es nicht." };
+    const gi = gruppeVon(pid);
+    if (!H.gestartet) return { ok: false, msg: "Das Spiel hat noch nicht begonnen." };
+    if (gi < 0) return { ok: false, msg: "Du wartest noch auf die Einteilung in eine Gruppe." };
+    if (!offen(x.akt, pid)) return { ok: false, msg: "Dieser Akt ist für eure Gruppe noch gesperrt." };
+    if (gruppeLoest(gi, id)) return { ok: false, msg: "Eure Gruppe hat diese Aufgabe schon gelöst." };
+    const t = x.t;
+    if (t.typ === "bericht") return { ok: false, msg: "Der Bericht wird über die Abgabe geprüft." };
+    if (t.typ === "wahl") {
+      if (wert === "" || wert == null || isNaN(Number(wert))) return { ok: false, msg: "Wähle zuerst eine Antwort." };
+      return { ok: Number(wert) === t.loesung, msg: "Nicht ganz. Sprecht über eure Unterlagen und prüft es noch einmal." };
+    }
+    if (!norm(wert)) return { ok: false, msg: "Schreibt zuerst eine Antwort." };
+    return { ok: [t.loesung, ...(t.alternativen || [])].map(norm).includes(norm(wert)), msg: "Nicht ganz. Prüft eure Schreibweise und die Unterlagen." };
+  }
+
+  /* ---------- Bericht (A4-3): Prüfung nur in der Leitstelle ---------- */
+  const FEHLERART = { inhaltlich: "inhaltlich", zeitlich: "zeitlich", strukturell: "strukturell", sprachlich: "sprachlich/sachlich" };
+  function berichtText(ab) {
+    const B = FALL.bericht, P0 = Object.fromEntries(B.pool.map(i => [i.id, i]));
+    return B.abschnitte.map(s => ({ titel: s.titel, saetze: (ab[s.id] || []).filter(it => P0[it.id]).map(it => {
+      const p = P0[it.id]; let i = 0;
+      return p.text.replace(/\{\{(\d+)\}\}/g, () => p.typ === "ton" ? p.optionen[it.w == null ? 0 : it.w] : ((it.v || [])[i++] || "___"));
+    }) }));
+  }
+  function berichtPruefen(ab) {
+    const B = FALL.bericht, L = B.loesung, fehl = {}, platziert = {};
+    const add = (sec, k) => { fehl[sec] = fehl[sec] || {}; fehl[sec][k] = (fehl[sec][k] || 0) + 1; };
+    B.abschnitte.forEach(s => (ab[s.id] || []).forEach(it => { platziert[it.id] = s.id; }));
+    B.abschnitte.forEach(s => {
+      const liste = (ab[s.id] || []).filter(it => L[it.id]), ords = [];
+      if (!liste.length) add(s.id, "strukturell");
+      liste.forEach(it => {
+        const l = L[it.id];
+        if (!l.abschnitt) return add(s.id, l.kat);
+        if (l.abschnitt !== s.id) return add(s.id, "strukturell");
+        ords.push(l.ord);
+        l.blanks.forEach((b, i) => { const v = (it.v || [])[i]; if (!b.ok.map(o => wertNorm(b.typ, o)).includes(wertNorm(b.typ, v)) || !String(v || "").trim()) add(s.id, b.typ === "zeit" ? "zeitlich" : "inhaltlich"); });
+        if (l.wahl != null && it.w !== l.wahl) add(s.id, "sprachlich");
+      });
+      // Reihenfolge: Anzahl der Bausteine außerhalb der längsten nichtfallenden Folge
+      const best = ords.map(() => 1);
+      for (let i = 0; i < ords.length; i++) for (let j = 0; j < i; j++) if (ords[j] <= ords[i]) best[i] = Math.max(best[i], best[j] + 1);
+      const falsch = ords.length - Math.max(0, ...best);
+      for (let k = 0; k < falsch; k++) add(s.id, s.id === "s2" ? "zeitlich" : "strukturell");
+    });
+    Object.keys(L).forEach(id => { if (L[id].abschnitt && !platziert[id]) add(L[id].abschnitt, "inhaltlich"); });
+    const hinweise = B.abschnitte.filter(s => fehl[s.id]).map((s, i) => ({ nr: B.abschnitte.indexOf(s) + 1, titel: s.titel, fehler: Object.entries(fehl[s.id]).map(([k, n]) => ({ art: FEHLERART[k], n })) }));
+    const summe = Object.values(fehl).reduce((a, o) => a + Object.values(o).reduce((x, y) => x + y, 0), 0);
+    return { hinweise, summe };
+  }
+  function berichtAbgabe(gi, ab) {
+    const g = H.gruppen[gi], pid = g.mitglieder[0];
+    const andere = ALLE.filter(x => x.t.typ !== "bericht").every(x => komplett(g.loes, x.t));
+    if (!andere || (g.bericht && g.bericht.fertig) || !ab || typeof ab !== "object") return;
+    const sauber = {};
+    FALL.bericht.abschnitte.forEach(s => { sauber[s.id] = (Array.isArray(ab[s.id]) ? ab[s.id] : []).slice(0, 30).map(it => ({ id: String(it.id), v: (Array.isArray(it.v) ? it.v : []).slice(0, 4).map(v => String(v).replace(/[<>]/g, "").slice(0, 40)), w: Number.isInteger(it.w) ? it.w : null })); });
+    const r = berichtPruefen(sauber), versuch = ((g.bericht && g.bericht.versuch) || 0) + 1;
+    const fertig = r.summe === 0 || versuch >= 2;
+    g.bericht = { versuch, fertig, summe: r.summe, hinweise: r.hinweise, text: berichtText(sauber) };
+    if (fertig) { g.loes["A4-3"] = true; g.zuletzt = Date.now(); g.mitglieder.forEach(p => { H.spieler[p].punkte++; }); }
+  }
+
+  /* Gruppenverteilung: größtmöglich viele Dreiergruppen, der Rest Zweiergruppen.
+     Gesperrte Paare landen nie in derselben Gruppe. Mehrere zufällige Versuche. */
+  const gesperrt = (a, b) => H.sperren.some(([x, y]) => (x === a && y === b) || (x === b && y === a));
+  function verteile(pids) {
+    const n = pids.length;
+    if (n < 2) return null;
+    let t = Math.floor(n / 3);
+    while (t >= 0 && (n - 3 * t) % 2 !== 0) t--;
+    if (t < 0) return null;
+    const groessen = [...Array(t).fill(3), ...Array((n - 3 * t) / 2).fill(2)];
+    for (let versuch = 0; versuch < 500; versuch++) {
+      const mix = K.shuffle(pids); let i = 0; const gr = [];
+      groessen.forEach(s => { gr.push(mix.slice(i, i + s)); i += s; });
+      const ok = gr.every(g => { for (let a = 0; a < g.length; a++) for (let b = a + 1; b < g.length; b++) if (gesperrt(g[a], g[b])) return false; return true; });
+      if (ok) return gr;
+    }
+    return null;
+  }
+  function gruppeAnlegen(p) { H.gruppen.push({ mitglieder: [p], groesse: H.kinder, loes: {}, notizen: [], tipps: [], zuletzt: Date.now() }); H.spieler[p].gruppe = H.gruppen.length - 1; }
+  /* Einteilung: alle (Start) oder nur die Wartenden (später dazugekommene) */
+  function gruppenBilden(nurWartende) {
+    const pids = Object.keys(H.spieler).filter(p => p !== "solo" && (!nurWartende || H.spieler[p].gruppe < 0));
+    if (H.einRechner) {  // jeder Rechner ist eine Gruppe (3 Kinder an einem Gerät)
+      if (!pids.length) { H.hinweis = "Noch kein Rechner hat sich angemeldet."; leitRender(); return false; }
+      if (!nurWartende) { H.gruppen = []; H.frei = {}; }
+      pids.forEach(gruppeAnlegen);
+      H.gestartet = true; H.hinweis = ""; alleSenden(); leitRender(); return true;
+    }
+    const gr = verteile(pids);
+    if (!gr) {
+      H.hinweis = pids.length < 2 ? "Mindestens zwei Personen werden für Gruppen gebraucht." : "Mit den gesperrten Paaren gibt es keine Einteilung. Löst eine Sperre oder wechselt die Person.";
+      leitRender(); return false;
+    }
+    if (!nurWartende) { H.gruppen = []; H.frei = {}; }
+    gr.forEach(m => { H.gruppen.push({ mitglieder: m, loes: {}, notizen: [], tipps: [], zuletzt: Date.now() }); m.forEach(p => { H.spieler[p].gruppe = H.gruppen.length - 1; }); });
+    H.gestartet = true; H.hinweis = "";
+    alleSenden(); leitRender(); return true;
+  }
+
+  /* Nachrichten: Schlüssel ist immer die Person (pid), nicht die Verbindung */
+  function hostMsg(von, m) {
+    if (!m || typeof m !== "object") return;
+    if (m.t === "join") {
+      const pid = String(m.pid || "").slice(0, 40) || K.rid();
+      H.von2pid[von] = pid; H.adressen[pid] = von;
+      if (!H.spieler[pid]) H.spieler[pid] = { name: "Gast", punkte: 0, gruppe: -1 };
+      H.spieler[pid].name = String(m.name || "Gast").replace(/[<>]/g, "").slice(0, 60) || "Gast";
+      if (H.einRechner && H.gestartet && H.spieler[pid].gruppe < 0) gruppeAnlegen(pid);
+      H.gesendet[pid] = {};
+      standSenden(pid);
+      leitRender(); return;
+    }
+    const pid = H.von2pid[von]; if (!pid || !H.spieler[pid]) return;
+    const gi = gruppeVon(pid);
+    if (m.t === "antwort") {
+      const r = pruefe(m.id, m.wert, pid);
+      if (r.ok) {
+        H.gruppen[gi].loes[m.id] = true; H.gruppen[gi].zuletzt = Date.now();
+        if (!H.solo) H.gruppen[gi].mitglieder.forEach(p => { H.spieler[p].punkte++; });
+      }
+      senden(pid, { t: "rueck", id: m.id, ok: r.ok, msg: r.ok ? "" : r.msg });
+    } else if (m.t === "antwort2" && gi >= 0 && H.gestartet) {
+      const x = finde(m.id), g = H.gruppen[gi];
+      let ok = false, msg = "Dazu steht etwas in euren Unterlagen. Sucht noch einmal.";
+      if (x && x.t.frage2 && g.loes[m.id] && !g.loes[m.id + "b"]) {
+        const f = x.t.frage2, typ = /uhr|:/.test(f.loesung) ? "zeit" : "wort";
+        ok = [f.loesung, ...(f.alternativen || [])].map(v => wertNorm(typ, v)).includes(wertNorm(typ, m.wert)) && !!String(m.wert).trim();
+        if (ok) { g.loes[m.id + "b"] = true; g.zuletzt = Date.now(); }
+      }
+      senden(pid, { t: "rueck", id: m.id + "b", ok, msg: ok ? "" : msg });
+    } else if (m.t === "bericht" && gi >= 0 && H.gestartet) {
+      berichtAbgabe(gi, m.ab);
+    } else if (m.t === "notiz" && gi >= 0) {
+      const text = String(m.text || "").replace(/[<>]/g, "").trim().slice(0, 200);
+      if (text) H.gruppen[gi].notizen.push({ von: H.spieler[pid].name, text });
+    }
+    alleSenden(); leitRender();
+  }
+  function senden(pid, m) {
+    if (pid === "solo") { if (P.lokal) localPlayerMsg(m); }
+    else if (H.net && H.adressen[pid]) H.net.send(H.adressen[pid], m);
+  }
+  /* Inhalte für die Schülerdatei (leere Hülle): je offenem Akt Aufgaben ohne Lösungen, die eigenen Unterlagen und (erst wenn
+     alle anderen Aufgaben gelöst sind) die Berichtsbausteine. Gesendet wird nur, was neu oder geändert ist. */
+  function inhalteSenden(pid) {
+    if (pid === "solo" || !H.net) return;
+    const gi = gruppeVon(pid); if (gi < 0 || !H.gestartet) return;
+    const g = H.gruppen[gi], S = (FALL.schueler || {}), sent = (H.gesendet[pid] = H.gesendet[pid] || {});
+    const andere = ALLE.filter(x => x.t.typ !== "bericht").every(x => komplett(g.loes, x.t));
+    (S.akte || []).forEach(a => {
+      if (!offen(a.nr, pid)) return;
+      const docs = {};
+      a.aufgaben.forEach(t => {
+        const rollen = rollenJe(g, pid, t);
+        (FALL.mappe || []).filter(d => d.aufgaben.includes(t.id) && rollen.includes(d.rolle)).forEach(d => { docs[d.id] = d; });
+      });
+      const hatBericht = a.aufgaben.some(t => t.typ === "bericht");
+      const sig = Object.keys(docs).sort().join(",") + "|" + (hatBericht && andere ? "b" : "");
+      if (sent[a.nr] === sig) return;
+      sent[a.nr] = sig;
+      senden(pid, { t: "inhalt", nr: a.nr, akt: a, mappe: Object.values(docs), bericht: hatBericht && andere ? S.bericht : null });
+    });
+  }
+  function standSenden(pid) { inhalteSenden(pid); senden(pid, { t: "stand", s: stand(pid) }); }
+  function alleSenden() { Object.keys(H.spieler).forEach(standSenden); }
+  function leitungStarten(solo) {
+    if (!H.code) H.code = String(1000 + Math.floor(Math.random() * 9000));
+    H.solo = solo;
+    if (solo) {
+      H.spieler = { solo: { name: "Selbst ausprobieren", punkte: 0, gruppe: 0 } };
+      H.gruppen = [{ mitglieder: ["solo"], loes: {}, notizen: [], tipps: [], zuletzt: Date.now() }];
+      H.gestartet = true;
+      P.lokal = true; P.name = "Selbst ausprobieren"; P.verbunden = true;
+      hostMsg("solo", { t: "join", name: P.name, pid: "solo" });
+    } else {
+      H.net = K.hostNet(H.code, PFX, {
+        open() { H.fehler = ""; leitRender(); },
+        msg: hostMsg,
+        close() { leitRender(); },
+        err(e) { H.fehler = (e && e.message) || String(e); leitRender(); }
+      });
+    }
+    rend();
+  }
+  function schuelerUrl() {
+    let base = K.LAN && K.lanInfo && K.lanInfo.ips && K.lanInfo.ips.length ? "http://" + K.lanInfo.ips[0] + ":" + K.lanInfo.port + "/" : H.webadr;
+    if (!base) return "";
+    if (!/\/$/.test(base)) base += "/";
+    return base + "Turmuhr_Schueler.html?code=" + H.code + (K.LAN ? "&lan=1" : "");
+  }
+  const loesungText = t => t.typ === "wahl" ? String.fromCharCode(97 + t.loesung) + ") " + esc(t.optionen[t.loesung]) : esc(t.loesung);
+  const pidsOhneSolo = () => Object.keys(H.spieler).filter(p => p !== "solo");
+  const nameVon = pid => (H.spieler[pid] ? H.spieler[pid].name : "?");
+
+  /* aktueller Akt: der erste, der nicht komplett gelöst ist (gibt null zurück, wenn alles gelöst ist) */
+  function aktuellerAkt(loes) { return FALL.akte.find(a => !a.aufgaben.every(t => komplett(loes, t))) || null; }
+  function leitRender() {
+    const a = document.activeElement, id = a && a.id, pos = a && a.selectionStart;
+    leitRender0();
+    if (id && $(id) && /^tipp/.test(id)) { const n = $(id); n.focus(); try { n.setSelectionRange(pos, pos); } catch (e) { /* kein Textfeld */ } }
+  }
+  function leitRender0() {
+    const el = $("leit"); if (!el) return;
+    const pids = pidsOhneSolo(), wartend = pids.filter(p => H.spieler[p].gruppe < 0);
+    const gel = ALLE.filter(x => klasseLoest(x.t.id)).length;
+    const modus = H.solo ? "Ausprobieren (ohne Netz)" : K.LAN ? "Schulnetz-Modus" : K.BC ? "Test ohne Internet" : "Mehrspieler über das Internet";
+    let h = `<div class="hero"><div><div class="klein">Leitstelle · ${esc(modus)}</div>
+      <div class="code">${H.solo ? "–" : esc(H.code)}</div><div class="klein">${H.solo ? "Keine Lernenden. Du spielst selbst unten." : "Code für die Lernenden"}</div>
+      ${H.fehler ? `<div class="warn">Netz: ${esc(H.fehler)}</div>` : ""}${H.hinweis ? `<div class="warn">${esc(H.hinweis)}</div>` : ""}</div>
+      <div class="aktionen">${H.solo ? "" : (H.gestartet ? (wartend.length ? `<button class="btn" data-aktion="einteilen">Wartende einteilen (${wartend.length})</button>` : "") : `<button class="btn" data-aktion="start">${H.einRechner ? `Spiel starten (${pids.length} Rechner)` : "Spiel starten und Gruppen bilden"}</button>${H.einRechner ? `<button class="btn ghost" data-aktion="kinder">Kinder pro Rechner: ${H.kinder} (wechseln)</button>` : ""}<button class="btn ghost" data-aktion="form">Spielform: ${H.einRechner ? "ein Rechner je Gruppe" : "jedes Kind ein Gerät"} (wechseln)</button>`)}
+      <button class="btn ghost" data-aktion="material">Material: ${MATERIAL_NAME[H.material]}</button>
+      <button class="btn ghost" data-aktion="loesungen">${H.loesungen ? "Lösungen ausblenden" : "Lösungen einblenden"}</button>
+      <button class="btn ghost" data-aktion="neu">Neues Spiel</button></div></div>
+      <div class="spalten"><div><h2>Akte und Aufgaben</h2>`;
+    const gruppen = H.gruppen.length || 1;
+    FALL.akte.forEach(a => {
+      const frei = H.frei[a.nr] || a.nr === 1;
+      const fertig = H.gruppen.filter(g => a.aufgaben.every(t => komplett(g.loes, t))).length;
+      h += `<section class="karte"><div class="kopfzeile"><b>Akt ${a.nr}: ${esc(a.titel)}</b>
+        <span class="chip ${frei ? "ok" : "no"}">${frei ? "für alle offen" : "nach Gruppenfortschritt"} · ${fertig} von ${H.gruppen.length} Gruppen fertig</span>
+        ${frei ? "" : `<button class="btn small" data-aktion="freigeben" data-nr="${a.nr}">Für alle freigeben</button>`}</div>`;
+      a.aufgaben.forEach(t => {
+        const n = H.gruppen.filter(g => g.loes[t.id]).length;
+        h += `<div class="aufg">${esc(t.id)} · ${esc(t.titel)}: <span class="${n ? "ok" : "dim"}">${n} von ${H.gruppen.length} Gruppen gelöst</span>
+          ${H.loesungen ? `<div class="loes">Lösung: ${loesungText(t)}</div>` : ""}</div>`;
+      });
+      h += `</section>`;
+    });
+    h += `</div><div>`;
+    { const pl = platzhalter(EIN), sperre = H.gestartet ? " disabled" : "";
+      h += `<section class="karte"><b>Einstellungen</b>
+        <label class="klein">Name der Schule<input id="ein-schule" value="${esc(EIN.schule)}" maxlength="40"${sperre}></label>
+        <label class="klein">Datum des 3. Advents (Sonntag) in diesem Jahr<input id="ein-adv3" type="date" value="${esc(EIN.adv3)}"${sperre}></label>
+        <p class="klein">Daraus ergibt sich: Donnerstag ${pl.do} · Freitag, letzter Schultag ${pl.fr} · Freitag davor ${pl.vorfr} · 4. Advent ${pl.adv4}.${tagVon(EIN.adv3).getDay() !== 0 ? ' <b>Achtung: Das gewählte Datum ist kein Sonntag.</b>' : ""}${H.gestartet ? " Nach dem Start sind die Felder gesperrt." : ""}</p>
+        ${FALL.druck ? `<button class="btn ghost" data-aktion="druck-papier">Papierunterlagen drucken (mit diesen Einstellungen)</button>` : ""}</section>`; }
+    h += `<section class="karte"><b>Schnelleinstieg</b>`;
+    if (H.solo) h += `<p class="klein">Im Ausprobier-Modus gibt es keinen Schnelleinstieg.</p>`;
+    else {
+      h += schuelerUrl() ? `<div class="qrbox"><canvas id="qr" class="qr"></canvas><div class="klein" id="qrtext"></div></div>` : `<p class="klein" id="qrtext">Trage unten die Webadresse ein, dann erscheint der QR-Code.</p>`;
+      if (!K.LAN) h += `<label class="klein">Webadresse des Ordners mit der Schülerdatei (einmal eintragen):<input id="webadr" value="${esc(H.webadr)}" placeholder="https://bildungshexe.github.io/Mystery/Turmuhr/"></label>`;
+    }
+    h += `</section>`;
+    if (!H.solo && H.einRechner) {
+      h += `<section class="karte"><b>Leitstand · Gruppen (${H.gruppen.length || pids.length} Rechner)</b>`;
+      if (!H.gestartet) h += pids.length ? `<p class="klein">Angemeldet: ${pids.map(p => esc(nameVon(p))).join(" · ")}</p>` : `<p class="klein">Noch kein Rechner angemeldet.</p>`;
+      else {
+        h += `<table class="leit"><tr><th>Gruppe</th><th>Aktuell</th><th>Gelöst</th><th>Seit letzter Lösung</th><th>Hilfe</th></tr>`;
+        H.gruppen.forEach((g, i) => {
+          const n = ALLE.filter(x => g.loes[x.t.id]).length, cur = aktuellerAkt(g.loes), min = Math.floor((Date.now() - (g.zuletzt || Date.now())) / 60000);
+          const verb = H.adressen[g.mitglieder[0]] ? "" : " ⚠ offline";
+          h += `<tr><td><b>${esc(nameVon(g.mitglieder[0]))}</b>${verb}</td><td>${cur ? "Akt " + cur.nr + ": " + esc(cur.titel) : "fertig ✅"}</td><td>${n} von ${ALLE.length} · Fakten ${ALLE.filter(x => g.loes[x.t.id + "b"]).length}/${ALLE.filter(x => x.t.frage2).length}${g.bericht ? `<br><span class="klein">Bericht: Abgabe ${g.bericht.versuch}/2, ${g.bericht.summe} Fehler${g.bericht.fertig ? " (abgegeben)" : ""}</span>` : ""}</td><td class="${n < ALLE.length && min >= 10 ? "warn" : "klein"}">${n === ALLE.length ? "Fall gelöst" : min >= 10 ? "⚠ " + min + " Min. ohne Lösung" : min + " Min."}</td><td>${hilfeZelle(g, i)}</td></tr>`;
+        });
+        h += `</table>`;
+        if (wartend.length) h += `<p class="warn">Noch nicht eingeteilt: ${wartend.map(p => esc(nameVon(p))).join(", ")}</p>`;
+      }
+      h += `<p class="klein">Jede Gruppe sieht nur ihren aktuellen Akt. Der nächste öffnet sich, sobald der Akt gelöst ist.</p>${tippPanel()}</section>`;
+    } else if (!H.solo) {
+      h += `<section class="karte"><b>Gruppen (${H.gruppen.length})</b>`;
+      if (!H.gruppen.length) h += `<p class="klein">Noch keine Gruppen. Beim Start bildet die Leitstelle sie automatisch.</p>`;
+      H.gruppen.forEach((g, i) => {
+        const n = ALLE.filter(x => g.loes[x.t.id]).length;
+        const namen = g.mitglieder.map(p => `${esc(nameVon(p))} (${rollenVon(g, p).join("+")}${g.mitglieder.length === 2 ? " + Teil von C" : ""})`).join(", ");
+        h += `<div class="aufg"><b>Gruppe ${i + 1}</b> · ${namen}<br><span class="klein">${n} von ${ALLE.length} Aufgaben · ${g.notizen.length} Notizen</span></div>`;
+      });
+      if (wartend.length) h += `<p class="warn">Wartet auf Einteilung: ${wartend.map(p => esc(nameVon(p))).join(", ")}</p>`;
+      h += `</section>`;
+      h += `<section class="karte"><b>Sperren</b><p class="klein">Diese Personen kommen nie in dieselbe Gruppe.</p>`;
+      H.sperren.forEach(([a, b], i) => { h += `<span class="chip no">${esc(nameVon(a))} ✕ ${esc(nameVon(b))} <button class="btn small" data-aktion="sperre-weg" data-i="${i}">entfernen</button></span> `; });
+      if (pids.length >= 2) {
+        h += `<div class="zeile">`;
+        pids.forEach(p => {
+          const andere = pids.filter(q => q !== p);
+          h += `<label class="klein">${esc(nameVon(p))} sperren mit <select data-aktion="sperre-neu" data-von="${esc(p)}"><option value="">–</option>${andere.map(q => `<option value="${esc(q)}">${esc(nameVon(q))}</option>`).join("")}</select></label>`;
+        });
+        h += `</div>`;
+      }
+      h += `</section>`;
+    }
+    h += `<section class="karte"><b>Fallakte · ${gel} von ${ALLE.length} gelöst</b>`;
+    const teile = ALLE.filter(x => klasseLoest(x.t.id) && x.t.teil);
+    h += teile.length ? teile.map(x => `<p class="teil">📜 ${esc(x.t.teil)}</p>`).join("") : `<p class="klein">Noch keine Teile.</p>`;
+    h += `<button class="btn small" data-aktion="drucken">Fallakte drucken</button></section></div></div>`;
+    el.innerHTML = h;
+    qrZeichnen();
+  }
+  function qrZeichnen() {
+    const cv = $("qr"); if (!cv) return;
+    const u = schuelerUrl();
+    $("qrtext").textContent = u ? "Lernende scannen den Code oder öffnen: " + u : "Trage unten die Webadresse ein, dann erscheint der Code.";
+    if (u) { try { K.qrDraw(cv, u, 5, "M"); } catch (e) { cv.replaceWith(Object.assign(document.createElement("div"), { className: "klein", textContent: "QR-Code nicht möglich" })); } }
+  }
+
+  /* ---------- Hilfe: Gruppen erkennen, die hängen oder zurückliegen, und Tipps senden ----------
+     Eine Gruppe "hängt", wenn sie seit STILL_MIN Minuten keine Aufgabe gelöst hat. Sie "liegt zurück", wenn sie bei drei oder mehr
+     Gruppen mindestens zwei Aufgaben unter dem Mittelwert liegt. Der Tipp geht als Hinweis (g.tipps) an alle Geräte der Gruppe. */
+  const STILL_MIN = 10;
+  const fortschritt = g => ALLE.filter(x => komplett(g.loes, x.t)).length;
+  function gruppenStatus(g) {
+    const fertig = ALLE.every(x => komplett(g.loes, x.t));
+    const min = Math.floor((Date.now() - (g.zuletzt || Date.now())) / 60000);
+    const liste = H.gruppen.map(fortschritt).sort((a, b) => a - b), med = liste.length ? liste[Math.floor(liste.length / 2)] : 0;
+    return { fertig, min, haengt: !fertig && H.gestartet && min >= STILL_MIN, hinten: !fertig && H.gruppen.length >= 3 && med - fortschritt(g) >= 2 };
+  }
+  function aktuelleAufgabe(g) { const a = aktuellerAkt(g.loes); return a ? a.aufgaben.find(t => !komplett(g.loes, t)) || null : null; }
+  /* Dateien einer Aufgabe: Unterlagen der Arbeitsmappe, sonst die Materialzeilen */
+  function dateienZu(t) {
+    const aus = [];
+    ["A", "B", "C"].forEach(r => {
+      const docs = (FALL.mappe || []).filter(d => d.aufgaben.includes(t.id) && d.rolle === r);
+      if (docs.length) docs.forEach(d => aus.push({ rolle: r, titel: d.titel, doc: d.id }));
+      else if (t.digital && t.digital.rolle === r) aus.push({ rolle: r, titel: t.digital.titel, doc: "DIG-" + t.id });
+      else (t.material || []).filter(m => m.rolle === r).forEach(m => aus.push({ rolle: r, titel: m.text.replace(/^(Papier|Digital):\s*/, "").replace(/\s*\(unten\)/, ""), doc: null }));
+    });
+    return aus;
+  }
+  function hilfeZelle(g, i) {
+    const st = gruppenStatus(g); let h = "";
+    if (st.fertig) return `<span class="klein">–</span>`;
+    if (st.haengt) h += `<span class="chip no">hängt</span> `;
+    if (st.hinten) h += `<span class="chip no">liegt zurück</span> `;
+    return h + `<button class="btn small ${st.haengt || st.hinten ? "" : "ghost"}" data-aktion="tipp-auf" data-i="${i}">Tipp senden</button>`;
+  }
+  function tippPanel() {
+    const T = H.tipp; if (!T) return "";
+    const g0 = H.gruppen[T.ziele[0]], t = finde(T.aufgabe) ? finde(T.aufgabe).t : (g0 && aktuelleAufgabe(g0));
+    const dat = t ? dateienZu(t) : [];
+    const rolleNr = r => (g0 && t) ? traegerName(g0, t, r) : r;
+    const schnell = [["Lest die Aufgabe noch einmal Wort für Wort.", "Aufgabe lesen"], ["Jede Person liest den anderen ihr Blatt laut vor.", "Vorlesen"], ["Vergleicht die Uhrzeiten in allen Unterlagen.", "Zeiten vergleichen"], ["Streicht in euren Unterlagen alles durch, was nur Vermutung ist.", "Vermutungen erkennen"]];
+    if (t && t.frage2 && g0 && g0.loes[t.id] && !g0.loes[t.id + "b"]) schnell.unshift(["Die Antwort auf die Zusatzfrage steht in den Unterlagen von " + traegerName(g0, t, t.frage2.rolle) + ".", "Zusatzfrage: wer?"]);
+    return `<div class="tippbox"><b>Tipp senden</b>
+      <div class="klein">Empfänger:</div><div class="zeile">${H.gruppen.map((g, i) => `<label class="klein"><input type="checkbox" data-tipp="ziel" data-i="${i}" ${T.ziele.includes(i) ? "checked" : ""}> ${esc(nameVon(g.mitglieder[0]))}${gruppenStatus(g).haengt ? " ⚠" : ""}</label>`).join("")}
+        <button class="btn small ghost" data-aktion="tipp-alle" data-art="haengt">alle, die hängen</button><button class="btn small ghost" data-aktion="tipp-alle" data-art="hinten">alle, die zurückliegen</button></div>
+      <label class="klein">Aufgabe: <select data-tipp="aufgabe">${ALLE.map(x => `<option value="${esc(x.t.id)}" ${t && x.t.id === t.id ? "selected" : ""}>${esc(x.t.id)} ${esc(x.t.titel)}</option>`).join("")}</select></label>
+      <div class="klein">Diese Dateien sollen sie prüfen:</div>
+      ${dat.length ? dat.map((d, k) => `<label class="tippdatei"><input type="checkbox" data-tipp="datei" data-k="${k}" ${T.dateien.includes(k) ? "checked" : ""}> ${rolleNr(d.rolle)} · ${esc(d.titel)}</label>`).join("") : `<p class="klein">Zu dieser Aufgabe gibt es keine Unterlagen.</p>`}
+      <div class="zeile">${schnell.map(([tx, kurz], k) => `<button class="btn small ghost" data-aktion="tipp-schnell" data-k="${k}" title="${esc(tx)}">${esc(kurz)}</button>`).join("")}</div>
+      <textarea id="tipptext" maxlength="300" rows="3" placeholder="Dein Tipp an die Gruppe (kurz, ohne die Lösung zu verraten)">${esc(T.text)}</textarea>
+      <div class="zeile"><button class="btn" data-aktion="tipp-senden">An ${T.ziele.length} Gruppe${T.ziele.length === 1 ? "" : "n"} senden</button><button class="btn ghost" data-aktion="tipp-zu">Abbrechen</button></div></div>`;
+  }
+  function tippSchnell(k) {
+    const T = H.tipp; if (!T) return; const g0 = H.gruppen[T.ziele[0]], t = finde(T.aufgabe) && finde(T.aufgabe).t;
+    const liste = [["Lest die Aufgabe noch einmal Wort für Wort."], ["Jede Person liest den anderen ihr Blatt laut vor."], ["Vergleicht die Uhrzeiten in allen Unterlagen."], ["Streicht in euren Unterlagen alles durch, was nur Vermutung ist."]];
+    if (t && t.frage2 && g0 && g0.loes[t.id] && !g0.loes[t.id + "b"]) liste.unshift(["Die Antwort auf die Zusatzfrage steht in den Unterlagen von " + traegerName(g0, t, t.frage2.rolle) + "."]);
+    T.text = (T.text ? T.text + " " : "") + liste[k][0]; leitRender();
+  }
+  function tippSenden(T) {
+    T = T || H.tipp; if (!T || !T.ziele.length) return 0;
+    const t = finde(T.aufgabe) && finde(T.aufgabe).t, dat = t ? dateienZu(t) : [];
+    const text = String(T.text || "").replace(/[<>]/g, "").trim().slice(0, 300), id = Date.now();
+    if (!text && !T.dateien.length) return 0;
+    T.ziele.forEach(i => { const g = H.gruppen[i]; if (g) { g.tipps = g.tipps || []; g.tipps.push({ id, text, aufgabe: T.aufgabe || "", dateien: T.dateien.map(k => dat[k]).filter(Boolean).map(d => ({ ...d, von: t ? traegerName(g, t, d.rolle) : d.rolle })) }); } });
+    H.hinweis = "Tipp an " + T.ziele.length + " Gruppe" + (T.ziele.length === 1 ? "" : "n") + " gesendet.";
+    H.tipp = null; alleSenden(); leitRender(); return T.ziele.length;
+  }
+  /* Anzeige bei den Lernenden: Banner, bis es gelesen ist, dazu die Liste der Hinweise */
+  const tippKey = () => "wm_tipp:" + P.code + ":" + P.name;
+  function tippHtml() {
+    const st = P.stand, liste = (st && st.tipps) || []; if (!liste.length) return "";
+    const gelesen = Number(localStorage.getItem(tippKey()) || 0), neu = liste.filter(x => x.id > gelesen);
+    const mappe = st.material && st.material !== "papier";
+    const dateien = x => x.dateien && x.dateien.length ? `<div class="tippdateien">Prüft: ${x.dateien.map(d => (mappe && d.doc) ? `<button class="btn small ghost" data-aktion="mappe-oeffne" data-id="${esc(d.doc)}" data-p="${esc(String(d.von || "").replace(/\D/g, ""))}">${esc(d.titel)}</button> <span class="klein">(${esc(d.von)})</span>` : `<b>${esc(d.titel)}</b> <span class="klein">(${esc(d.von)})</span>`).join(" · ")}</div>` : "";
+    if (neu.length && !P.tippSignal) { P.tippSignal = neu[neu.length - 1].id; document.title = "🔔 Neuer Tipp · " + document.title.replace(/^🔔 Neuer Tipp · /, ""); try { navigator.vibrate && navigator.vibrate(200); } catch (e) { /* ohne Vibration */ } }
+    if (neu.length && P.tippSignal !== neu[neu.length - 1].id) { P.tippSignal = neu[neu.length - 1].id; try { navigator.vibrate && navigator.vibrate(200); } catch (e) { /* ohne Vibration */ } }
+    let h = "";
+    if (neu.length) h += `<div class="tipp-banner" role="alert"><b>🔔 Tipp von eurer Lehrkraft</b>${neu.map(x => `<p>${esc(x.text)}</p>${dateien(x)}`).join("")}<button class="btn small" data-aktion="tipp-ok">Verstanden</button></div>`;
+    h += `<section class="karte tippliste"><b>Hinweise der Lehrkraft</b>${liste.slice().reverse().map(x => `<p class="klein"><b>${new Date(x.id).toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit" })}</b> ${esc(x.text)}</p>${dateien(x)}`).join("")}</section>`;
+    return h;
+  }
+  function drucken() {
+    const teile = ALLE.filter(x => klasseLoest(x.t.id) && x.t.teil).map(x => `<p>${esc(x.t.teil)}</p>`).join("") || "<p>Noch keine Teile.</p>";
+    const zeilen = ALLE.map(x => `<tr><td>${esc(x.t.id)}</td><td>${esc(x.t.titel)}</td><td>${H.gruppen.filter(g => g.loes[x.t.id]).length} von ${H.gruppen.length}</td></tr>`).join("");
+    const gruppen = H.gruppen.map((g, i) => `<tr><td>Gruppe ${i + 1}</td><td>${g.mitglieder.map(p => esc(nameVon(p))).join(", ")}</td><td>${ALLE.filter(x => g.loes[x.t.id]).length} von ${ALLE.length}</td></tr>`).join("");
+    K.printHtml("Fallakte Turmuhr", `<h1>Fallakte: ${esc(FALL.titel)}</h1><h2>Ergebnis</h2>${teile}<h2>Gruppen</h2><table><tr><th>Gruppe</th><th>Mitglieder</th><th>Fortschritt</th></tr>${gruppen}</table><h2>Aufgaben</h2><table><tr><th>Nr.</th><th>Aufgabe</th><th>Gruppen gelöst</th></tr>${zeilen}</table>`);
+  }
+
+  /* ---------- Lernende (Schülerdatei und Probe-Ansicht) ---------- */
+  const MATERIAL_NAME = { papier: "Papier", beides: "Papier und Arbeitsmappe", mappe: "nur Arbeitsmappe" };
+  const P = { inh: {}, mappe: { sel: null, tool: null, person: null }, name: "", code: "", pid: "", stand: null, rueck: {}, entwurf: {}, join: { name: "", code: "" }, notiz: "", verbunden: false, msg: "", net: null, lokal: false, ber: null };
+  function eigenePid() {
+    let p = sessionStorage.getItem("wm_pid");
+    if (!p) { p = K.rid() + K.rid(); sessionStorage.setItem("wm_pid", p); }
+    return p;
+  }
+  function zumHost(m) { if (P.lokal) hostMsg("solo", m); else if (P.net) P.net.send(m); }
+  /* Die Schülerdatei ist eine leere Hülle: Akte, Unterlagen und Bericht kommen von der Leitstelle (Nachricht "inhalt") */
+  function baueFall() {
+    if (ROLLE === "lehrkraft") return;
+    const info = (P.stand && P.stand.akteInfo) || [], pl = platzhalter(EIN);
+    FALL.akte = info.map(i => P.inh[i.nr] ? ersetze(P.inh[i.nr].akt, pl)
+      : { nr: i.nr, titel: i.titel, einleitung: "Die Unterlagen werden geladen …", aufgaben: [], leer: true });
+    FALL.mappe = ersetze([].concat(...Object.keys(P.inh).map(k => P.inh[k].mappe || [])), pl);
+    const mitB = Object.keys(P.inh).find(k => P.inh[k].bericht);
+    FALL.bericht = mitB ? ersetze(P.inh[mitB].bericht, pl) : null;
+    ALLE.length = 0;
+    FALL.akte.forEach(a => a.aufgaben.forEach(t => ALLE.push({ akt: a.nr, t })));
+  }
+  function inhalt2(m) { if (m && m.akt) { P.inh[m.nr] = { akt: m.akt, mappe: m.mappe || [], bericht: m.bericht || null }; baueFall(); } }
+  function stand2(s) {
+    if (s && s.ein && (!EIN || EIN.schule !== s.ein.schule || EIN.adv3 !== s.ein.adv3)) einstellen(s.ein);
+    P.stand = s; baueFall();
+  }
+  function localPlayerMsg(m) {
+    if (m.t === "stand") stand2(m.s);
+    else if (m.t === "inhalt") inhalt2(m);
+    else if (m.t === "rueck") P.rueck[m.id] = m;
+    rend();
+  }
+  function beitreten(code, name) {
+    if (P.net) return;
+    P.name = name; P.code = code; P.pid = eigenePid(); P.msg = "Verbinde …"; rend();
+    P.net = K.playerNet(code, PFX, {
+      open() { P.verbunden = true; P.msg = ""; zumHost({ t: "join", name, pid: P.pid }); rend(); },
+      msg(m) { if (m.t === "stand") stand2(m.s); else if (m.t === "inhalt") inhalt2(m); else if (m.t === "rueck") P.rueck[m.id] = m; rend(); },
+      lost() { P.verbunden = false; P.msg = "Verbindung verloren. Sie wird neu aufgebaut …"; rend(); },
+      err(t) { P.verbunden = false; P.msg = typeof t === "string" ? t : (t && t.message) || "Verbindungsproblem"; P.net = null; rend(); }
+    });
+  }
+  function aufgabeHtml(t) {
+    const st = P.stand, geloest = st.geloest[t.id], r = P.rueck[t.id];
+    const fertig = !!(geloest && (!t.frage2 || st.geloest[t.id + "b"]));
+    let h = `<div class="aufg2 ${fertig ? "geloest" : ""}"><div class="titel">${esc(t.titel)} ${fertig ? `<span class="chip ok">✅ von eurer Gruppe gelöst</span>` : geloest ? `<span class="chip no">Zusatzfrage offen</span>` : ""}</div>`;
+    if (!fertig) {
+      if (t.bild) h += `<img class="bild" src="assets/bilder/${esc(t.bild)}.jpg" alt="${esc(t.titel)}">`;
+      (st.karten[t.id] || []).forEach(c => { h += `<div class="karte-text"><b>${st.einRechner ? esc((st.halter[t.id] || {})[c.rolle] || "") : "Karte " + esc(c.rolle)} · ${esc(c.titel)}:</b> ${esc(c.text)}</div>`; });
+      const rollen = (st.rollenJe && st.rollenJe[t.id]) || ["A", "B", "C"], hal = (st.halter && st.halter[t.id]) || {};
+      const meins = (t.material || []).filter(m => rollen.includes(m.rolle)).map(m => st.material === "mappe" ? { ...m, text: m.text.replace(/^Papier:/, "Arbeitsmappe:").replace("(unten)", "(in der Arbeitsmappe)") } : m);
+      const einR = !!st.einRechner;
+      if (meins.length) h += `<div class="material"><b>${einR ? "Material (wer hält was):" : "Dein Material:"}</b><ul>${meins.map(m => `<li>${einR ? "<b>" + esc(hal[m.rolle] || "") + ":</b> " : ""}${esc(m.text)}</li>`).join("")}</ul></div>`;
+      if (t.digital && rollen.includes(t.digital.rolle) && st.material !== "mappe") h += `<div class="dtab"><div class="klein">${esc(t.digital.titel)}${einR ? " · " + esc(hal[t.digital.rolle] || "") + " liest vor" : ""}</div><table><tr>${t.digital.kopf.map(k => `<th>${esc(k)}</th>`).join("")}</tr>${t.digital.zeilen.map(z => `<tr>${z.map(c => `<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</table></div>`;
+      if (t.typ === "bericht") h += berichtHtml(t);
+      else if (!geloest) {
+        h += `<p><b>${esc(t.frage)}</b></p>`;
+        if (t.typ === "wahl") t.optionen.forEach((o, i) => { h += `<label class="opt"><input type="radio" name="w-${t.id}" value="${i}" ${P.entwurf[t.id] == i ? "checked" : ""}> ${esc(o)}</label>`; });
+        else h += `<input type="text" id="t-${t.id}" value="${esc(P.entwurf[t.id] || "")}" autocomplete="off" placeholder="Antwort">`;
+        h += `<div class="zeile"><button class="btn" data-aktion="pruefen" data-id="${t.id}">Prüfen</button>
+          <span class="rueck ${r ? (r.ok ? "ok" : "no") : ""}">${r && !r.ok ? esc(r.msg) : ""}</span></div>`;
+      } else {
+        const r2 = P.rueck[t.id + "b"];
+        h += `<div class="zusatz"><p><b>Zusatzfrage für euren Bericht:</b> ${esc(t.frage2.frage)}</p>
+          <p class="klein">Die Antwort steht in den Unterlagen einer Person. Tragt sie auf euer Sammelblatt ein, ihr braucht sie später für den Bericht.</p>
+          <input type="text" id="t2-${t.id}" value="${esc(P.entwurf[t.id + "b"] || "")}" autocomplete="off" placeholder="Antwort">
+          <div class="zeile"><button class="btn" data-aktion="pruefen2" data-id="${t.id}">Prüfen</button><span class="rueck ${r2 ? (r2.ok ? "ok" : "no") : ""}">${r2 && !r2.ok ? esc(r2.msg) : ""}</span></div></div>`;
+      }
+    }
+    return h + `</div>`;
+  }
+  /* ---- Bericht-Editor (A4-3): Bausteine in Abschnitte legen, Lücken füllen, verbessern ---- */
+  function berichtInit() {
+    if (P.ber) return;
+    const B = FALL.bericht; P.ber = { ab: {}, sel: null, pool: K.shuffle(B.pool.map(i => i.id)) };
+    B.abschnitte.forEach(s => { P.ber.ab[s.id] = []; });
+  }
+  const berPool = id => FALL.bericht.pool.find(i => i.id === id);
+  function berKarte(it, platziert, sec, idx, n) {
+    const p = berPool(it.id); let i = 0;
+    const text = p.text.replace(/\{\{(\d+)\}\}/g, () => {
+      if (!platziert) return p.typ === "ton" ? esc(p.optionen[0]) : "<span class=\"luecke\">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>";
+      if (p.typ === "ton") return `<select class="ber-wahl" data-id="${esc(it.id)}">${p.optionen.map((o, k) => `<option value="${k}" ${(it.w == null ? 0 : it.w) === k ? "selected" : ""}>${esc(o)}</option>`).join("")}</select>`;
+      const k = i++; return `<input class="ber-in" data-id="${esc(it.id)}" data-i="${k}" size="7" maxlength="40" value="${esc((it.v || [])[k] || "")}">`;
+    });
+    const ctl = platziert ? `<span class="ber-ctl"><button class="btn small" data-aktion="ber-hoch" data-sec="${sec}" data-i="${idx}" ${idx === 0 ? "disabled" : ""}>↑</button><button class="btn small" data-aktion="ber-runter" data-sec="${sec}" data-i="${idx}" ${idx === n - 1 ? "disabled" : ""}>↓</button><button class="btn small" data-aktion="ber-weg" data-sec="${sec}" data-i="${idx}">zurück in den Pool</button></span>` : "";
+    return `<div class="ber-karte ${P.ber.sel === it.id ? "sel" : ""} ${platziert ? "" : "pool"}" draggable="true" data-id="${esc(it.id)}" ${platziert ? "" : `data-aktion="ber-sel"`}>${text}${ctl}</div>`;
+  }
+  function berichtHtml(t) {
+    const st = P.stand, B = FALL.bericht;
+    const andere = !!st.andere;
+    if (andere && !B) return `<div class="zusatz"><p>Der Bericht wird geladen …</p></div>`;
+    if (!andere) return `<div class="zusatz"><p><b>Der Bericht öffnet sich, wenn alle anderen Aufgaben und Zusatzfragen gelöst sind.</b></p><p class="klein">Ihr braucht dafür alle Angaben auf eurem Sammelblatt.</p></div>`;
+    berichtInit();
+    const br = st.bericht;
+    let h = `<p><b>${esc(t.frage)}</b></p><p class="klein">Tippt einen Baustein an (oder zieht ihn) und dann in einen Abschnitt. Nicht jeder Baustein gehört in den Bericht.</p>`;
+    if (br && br.versuch >= 1) {
+      h += `<div class="kontrolle"><b>Kontrolle nach Abgabe ${br.versuch} von 2:</b> ${br.summe ? `Es sind noch ${br.summe} Fehler im Bericht.` : "Keine Fehler gefunden."}
+        <ul>${br.hinweise.map(x => `<li>Abschnitt ${x.nr} (${esc(x.titel)}): ${x.fehler.map(f => f.n + " " + esc(f.art) + (f.n > 1 ? "e" : "er") + " Fehler").join(", ")}</li>`).join("")}</ul>
+        <div class="berichttext">${br.text.map(s => `<h3>${esc(s.titel)}</h3>${s.saetze.map(x => `<p>${esc(x)}</p>`).join("")}`).join("")}</div>
+        <p class="klein">Das ist der Text, wie ihr ihn abgegeben habt. Überarbeitet ihn unten. Die zweite Abgabe ist endgültig.</p></div>`;
+    }
+    const pool = P.ber.pool.filter(id => !B.abschnitte.some(s => P.ber.ab[s.id].some(it => it.id === id)));
+    h += `<div class="ber"><div class="ber-pool"><b>Pool (${pool.length})</b>${pool.map(id => berKarte({ id }, false)).join("") || `<p class="klein">Der Pool ist leer.</p>`}</div><div class="ber-text">`;
+    B.abschnitte.forEach((s, k) => {
+      const liste = P.ber.ab[s.id];
+      h += `<div class="ber-abschnitt" data-sec="${s.id}"><div class="kopfzeile"><b>${k + 1} · ${esc(s.titel)}</b><button class="btn small" data-aktion="ber-ab" data-sec="${s.id}">${P.ber.sel ? "Baustein hier ablegen" : "hier ablegen"}</button></div>${liste.map((it, i) => berKarte(it, true, s.id, i, liste.length)).join("") || `<p class="klein">leer</p>`}</div>`;
+    });
+    h += `</div></div><div class="zeile"><button class="btn" data-aktion="ber-abgabe">${br && br.versuch === 1 ? "Endgültig abgeben (Abgabe 2 von 2)" : "Bericht abgeben (Abgabe 1 von 2)"}</button></div>`;
+    return h;
+  }
+  function akteHtml() {
+    const st = P.stand;
+    if (!st) return `<section class="karte"><p>Warte auf die Leitstelle …</p></section>`;
+    if (!st.gestartet) return `<section class="karte"><p>Warte auf den Spielbeginn. Die Leitstelle bildet dann eure Gruppen.</p></section>`;
+    if (st.wartet) return `<section class="karte"><p>Du wartest auf die Einteilung in eine Gruppe. Die Leitstelle teilt die Wartenden ein.</p></section>`;
+    let h = "";
+    const geschafft = a => !a.leer && a.aufgaben.every(t => komplett(st.geloest, t));
+    const aktiv = FALL.akte.filter(a => st.offen[a.nr] && !geschafft(a));
+    const erledigt = FALL.akte.filter(geschafft);
+    if (erledigt.length) h += `<section class="karte"><p class="klein">${erledigt.map(a => "✅ Akt " + a.nr + ": " + esc(a.titel)).join(" · ")}</p></section>`;
+    if (!aktiv.length) {
+      const zu = FALL.akte.find(a => !geschafft(a));
+      if (zu) h += `<section class="karte zu"><h2>Akt ${zu.nr}: ${esc(zu.titel)}</h2><p>Dieser Akt ist noch gesperrt. Er öffnet sich, sobald der vorige Akt gelöst ist oder die Lehrkraft ihn freigibt.</p></section>`;
+    }
+    aktiv.forEach(cur => { h += `<section class="karte"><div class="klein">Akt ${cur.nr} von ${FALL.akte.length}</div><h2>${esc(cur.titel)}</h2><p class="einl">${esc(cur.einleitung)}</p>${cur.aufgaben.map(aufgabeHtml).join("")}</section>`; });
+    const n = Object.keys(st.geloest).length;
+    h += `<section class="karte fall"><h2>Fallakte · ${n} von ${st.gesamt} gelöst</h2>${st.teile.length ? st.teile.map(x => `<p class="teil">📜 ${esc(x.text)}</p>`).join("") : "<p>Noch keine Teile.</p>"}${st.fertig ? "<p><b>Eure Gruppe hat alle Akte geschafft. Der Fall ist abgeschlossen.</b></p>" : ""}</section>`;
+    return h;
+  }
+  function gruppenHtml() {
+    const st = P.stand;
+    if (!st || !st.gruppe) return "";
+    if (st.einRechner) return `<section class="karte gruppe"><h2>${esc(st.gruppe.mitglieder.join(", "))}</h2>
+      <p>Ihr sitzt zu ${st.gruppe.groesse === 2 ? "zweit" : "dritt"} an einem Rechner. Verteilt eure Papiere: ${st.gruppe.groesse === 2 ? "<b>Schüler 1</b> und <b>Schüler 2</b> halten" : "<b>Schüler 1</b>, <b>Schüler 2</b> und <b>Schüler 3</b> halten"} je ihre eigenen Blätter (bei jeder Aufgabe steht, wer welches hat). Was auf dem Papier steht, lest ihr einander vor. Den Bildschirm teilt ihr euch.</p></section>`;
+    return `<section class="karte gruppe"><h2>Eure Gruppe ${st.gruppe.nummer}</h2>
+      <p>Mitglieder: ${st.gruppe.mitglieder.map(esc).join(", ")}. Du hast die Karte ${st.gruppe.rollen.map(esc).join(" und ")}${st.gruppe.groesse === 2 ? ". Weil ihr nur zu zweit seid, bekommst du bei manchen Aufgaben zusätzlich Unterlagen der dritten Karte. Sie sind gleichmäßig auf euch beide verteilt" : ""}.</p>
+      <p class="klein">Sprecht miteinander. Ihr habt nur einen Teil der Informationen, die Antwort braucht alle.</p>
+      <div class="notizen">${st.notizen.length ? st.notizen.map(n => `<p><b>${esc(n.von)}:</b> ${esc(n.text)}</p>`).join("") : `<p class="klein">Noch keine Notizen.</p>`}</div>
+      <div class="zeile"><input id="notiz" maxlength="200" placeholder="Notiz an eure Gruppe" value="${esc(P.notiz)}"><button class="btn small" data-aktion="notiz">Senden</button></div></section>`;
+  }
+
+  /* ---------- Arbeitsmappe: Unterlagen digital, je Person nur die eigenen, mit Markierstift ---------- */
+  const MK_FARBEN = { gelb: "Gelb", gruen: "Grün", rosa: "Rosa" };
+  function mkSchluessel() { return "wm_mk:" + P.code + ":" + P.name; }
+  let mkCache = null;
+  function mkLade() { if (!mkCache) { try { mkCache = JSON.parse(localStorage.getItem(mkSchluessel()) || "{}"); } catch (e) { mkCache = {}; } } return mkCache; }
+  function mkSpeichern() { try { localStorage.setItem(mkSchluessel(), JSON.stringify(mkCache || {})); } catch (e) { /* Speicher voll: ignorieren */ } }
+  const mkKnoten = root => { const a = [], w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: n => n.parentElement.closest(".fach,.stp,.kaffee,.band") ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT }); while (w.nextNode()) a.push(w.currentNode); return a; };
+  function mkOffset(root, node, off) {
+    const r = document.createRange(); r.setStart(root, 0); r.setEnd(node, off);
+    let o = 0;
+    for (const t of mkKnoten(root)) {
+      if (r.comparePoint(t, 0) > 0) break;
+      o += r.comparePoint(t, t.length) <= 0 ? t.length : (t === node ? off : 0);
+    }
+    return o;
+  }
+  function mkAbziehen(liste, s, e) {
+    const aus = [];
+    liste.forEach(([a, b, c]) => { if (b <= s || a >= e) aus.push([a, b, c]); else { if (a < s) aus.push([a, s, c]); if (b > e) aus.push([e, b, c]); } });
+    return aus;
+  }
+  function mkAnwenden(root, liste) {
+    liste.forEach(([s, e, c]) => {
+      let o = 0;
+      mkKnoten(root).forEach(t => {
+        const l = t.length, a = Math.max(s, o), b = Math.min(e, o + l);
+        if (b > a && !(t.parentElement.classList.contains("mk"))) {
+          let n = t; if (a > o) n = t.splitText(a - o);
+          if (b - a < n.length) n.splitText(b - a);
+          const m = document.createElement("mark"); m.className = "mk mk-" + c; n.parentNode.insertBefore(m, n); m.appendChild(n);
+        }
+        o += l;
+      });
+    });
+  }
+  function mappeDokumente(st) {
+    const einR = !!st.einRechner, ziel = Number(P.mappe.person) || 1;
+    const meins = (t, r) => einR ? ((st.halter[t.id] || {})[r] === "Schüler " + ziel) : ((st.rollenJe[t.id] || []).includes(r));
+    const aus = [];
+    ALLE.forEach(x => {
+      if (!st.offen[x.akt]) return;
+      (FALL.mappe || []).filter(d => d.aufgaben.includes(x.t.id) && meins(x.t, d.rolle)).forEach(d => aus.push({ akt: x.akt, t: x.t, d }));
+      if (x.t.digital && meins(x.t, x.t.digital.rolle)) aus.push({ akt: x.akt, t: x.t, d: { id: "DIG-" + x.t.id, titel: x.t.digital.titel, rolle: x.t.digital.rolle, digital: x.t.digital } });
+    });
+    return { ziel, liste: aus };
+  }
+  function mappeHtml() {
+    const st = P.stand; if (!st || !st.gruppe || !st.gestartet || st.material === "papier" || !st.material) return "";
+    const m = mappeDokumente(st), personen = st.einRechner ? Array.from({ length: st.gruppe.groesse || 3 }, (_, i) => i + 1) : [];
+    const tabs = personen.length ? `<div class="mtabs">${personen.map(k => `<button class="btn small ${m.ziel === k ? "" : "ghost"}" data-aktion="mappe-person" data-p="${k}">Schüler ${k}</button>`).join("")}</div>` : "";
+    return `<section class="karte mappe"><h2>Arbeitsmappe${personen.length ? " · Schüler " + m.ziel : ""}</h2>
+      <p class="klein">${personen.length ? "Ihr teilt euch diesen Rechner. Jede Person öffnet nur ihre eigene Nummer. Besser ist es, wenn jedes Kind ein eigenes Gerät hat." : "Hier liegen nur deine Unterlagen als Dateien."} Markiere wichtige Stellen mit dem Stift: Stift wählen, dann den Text überstreichen.</p>
+      ${tabs}<div class="mlayout"><div class="mliste"></div><div class="mrechts"><div class="mwerkzeug"></div><div class="mviewer"></div></div></div></section>`;
+  }
+  function mappeListe() {
+    const st = P.stand, el = document.querySelector(".mliste"); if (!el || !st) return;
+    const m = mappeDokumente(st);
+    if (!m.liste.length) { el.innerHTML = `<p class="klein">Noch keine Unterlagen in dieser Mappe.</p>`; return; }
+    if (!P.mappe.sel || !m.liste.some(x => x.d.id === P.mappe.sel)) P.mappe.sel = m.liste[0].d.id;
+    let h = "";
+    FALL.akte.forEach(a => {
+      const inAkt = m.liste.filter(x => x.akt === a.nr); if (!inAkt.length) return;
+      h += `<details open><summary>📁 Akt ${a.nr}</summary>`;
+      const ids = [...new Set(inAkt.map(x => x.t.id))];
+      ids.forEach(id => {
+        const t = finde(id).t;
+        h += `<details open><summary>📁 ${esc(t.id)} ${esc(t.titel)}</summary>${inAkt.filter(x => x.t.id === id).map(x => `<button class="mdatei ${P.mappe.sel === x.d.id ? "sel" : ""}" data-aktion="mappe-wahl" data-id="${esc(x.d.id)}">${x.d.digital ? "🖥" : "📄"} ${esc(x.d.titel)}</button>`).join("")}</details>`;
+      });
+      h += `</details>`;
+    });
+    el.innerHTML = h;
+  }
+  function mappeWerkzeugRender() {
+    const el = document.querySelector(".mwerkzeug"); if (!el) return;
+    el.innerHTML = Object.keys(MK_FARBEN).map(c => `<button class="mstift mk-${c} ${P.mappe.tool === c ? "an" : ""}" data-aktion="mappe-werkzeug" data-w="${c}" title="Markierstift ${MK_FARBEN[c]}">✏️ ${MK_FARBEN[c]}</button>`).join("")
+      + `<button class="mstift radier ${P.mappe.tool === "radierer" ? "an" : ""}" data-aktion="mappe-werkzeug" data-w="radierer">Radierer</button><button class="mstift" data-aktion="mappe-loeschen">Alles löschen</button>`;
+    const v = document.querySelector(".mviewer"); if (v) v.classList.toggle("stift", !!P.mappe.tool);
+  }
+  function digitalHtml(dg) { return `<div class="dtab"><div class="klein">${esc(dg.titel)}</div><table><tr>${dg.kopf.map(k => `<th>${esc(k)}</th>`).join("")}</tr>${dg.zeilen.map(z => `<tr>${z.map(c => `<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</table></div>`; }
+  function mappeViewer() {
+    const el = document.querySelector(".mviewer"); if (!el || !P.stand) return;
+    const x = mappeDokumente(P.stand).liste.find(y => y.d.id === P.mappe.sel); if (!x) { el.innerHTML = ""; return; }
+    el.dataset.doc = x.d.id;
+    el.innerHTML = x.d.digital ? digitalHtml(x.d.digital) : `<div class="dok ${esc(x.d.klasse)}">${x.d.html}</div>`;
+    mkAnwenden(el, mkLade()[x.d.id] || []);
+    mappeWerkzeugRender();
+  }
+  function mappeNachRender() { if (!document.querySelector(".mappe")) return; mappeListe(); mappeViewer(); }
+  function mkAuswahl() {
+    const v = document.querySelector(".mviewer"), tool = P.mappe.tool; if (!v || !tool) return;
+    const sel = window.getSelection(); if (!sel || sel.isCollapsed || !sel.rangeCount) return;
+    const r = sel.getRangeAt(0); if (!v.contains(r.commonAncestorContainer)) return;
+    const s = mkOffset(v, r.startContainer, r.startOffset), e = mkOffset(v, r.endContainer, r.endOffset);
+    if (e <= s) return;
+    const alle = mkLade(), id = v.dataset.doc; let l = mkAbziehen(alle[id] || [], s, e);
+    if (tool !== "radierer") l.push([s, e, tool]);
+    alle[id] = l.sort((a, b) => a[0] - b[0]); mkSpeichern(); sel.removeAllRanges(); mappeViewer();
+  }
+  document.addEventListener("mouseup", () => setTimeout(mkAuswahl, 0));
+  document.addEventListener("touchend", () => setTimeout(mkAuswahl, 250));
+  function schuelerRender() {
+    let h = `<header class="kopf"><b>Turmuhr</b><span>Fallakte · ${esc(EIN.schule)}</span></header><main>${tippHtml().split('<section')[0]}
+      <img class="titelbild" src="assets/bilder/${esc(FALL.titelbild)}.jpg" alt="Schule mit Turmuhr">`;
+    if (!P.net && !P.lokal) {
+      h += `<section class="karte"><h2>Beitreten</h2><p>Trage deinen Namen ein. Sitzt ihr zu zweit oder zu dritt an einem Rechner, tragt alle Namen eurer Gruppe ein. Dazu kommt der Code, den deine Lehrkraft zeigt.</p>
+        <div class="zeile"><input id="name" maxlength="60" placeholder="Name oder Namen der Gruppe" value="${esc(P.join.name)}">
+        <input id="code" maxlength="8" placeholder="Code" value="${esc(P.join.code)}"><button class="btn" data-aktion="beitreten">Beitreten</button></div>
+        <p class="warn">${esc(P.msg)}</p></section>`;
+    } else {
+      h += `<p class="status">${P.verbunden ? "Verbunden" : "Verbindung wird aufgebaut …"} · ${esc(P.name)}${P.msg ? ` · <span class="warn">${esc(P.msg)}</span>` : ""}</p>`;
+    }
+    h += (tippHtml().includes('<section') ? '<section' + tippHtml().split('<section').slice(1).join('<section') : '') + gruppenHtml() + mappeHtml() + akteHtml() + `</main>`;
+    app.innerHTML = h;
+    mappeNachRender();
+  }
+  function probeRender() {
+    const el = $("probe"); if (!el) return;
+    el.innerHTML = P.lokal ? `<header class="kopf probe"><b>Selbst ausprobieren</b><span>So sehen die Lernenden den Fall. Das zählt nicht mit.</span></header><main>${tippHtml()}${gruppenHtml()}${mappeHtml()}${akteHtml()}</main>` : "";
+    if (P.lokal) mappeNachRender();
+  }
+  function rend() {
+    if (ROLLE === "lehrkraft") { leitRender(); probeRender(); }
+    else schuelerRender();
+  }
+
+  /* ---------- Ereignisse ---------- */
+  app.addEventListener("click", e => {
+    const b = e.target.closest("[data-aktion]"); if (!b) return;
+    const a = b.dataset.aktion;
+    if (a === "beitreten") {
+      const name = ($("name").value || "").trim().slice(0, 60) || "Gast";
+      const code = ($("code").value || "").trim().toUpperCase();
+      if (!code) { P.msg = "Bitte den Code eingeben."; return rend(); }
+      P.join = { name, code }; beitreten(code, name);
+    } else if (a === "pruefen") {
+      const id = b.dataset.id, t = finde(id).t;
+      let wert;
+      if (t.typ === "wahl") {
+        const c = document.querySelector(`input[name="w-${id}"]:checked`);
+        if (!c) { P.rueck[id] = { id, ok: false, msg: "Wähle zuerst eine Antwort." }; return rend(); }
+        wert = Number(c.value);
+      } else wert = ($("t-" + id) || {}).value || "";
+      zumHost({ t: "antwort", id, wert });
+    } else if (a === "pruefen2") {
+      const id = b.dataset.id; zumHost({ t: "antwort2", id, wert: ($("t2-" + id) || {}).value || "" });
+    } else if (a === "ber-sel") { berichtInit(); P.ber.sel = P.ber.sel === b.dataset.id ? null : b.dataset.id; rend();
+    } else if (a === "ber-ab") { berichtInit(); berAblegen(b.dataset.sec, P.ber.sel); }
+    else if (a === "ber-hoch" || a === "ber-runter") {
+      const l = P.ber.ab[b.dataset.sec], i = Number(b.dataset.i), j = a === "ber-hoch" ? i - 1 : i + 1;
+      if (j >= 0 && j < l.length) { [l[i], l[j]] = [l[j], l[i]]; rend(); }
+    } else if (a === "ber-weg") { P.ber.ab[b.dataset.sec].splice(Number(b.dataset.i), 1); rend();
+    } else if (a === "ber-abgabe") {
+      const ab = {}; FALL.bericht.abschnitte.forEach(s => { ab[s.id] = P.ber.ab[s.id]; });
+      zumHost({ t: "bericht", ab });
+    } else if (a === "notiz") {
+      const text = (P.notiz || "").trim();
+      if (text) { zumHost({ t: "notiz", text }); P.notiz = ""; rend(); }
+    } else if (a === "start") gruppenBilden(false);
+    else if (a === "einteilen") gruppenBilden(true);
+    else if (a === "material") {
+      H.material = H.material === "papier" ? "beides" : H.material === "beides" ? "mappe" : "papier";
+      if (H.material !== "papier" && H.einRechner && !H.gestartet) { H.einRechner = false; H.hinweis = "Arbeitsmappe: Jedes Kind arbeitet auf einem eigenen Gerät und sieht nur die eigenen Unterlagen. Die Spielform wurde umgestellt."; }
+      alleSenden(); leitRender(); rend();
+    } else if (a === "kinder") { H.kinder = H.kinder === 3 ? 2 : 3; leitRender(); }
+    else if (a === "tipp-auf") { const i = Number(b.dataset.i), g = H.gruppen[i], t = aktuelleAufgabe(g); H.tipp = { ziele: [i], aufgabe: t ? t.id : "", dateien: [], text: "" }; leitRender(); }
+    else if (a === "tipp-zu") { H.tipp = null; leitRender(); }
+    else if (a === "tipp-alle") { if (H.tipp) { H.tipp.ziele = H.gruppen.map((g, i) => i).filter(i => gruppenStatus(H.gruppen[i])[b.dataset.art]); leitRender(); } }
+    else if (a === "tipp-schnell") tippSchnell(Number(b.dataset.k));
+    else if (a === "tipp-senden") { if (H.tipp) H.tipp.text = ($("tipptext") || {}).value || H.tipp.text; if (!tippSenden()) { H.hinweis = "Bitte Empfänger wählen und Text oder Datei angeben."; leitRender(); } }
+    else if (a === "tipp-ok") { const l = (P.stand && P.stand.tipps) || []; if (l.length) localStorage.setItem(tippKey(), String(l[l.length - 1].id)); document.title = document.title.replace(/^🔔 Neuer Tipp · /, ""); P.tippSignal = null; rend(); }
+    else if (a === "mappe-oeffne") { P.mappe.person = Number(b.dataset.p) || null; P.mappe.sel = b.dataset.id; rend(); const m = document.querySelector(".mappe"); if (m && m.scrollIntoView) m.scrollIntoView({ behavior: "smooth" }); }
+    else if (a === "mappe-wahl") { P.mappe.sel = b.dataset.id; mappeViewer(); mappeListe(); }
+    else if (a === "mappe-werkzeug") { P.mappe.tool = P.mappe.tool === b.dataset.w ? null : b.dataset.w; mappeWerkzeugRender(); }
+    else if (a === "mappe-loeschen") { if (P.mappe.sel && confirm("Alle Markierungen in diesem Blatt löschen?")) { delete mkLade()[P.mappe.sel]; mkSpeichern(); mappeViewer(); } }
+    else if (a === "mappe-person") { P.mappe.person = Number(b.dataset.p); P.mappe.sel = null; rend(); }
+    else if (a === "form") { H.einRechner = !H.einRechner; leitRender(); }
+    else if (a === "loesungen") { H.loesungen = !H.loesungen; leitRender(); }
+    else if (a === "freigeben") { H.frei[b.dataset.nr] = true; alleSenden(); leitRender(); }
+    else if (a === "sperre-weg") { H.sperren.splice(Number(b.dataset.i), 1); leitRender(); }
+    else if (a === "druck-papier") { if (FALL.druck) K.printSeite(FALL.druck); }
+    else if (a === "neu") {
+      if (!confirm("Neues Spiel starten? Alle Gruppen, Fortschritte und Teile werden zurückgesetzt.")) return;
+      H.gruppen = []; H.gestartet = false; H.frei = {}; H.hinweis = ""; P.rueck = {};
+      Object.values(H.spieler).forEach(s => { s.gruppe = -1; });
+      alleSenden(); leitRender(); rend();
+    } else if (a === "drucken") drucken();
+  });
+  function berAblegen(sec, id) {
+    if (!id) return;
+    let ex = null;
+    FALL.bericht.abschnitte.forEach(s => { const i = P.ber.ab[s.id].findIndex(it => it.id === id); if (i >= 0) ex = P.ber.ab[s.id].splice(i, 1)[0]; });
+    const p = berPool(id);
+    P.ber.ab[sec].push(ex || { id, v: (p.start || []).slice(), w: p.typ === "ton" ? 0 : null });
+    P.ber.sel = null; rend();
+  }
+  app.addEventListener("dragstart", e => { const c = e.target.closest && e.target.closest(".ber-karte"); if (c) e.dataTransfer.setData("text/plain", c.dataset.id); });
+  app.addEventListener("dragover", e => { if (e.target.closest && e.target.closest(".ber-abschnitt")) e.preventDefault(); });
+  app.addEventListener("drop", e => {
+    const z = e.target.closest && e.target.closest(".ber-abschnitt"); if (!z) return;
+    e.preventDefault(); berichtInit(); berAblegen(z.dataset.sec, e.dataTransfer.getData("text/plain"));
+  });
+  app.addEventListener("input", e => {
+    const t = e.target;
+    if (t.id && t.id.startsWith("t-")) P.entwurf[t.id.slice(2)] = t.value;
+    if (t.id === "name" || t.id === "code") P.join[t.id] = t.value;
+    if (t.id === "notiz") P.notiz = t.value;
+    if (t.id === "tipptext" && H.tipp) H.tipp.text = t.value;
+    if (t.id && t.id.startsWith("t2-")) P.entwurf[t.id.slice(3) + "b"] = t.value;
+    if (t.classList && t.classList.contains("ber-in")) {
+      FALL.bericht.abschnitte.forEach(sc => P.ber.ab[sc.id].forEach(it => { if (it.id === t.dataset.id) { it.v = it.v || []; it.v[Number(t.dataset.i)] = t.value; } }));
+    }
+  });
+  app.addEventListener("change", e => {
+    const t = e.target;
+    if (t.type === "radio") P.entwurf[t.name.slice(2)] = t.value;
+    if (t.classList && t.classList.contains("ber-wahl")) FALL.bericht.abschnitte.forEach(sc => P.ber.ab[sc.id].forEach(it => { if (it.id === t.dataset.id) it.w = Number(t.value); }));
+    if (t.dataset && t.dataset.tipp && H.tipp) {
+      const T = H.tipp;
+      if (t.dataset.tipp === "ziel") { const i = Number(t.dataset.i); T.ziele = t.checked ? [...new Set([...T.ziele, i])] : T.ziele.filter(x => x !== i); }
+      else if (t.dataset.tipp === "aufgabe") { T.aufgabe = t.value; T.dateien = []; }
+      else if (t.dataset.tipp === "datei") { const k = Number(t.dataset.k); T.dateien = t.checked ? [...new Set([...T.dateien, k])] : T.dateien.filter(x => x !== k); }
+      leitRender();
+    }
+    if (t.id === "ein-schule" || t.id === "ein-adv3") {
+      if (H.gestartet) return;
+      const e = einstellen({ schule: ($("ein-schule") || {}).value, adv3: ($("ein-adv3") || {}).value });
+      try { localStorage.setItem("wm_ein", JSON.stringify(e)); } catch (x) { /* ignorieren */ }
+      alleSenden(); leitRender(); return;
+    }
+    if (t.id === "webadr") { H.webadr = t.value.trim(); localStorage.setItem("wm_webadr", H.webadr); qrZeichnen(); }
+    if (t.dataset && t.dataset.aktion === "sperre-neu" && t.value) {
+      const a = t.dataset.von, b = t.value;
+      if (a !== b && !gesperrt(a, b)) H.sperren.push([a, b].sort());
+      leitRender();
+    }
+  });
+
+  /* ---------- Start ---------- */
+  (function start() {
+    if (ROLLE === "lehrkraft") {
+      const solo = /[?&]solo\b/.test(location.search);
+      (K.HTTP ? K.lanProbe() : Promise.resolve()).then(() => leitungStarten(solo));
+      setInterval(() => { if (H.gestartet && H.einRechner && !(document.activeElement && /^tipp/.test(document.activeElement.id || ""))) leitRender(); }, 30000);
+    } else {
+      P.join.code = (new URLSearchParams(location.search).get("code") || "").toUpperCase();
+      (K.HTTP ? K.lanProbe() : Promise.resolve()).then(() => rend());
+    }
+    rend();
+  })();
+  return { H, P, alleSenden, rend, tippSenden, gruppenStatus };
+})();
+</script>
+</body></html>

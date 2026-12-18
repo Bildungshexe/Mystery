@@ -1,0 +1,1512 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Tablet-Staffel – Lernende</title>
+<style>*{box-sizing:border-box}
+body{margin:0;font:19px/1.45 system-ui,"Segoe UI",Arial,sans-serif;color:#2a2112;background:#1d3b3f;background-image:radial-gradient(circle at 20% 0,#2a5459 0,#1d3b3f 60%);min-height:100vh}
+.kopf{display:flex;gap:12px;align-items:baseline;padding:10px 16px;background:#13292c;color:#f0dfa8;border-bottom:3px solid #b8903a}.kopf b{font-size:22px;font-family:Georgia,serif}.kopf span{opacity:.85;font-size:16px}
+.kopf.probe{background:#3d1f33}
+main,.sp{max-width:980px;margin:0 auto;padding:12px}
+.karte{background:#f6efd9;border:2px solid #c9b57a;border-radius:6px;padding:14px 16px;margin:0 0 14px;box-shadow:0 3px 0 #0e1f21,0 6px 14px rgba(0,0,0,.35)}
+.karte h2{margin:0 0 6px;font-size:24px;font-family:Georgia,serif;color:#4a3410}
+.klein{font-size:15.5px;color:#6b5b34}.warn{color:#b3261e;font-weight:700}
+.code{font:700 54px/1.1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.1em;color:#13292c}
+.zeile{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+input,textarea,select{font:inherit;padding:10px 12px;border:2px solid #b8a66a;border-radius:8px;background:#fffdf4;color:#2a2112;min-height:46px}
+input{min-width:0}.gross-in{width:100%;font-size:24px;margin:8px 0}.zahl{width:90px}
+.btn{font:inherit;font-weight:700;padding:11px 18px;border-radius:8px;border:2px solid #7a5c1a;background:linear-gradient(#d9b04c,#b8903a);color:#2a1d05;cursor:pointer;min-height:48px}
+.btn.ghost{background:#eadfb8;border-color:#c9b57a;color:#4a3410}.btn:disabled{opacity:.5;cursor:default}.btn.small{padding:6px 10px;min-height:40px;font-size:16px}
+.btn.tool.an{background:linear-gradient(#5a8f5f,#3d7043);color:#fff;border-color:#27492b}
+.grossknopf{font-size:22px;padding:16px 24px;display:inline-flex;align-items:center}
+.status{margin:6px 0;font-size:16px;color:#cdbf8c}
+.team .tname{font-size:26px;font-weight:800;font-family:Georgia,serif}.punkte{display:flex;flex-wrap:wrap;gap:16px;margin:8px 0}
+.balken{height:14px;background:#d8cb9c;border-radius:8px;overflow:hidden;min-width:90px;border:1px solid #b8a66a}.balken i{display:block;height:100%;background:linear-gradient(90deg,#3d7043,#8bbf55)}
+.toast{margin-top:8px;background:#3d7043;color:#fff;font-weight:800;border-radius:8px;padding:8px 12px;font-size:21px;text-align:center}
+.beinkopf{display:flex;gap:12px;align-items:center;padding:10px 12px;border-radius:8px;color:#fff;margin:0 0 10px}.beinkopf .ic{font-size:36px}.beinkopf .klein{color:#fff;opacity:.9}
+.bein-kartei{background:#2f6f7a}.bein-plan{background:#8a5a1a}.bein-neben{background:#5b4a8a}
+.fallband{display:flex;gap:10px;align-items:center;border-bottom:2px dashed #c9b57a;padding-bottom:8px;margin-bottom:10px}.fallband .fe{font-size:34px}
+.anw{font-size:20px;margin:6px 0 10px}
+.auftrag{background:#fff3cf;border-left:6px solid #b8903a;padding:10px 12px;border-radius:6px;font-size:21px;margin:8px 0}
+.satz{font:600 26px/1.4 Georgia,serif;background:#fffdf0;border:2px dashed #b8903a;border-radius:8px;padding:14px;margin:8px 0;user-select:none;-webkit-user-select:none}
+.satz .richtig{color:#1b7a36}.satz .falsch{background:#ffd6d6;color:#b3261e;text-decoration:underline}
+.mal{width:100%;max-width:760px;border-radius:6px;border:2px solid #b8a66a;display:block;margin:8px 0;touch-action:none;cursor:crosshair;background:#fffdf4}
+.klein-plan{max-width:620px}
+.plan{display:grid;grid-template-columns:minmax(220px,300px) 1fr;gap:12px}
+@media (max-width:760px){.plan{grid-template-columns:1fr}}
+.quelle{background:#fffdf0;border:1px solid #c9b57a;border-left:5px solid #b8903a;border-radius:4px;padding:8px 10px;margin-bottom:10px}
+.qtitel{font:700 14px system-ui;text-transform:uppercase;letter-spacing:.06em;color:#8a5a1a}.qtext{white-space:pre-wrap;font-size:18px}
+.info{font:600 15px ui-monospace,Menlo,monospace;color:#4a3410;background:#eadfb8;border-radius:4px;padding:4px 8px}
+.legende{font-size:15px;color:#6b5b34}
+.filter{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}.filter label{font-size:16px}.filter input[type=number]{width:80px}
+.tab{border-collapse:collapse;width:100%;font-size:17px}.tab th{background:#e3d6a4;text-align:left}.tab td,.tab th{padding:8px;border-bottom:1px solid #d6c88f;vertical-align:top}.gross{font-size:30px;font-weight:800}
+.ktab th[data-sort]{cursor:pointer}
+.aktenstapel{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.akte{background:#e9d9a0;border:2px solid #b8903a;border-radius:4px 14px 4px 4px;padding:12px;position:relative;margin-top:14px}
+.akte .reiter{position:absolute;top:-16px;left:10px;background:#b8903a;color:#2a1d05;font-weight:700;padding:2px 12px;border-radius:8px 8px 0 0}
+.akte.gewaehlt{outline:4px solid #3d7043}.akte h3{margin:4px 0;font-family:Georgia,serif}.notiz{background:#fffdf0;padding:8px;border-radius:4px}
+.stempel{display:inline-block;border:4px solid #b3261e;color:#b3261e;font:800 28px Georgia,serif;padding:2px 14px;transform:rotate(-6deg);border-radius:6px;margin-bottom:8px}
+.fertig{background:#eaf3dc}
+.pause{position:fixed;inset:0;background:rgba(10,25,28,.96);color:#f0dfa8;display:flex;align-items:center;justify-content:center;text-align:center;font:800 56px/1.3 system-ui;z-index:50}.pause span{font-size:26px;font-weight:500}
+.qrbox{display:flex;gap:16px;align-items:center;flex-wrap:wrap}.qr{width:200px;height:200px;image-rendering:pixelated}
+.galerie{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}.gkarte{border:2px solid #c9b57a;border-radius:6px;padding:8px;background:#fffdf4}.gplan{width:100%;border-radius:6px}
+.chip{background:#eadfb8;border-radius:16px;padding:4px 10px;margin:2px}
+.tabs{display:flex;gap:8px;padding:8px 12px}
+#leit,#rang{max-width:980px;margin:0 auto}#rang{padding:0 12px}
+@media (max-width:600px){.code{font-size:40px}}
+
+.protokoll{white-space:pre-wrap;user-select:text;-webkit-user-select:text;font-family:Georgia,serif;max-height:340px;overflow:auto}
+.gross-ta{width:100%;font:inherit;font-size:20px;margin:8px 0;padding:10px;border:2px solid #b8a66a;border-radius:8px;background:#fffdf4}
+.regel{background:#eadfb8;border-radius:6px;padding:8px 10px;margin:8px 0;font-size:17px}
+.rechnen{display:grid;gap:8px}.rechnen label{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.begriff{font:700 34px Georgia,serif;margin:8px 0;color:#4a3410}
+.vorschau{max-width:260px;border-radius:6px;border:2px solid #b8a66a;display:block;margin:6px 0}
+.zeitliste{list-style:none;padding:0;margin:8px 0;display:grid;gap:8px}.zeitliste li{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#fffdf0;border:2px solid #c9b57a;border-radius:8px;padding:8px 12px}
+.bein-kopie{background:#2f6f7a}.bein-messen{background:#8a5a1a}.bein-rech{background:#3d6f4a}.bein-zeit{background:#5b4a8a}.bein-nb{background:#a8323e}
+.nb{margin:8px 0}.nbleiste{display:flex;flex-wrap:wrap;gap:6px;align-items:center;background:#dcd2ae;border-radius:8px 8px 0 0;padding:6px}
+.nbpapier{position:relative;width:100%;max-width:760px;border:2px solid #b8a66a;touch-action:none}.nbpapier canvas{display:block;width:100%;height:auto}.nbo{position:absolute;inset:0;touch-action:none;cursor:crosshair}
+.farbe{width:34px;height:34px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px #8c7a46;cursor:pointer;padding:0}.farbe.an{box-shadow:0 0 0 4px #2a1d05}
+.ktab tr.markiert td{background:#dff0d4}.gesamtbox{margin:6px 0}.gesamtbox summary{cursor:pointer;font-weight:700}
+.urteil label{cursor:pointer}
+
+.fragen{display:grid;gap:6px;margin:8px 0}.fragen .btn{text-align:left}
+.antwort{background:#fffdf0;border-left:5px solid #2f6f7a;border-radius:4px;padding:8px 10px;margin:6px 0}
+
+#beamer{position:fixed;inset:0;background:#10272a;color:#f0dfa8;z-index:40;padding:24px;overflow:auto}
+.bm-kopf{display:flex;gap:32px;align-items:center;justify-content:space-between}.bm-code{font:800 96px ui-monospace,Menlo,monospace;letter-spacing:.1em}
+.bm-zeile{display:grid;grid-template-columns:70px 1fr 280px 220px 90px;gap:16px;align-items:center;font-size:34px;padding:10px 0;border-bottom:1px solid #3a5a5d}
+.bm-platz{font-size:44px}.bm-phase{font-size:22px;color:#cdbf8c}.bm-pkt{font-weight:800;text-align:right}
+
+.akte-fenster{position:fixed;inset:5% 4%;background:#f6efd9;border:3px solid #b8903a;border-radius:10px;padding:16px;overflow:auto;z-index:45;box-shadow:0 10px 40px rgba(0,0,0,.6)}
+.akte-liste{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px;margin:10px 0}.akte-blatt{background:#fffdf0;border:1px solid #c9b57a;border-radius:4px;padding:8px}
+.klein-st{font-size:20px;padding:2px 10px}
+</style></head>
+<body data-rolle="schueler">
+<div id="app"></div>
+<script src="assets/peerjs.min.js"></script>
+<script>/* ===== SPIELKERN · gemeinsame Mechanik für Bewertungsspiele (Eilmeldung-Vorlage) =====
+   Keine Spielinhalte und keine Oberfläche hier. Enthält:
+   Vernetzung (Leitstand/Tablets), Zufallsreihenfolge, Bewertungsmodus, Protokoll,
+   Auswertung (Personen, Fragen, Verwechslungen), Notenschlüssel, Excel- und Druckexport. */
+const KERN = (() => {
+  const K = {};
+  K.BC = typeof location !== "undefined" && /[?#&]bc\b/.test(location.href); /* lokaler Test ohne Internet */
+  /* Schulnetz-Modus: Ein Windows-Rechner läuft als Spielserver (Spielserver.ps1) und reicht Nachrichten zwischen den Geräten weiter.
+     Aktiv mit ?lan=1 in der Adresse (Leitstelle) oder automatisch, wenn die Seite von einem Spielserver kommt (Lernende). */
+  K.HTTP = typeof location !== "undefined" && /^https?:$/.test(location.protocol);
+  K.LAN = K.HTTP && /[?&]lan=1\b/.test(location.search);
+  K.lanInfo = null;   /* {ips:[...], port:n}, sobald der Spielserver geantwortet hat */
+  K.lanProbe = () => (K.HTTP ? fetch("/lan/info", { cache: "no-store" }).then(r => { if (!r.ok) throw 0; return r.json(); }).then(j => { if (j && j.ips) { K.lanInfo = j; K.LAN = true; } return K.lanInfo; }).catch(() => null) : Promise.resolve(null));
+  if (K.HTTP) K.lanProbe();
+
+  /* ---------- QR-Code (eigener Generator, keine Bibliothek, funktioniert ohne Internet) ----------
+     K.qr(text, ecl) -> Matrix (Array von Zeilen mit true = dunkel). Byte-Modus (UTF-8), Version 1 bis 20, ecl "L" | "M" | "Q" | "H".
+     K.qrDraw(canvas, text, px, ecl) zeichnet den Code mit weißem Rand (Ruhezone) als Rasterbild. */
+  const QR_ECC = { L: [7,10,15,20,26,18,20,24,30,18,20,24,26,30,22,24,28,30,28,28], M: [10,16,26,18,24,16,18,22,22,26,30,22,22,24,24,28,28,26,26,26],
+    Q: [13,22,18,26,18,24,18,22,20,24,28,26,24,20,30,24,28,28,26,30], H: [17,28,22,16,22,28,26,26,24,28,24,28,22,24,24,30,28,28,26,28] };
+  const QR_BLK = { L: [1,1,1,1,1,2,2,2,2,4,4,4,4,4,6,6,6,6,7,8], M: [1,1,2,2,2,4,4,4,5,5,5,8,9,9,10,10,11,13,14,16],
+    Q: [1,1,2,2,4,4,6,6,8,8,8,10,12,16,12,17,16,18,21,20], H: [1,1,2,4,4,4,5,6,8,8,11,11,16,16,18,16,19,21,25,25] };
+  const QR_FMT = { L: 1, M: 0, Q: 3, H: 2 };
+  const qrRaw = v => { let r = (16 * v + 128) * v + 64; if (v >= 2) { const a = Math.floor(v / 7) + 2; r -= (25 * a - 10) * a - 55; if (v >= 7) r -= 36; } return r; };
+  const qrGexp = [], qrGlog = []; (() => { let x = 1; for (let i = 0; i < 255; i++) { qrGexp[i] = x; qrGlog[x] = i; x <<= 1; if (x & 256) x ^= 0x11D; } })();
+  const qrMul = (a, b) => (a && b) ? qrGexp[(qrGlog[a] + qrGlog[b]) % 255] : 0;
+  const qrRsDiv = n => { const r = new Array(n).fill(0); r[n - 1] = 1; let root = 1; for (let i = 0; i < n; i++) { for (let j = 0; j < n; j++) { r[j] = qrMul(r[j], root); if (j + 1 < n) r[j] ^= r[j + 1]; } root = qrMul(root, 2); } return r; };
+  const qrRsRem = (data, div) => { const r = new Array(div.length).fill(0); data.forEach(b => { const f = b ^ r.shift(); r.push(0); div.forEach((c, i) => { r[i] ^= qrMul(c, f); }); }); return r; };
+  K.qr = (text, ecl) => {
+    ecl = ecl || "M"; const bytes = Array.from(new TextEncoder().encode(text)); let ver = 0, cap = 0;
+    for (let v = 1; v <= 20; v++) { const dc = Math.floor(qrRaw(v) / 8) - QR_ECC[ecl][v - 1] * QR_BLK[ecl][v - 1]; if (4 + (v <= 9 ? 8 : 16) + bytes.length * 8 <= dc * 8) { ver = v; cap = dc; break; } }
+    if (!ver) throw new Error("Text zu lang für den QR-Code");
+    const bits = []; const put = (val, n) => { for (let i = n - 1; i >= 0; i--) bits.push((val >>> i) & 1); };
+    put(4, 4); put(bytes.length, ver <= 9 ? 8 : 16); bytes.forEach(b => put(b, 8)); put(0, Math.min(4, cap * 8 - bits.length)); while (bits.length % 8) bits.push(0);
+    for (let pad = 0xEC; bits.length < cap * 8; pad ^= 0xEC ^ 0x11) put(pad, 8);
+    const data = []; for (let i = 0; i < bits.length; i += 8) { let b = 0; for (let j = 0; j < 8; j++) b = (b << 1) | bits[i + j]; data.push(b); }
+    const nb = QR_BLK[ecl][ver - 1], eccLen = QR_ECC[ecl][ver - 1], raw = Math.floor(qrRaw(ver) / 8), nShort = nb - raw % nb, shortLen = Math.floor(raw / nb), div = qrRsDiv(eccLen), blocks = [];
+    for (let i = 0, k = 0; i < nb; i++) { const len = shortLen - eccLen + (i < nShort ? 0 : 1), d = data.slice(k, k + len); k += len; const e = qrRsRem(d, div); if (i < nShort) d.push(0); blocks.push({ d, e, pad: i < nShort }); }
+    const all = []; for (let i = 0; i < blocks[blocks.length - 1].d.length; i++) blocks.forEach((b, j) => { if (i !== shortLen - eccLen || !b.pad) all.push(b.d[i]); }); for (let i = 0; i < eccLen; i++) blocks.forEach(b => all.push(b.e[i]));
+    const size = ver * 4 + 17, M = Array.from({ length: size }, () => new Array(size).fill(false)), F = Array.from({ length: size }, () => new Array(size).fill(false));
+    const setF = (x, y, d) => { if (x >= 0 && x < size && y >= 0 && y < size) { M[y][x] = d; F[y][x] = true; } };
+    for (let i = 0; i < size; i++) { setF(6, i, i % 2 === 0); setF(i, 6, i % 2 === 0); }
+    [[3, 3], [size - 4, 3], [3, size - 4]].forEach(([cx, cy]) => { for (let dy = -4; dy <= 4; dy++) for (let dx = -4; dx <= 4; dx++) { const d = Math.max(Math.abs(dx), Math.abs(dy)); setF(cx + dx, cy + dy, d !== 2 && d !== 4); } });
+    if (ver >= 2) { const na = Math.floor(ver / 7) + 2, step = ver === 32 ? 26 : Math.ceil((ver * 4 + 4) / (na * 2 - 2)) * 2, pos = [6]; for (let p = size - 7; pos.length < na; p -= step) pos.splice(1, 0, p);
+      pos.forEach((cx, i) => pos.forEach((cy, j) => { if ((i === 0 && j === 0) || (i === 0 && j === na - 1) || (i === na - 1 && j === 0)) return; for (let dy = -2; dy <= 2; dy++) for (let dx = -2; dx <= 2; dx++) setF(cx + dx, cy + dy, Math.max(Math.abs(dx), Math.abs(dy)) !== 1); })); }
+    const fmt = mask => { const d = (QR_FMT[ecl] << 3) | mask; let r = d; for (let i = 0; i < 10; i++) r = (r << 1) ^ ((r >>> 9) * 0x537); const b = ((d << 10) | r) ^ 0x5412, g = i => ((b >>> i) & 1) !== 0;
+      for (let i = 0; i <= 5; i++) setF(8, i, g(i)); setF(8, 7, g(6)); setF(8, 8, g(7)); setF(7, 8, g(8)); for (let i = 9; i < 15; i++) setF(14 - i, 8, g(i));
+      for (let i = 0; i < 8; i++) setF(size - 1 - i, 8, g(i)); for (let i = 8; i < 15; i++) setF(8, size - 15 + i, g(i)); setF(8, size - 8, true); };
+    fmt(0);
+    if (ver >= 7) { let r = ver; for (let i = 0; i < 12; i++) r = (r << 1) ^ ((r >>> 11) * 0x1F25); const b = (ver << 12) | r; for (let i = 0; i < 18; i++) { const bit = ((b >>> i) & 1) !== 0, a = size - 11 + i % 3, c = Math.floor(i / 3); setF(a, c, bit); setF(c, a, bit); } }
+    let bi = 0; for (let right = size - 1; right >= 1; right -= 2) { if (right === 6) right = 5; for (let v = 0; v < size; v++) for (let j = 0; j < 2; j++) { const x = right - j, up = ((right + 1) & 2) === 0, y = up ? size - 1 - v : v;
+      if (!F[y][x] && bi < all.length * 8) { M[y][x] = ((all[bi >>> 3] >>> (7 - (bi & 7))) & 1) !== 0; bi++; } } }
+    const MASK = [(x, y) => (x + y) % 2 === 0, (x, y) => y % 2 === 0, (x, y) => x % 3 === 0, (x, y) => (x + y) % 3 === 0, (x, y) => (Math.floor(x / 3) + Math.floor(y / 2)) % 2 === 0,
+      (x, y) => x * y % 2 + x * y % 3 === 0, (x, y) => (x * y % 2 + x * y % 3) % 2 === 0, (x, y) => ((x + y) % 2 + x * y % 3) % 2 === 0];
+    const apply = m => { for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) if (!F[y][x] && MASK[m](x, y)) M[y][x] = !M[y][x]; };
+    const penalty = () => { let p = 0; const line = get => { let run = 1, hist = []; for (let i = 1; i <= size; i++) { if (i < size && get(i) === get(i - 1)) run++; else { hist.push(run); if (run >= 5) p += 3 + run - 5; run = 1; } }
+        const s = hist.join(","); const pat = /(^|,)(\d+),1,3,1,1(,|$)/; if (hist.length >= 5) for (let k = 0; k + 4 < hist.length; k++) { const [a, b, c, d, e] = hist.slice(k, k + 5); if (b === 1 && c === 3 && d === 1 && e === 1 && (a >= 4 || (hist[k + 5] || 0) >= 4)) p += 40; } };
+      for (let y = 0; y < size; y++) line(i => M[y][i]); for (let x = 0; x < size; x++) line(i => M[i][x]);
+      for (let y = 0; y < size - 1; y++) for (let x = 0; x < size - 1; x++) if (M[y][x] === M[y][x + 1] && M[y][x] === M[y + 1][x] && M[y][x] === M[y + 1][x + 1]) p += 3;
+      let dark = 0; M.forEach(r => r.forEach(c => { if (c) dark++; })); p += Math.floor(Math.abs(dark * 20 - size * size * 10) / (size * size)) * 10; return p; };
+    let best = 0, bp = Infinity; for (let m = 0; m < 8; m++) { apply(m); fmt(m); const p = penalty(); if (p < bp) { bp = p; best = m; } apply(m); }
+    apply(best); fmt(best); return M;
+  };
+  K.qrDraw = (cv, text, px, ecl) => { const M = K.qr(text, ecl), n = M.length, q = 4, sz = n + 2 * q; cv.width = cv.height = sz * px; const g = cv.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, cv.width, cv.height); g.fillStyle = "#000";
+    for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) if (M[y][x]) g.fillRect((x + q) * px, (y + q) * px, px, px); return M; };
+  K.rid = () => Math.random().toString(36).slice(2, 9);
+  K.esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  K.newCode = () => { const A = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"; let s = ""; for (let i = 0; i < 5; i++) s += A[Math.floor(Math.random() * A.length)]; return s; };
+  K.shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  /* Gleicher Seed = gleiche Reihenfolge (Bewertungsmodus: alle bekommen dieselbe Abfolge) */
+  K.seeded = (a, seed) => { a = a.slice(); let x = seed >>> 0; const rnd = () => { x = (x + 0x6D2B79F5) >>> 0; let t = x; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+    for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  K.med = a => { if (!a.length) return 0; const s = a.slice().sort((x, y) => x - y), h = s.length >> 1; return s.length % 2 ? s[h] : (s[h - 1] + s[h]) / 2; };
+  K.cnt = arr => { const o = {}; arr.forEach(x => { if (x != null && x !== "") o[x] = (o[x] || 0) + 1; }); return Object.entries(o).sort((a, b) => b[1] - a[1]); };
+  K.pc = x => Math.round(x * 100) + " %";
+
+  /* ---------- Vernetzung: Host = Leitstand, Gäste = Tablets ----------
+     on (Host): {open(), msg(cid, m), close(cid), err(e)}; send(cid, m)
+     on (Gast): {open(), msg(m), lost(), err(text)}; send(m) */
+  /* Transport über den Spielserver: Nachrichten gehen per POST /lan/send?to=ID in die Warteschlange des Empfängers,
+     jedes Gerät holt seine Warteschlange regelmäßig mit GET /lan/poll?me=ID ab. Die Schicht ist wie PeerJS gekapselt. */
+  const lanSend = (to, obj) => fetch("/lan/send?to=" + encodeURIComponent(to), { method: "POST", body: JSON.stringify(obj) }).then(r => r.ok).catch(() => false);
+  const lanPoll = me => fetch("/lan/poll?me=" + encodeURIComponent(me), { cache: "no-store" }).then(r => { if (!r.ok) throw 0; return r.json(); });
+  K.lanHost = (code, pfx, on) => {
+    const me = pfx + code, seen = {}, gone = {}; let alive = true, opened = false;
+    const tick = () => { if (!alive) return;
+      lanPoll(me).then(list => { if (!opened) { opened = true; on.open(); }
+        list.forEach(o => { if (!o || !o.from) return; seen[o.from] = Date.now();
+          if (gone[o.from]) { delete gone[o.from]; lanSend(o.from, { m: { __k: "back" } }); }
+          if (o.m && o.m.__k === "hi") { lanSend(o.from, { m: { __k: "ack" } }); return; }
+          if (o.m && o.m.__k === "ping") return;
+          on.msg(o.from, o.m); }); })
+        .catch(() => { if (!opened) on.err({ type: "lan", message: "Spielserver nicht erreichbar" }); })
+        .finally(() => { if (alive) setTimeout(tick, 350); }); };
+    const sweep = setInterval(() => { const t = Date.now(); Object.keys(seen).forEach(id => { if (t - seen[id] > 20000) { delete seen[id]; gone[id] = 1; on.close(id); } }); }, 5000);
+    tick();
+    return { send(cid, m) { lanSend(cid, { from: me, m }); }, destroy() { alive = false; clearInterval(sweep); } };
+  };
+  K.lanPlayer = (code, pfx, on) => {
+    const me = "p" + K.rid() + K.rid(), host = pfx + code; let alive = true, linked = false, lastOk = Date.now(), asked = 0, lost = false;
+    const hi = () => { if (!alive || linked) return; lanSend(host, { from: me, m: { __k: "hi" } });
+      if (++asked === 4) on.err("Raum nicht gefunden. Stimmt der Code? Ist die Leitstelle im Schulnetz geöffnet?"); setTimeout(hi, 2000); };
+    const tick = () => { if (!alive) return;
+      lanPoll(me).then(list => { lastOk = Date.now(); if (lost) { lost = false; linked = false; asked = 0; hi(); }
+        list.forEach(o => { if (!o || !o.m) return;
+          if (o.m.__k === "ack") { if (!linked) { linked = true; on.open(); } return; }
+          if (o.m.__k === "back") { if (linked) on.open(); return; }
+          if (linked) on.msg(o.m); }); })
+        .catch(() => { if (!lost && Date.now() - lastOk > 6000) { lost = true; if (linked) on.lost(); } })
+        .finally(() => { if (alive) setTimeout(tick, 450); }); };
+    const ping = setInterval(() => { if (linked) lanSend(host, { from: me, m: { __k: "ping" } }); }, 6000);
+    hi(); tick();
+    return { send(m) { lanSend(host, { from: me, m }); }, destroy() { alive = false; clearInterval(ping); } };
+  };
+  K.hostNet = (code, pfx, on) => {
+    if (K.BC) { const ch = new BroadcastChannel("kern-" + pfx + code);
+      ch.onmessage = e => { const m = e.data; if (m.to === "host") on.msg(m.from, m.m); };
+      setTimeout(on.open, 50);
+      return { send(cid, m) { ch.postMessage({ to: cid, m }); }, destroy() { ch.close(); } }; }
+    if (K.LAN) return K.lanHost(code, pfx, on);
+    const conns = {}; const peer = new Peer(pfx + code, { debug: 0 });
+    peer.on("open", () => on.open());
+    peer.on("connection", c => {
+      c.on("open", () => { conns[c.peer] = c; });
+      c.on("data", d => { conns[c.peer] = c; let m = d; if (typeof d === "string") { try { m = JSON.parse(d); } catch (e) { return; } } on.msg(c.peer, m); });
+      c.on("close", () => { if (conns[c.peer] === c) { delete conns[c.peer]; on.close(c.peer); } });
+      c.on("error", () => {});
+    });
+    peer.on("disconnected", () => setTimeout(() => { try { peer.reconnect(); } catch (e) {} }, 1500));
+    peer.on("error", e => on.err(e));
+    return { send(cid, m) { const c = conns[cid]; if (c && c.open) { try { c.send(JSON.stringify(m)); } catch (e) {} } }, destroy() { try { peer.destroy(); } catch (e) {} } };
+  };
+  K.playerNet = (code, pfx, on) => {
+    if (K.BC) { const me = "p" + K.rid(); const ch = new BroadcastChannel("kern-" + pfx + code);
+      ch.onmessage = e => { const m = e.data; if (m.to === me) on.msg(m.m); };
+      setTimeout(on.open, 50);
+      return { send(m) { ch.postMessage({ to: "host", from: me, m }); } }; }
+    if (K.LAN) return K.lanPlayer(code, pfx, on);
+    let conn = null; const peer = new Peer({ debug: 0 });
+    const connect = () => { conn = peer.connect(pfx + code, { reliable: true, serialization: "json" });
+      conn.on("open", () => on.open());
+      conn.on("data", d => { let m = d; if (typeof d === "string") { try { m = JSON.parse(d); } catch (e) { return; } } on.msg(m); });
+      conn.on("close", () => { on.lost(); setTimeout(connect, 2500); });
+      conn.on("error", () => {}); };
+    peer.on("open", connect);
+    peer.on("error", e => { if (e.type === "peer-unavailable") { on.err("Raum nicht gefunden. Stimmt der Code? Ist die Leitstelle geöffnet?"); setTimeout(connect, 4000); } else on.err("Verbindungsproblem: " + (e.type || e)); });
+    peer.on("disconnected", () => { try { peer.reconnect(); } catch (e) {} });
+    return { send(m) { if (conn && conn.open) { try { conn.send(JSON.stringify(m)); } catch (e) {} } } };
+  };
+
+  /* ---------- Bewertung ----------
+     g = { w: Gewicht Lösungsgrad in %, ziel: Entscheidungen für vollen Umfang, scale: "punkte"|"noten",
+           th: {punkte:[...], noten:[...]} Schwellen in %, over: {tid: manuelle Note} }
+     Gesamtwert = w·Lösungsgrad + (1−w)·Umfang                                           */
+  K.gsDefault = maxDec => ({ w: 70, ziel: Math.max(10, Math.round(maxDec * 0.8)), scale: "punkte",
+    th: { punkte: [95, 90, 85, 80, 75, 70, 65, 60, 55, 50, 45, 40, 33, 27, 20, 0], noten: [85, 70, 55, 40, 20, 0] }, over: {} });
+  K.grade = (g, score) => { const th = g.th[g.scale];
+    for (let i = 0; i < th.length; i++) if (score * 100 >= th[i]) return g.scale === "punkte" ? String(15 - i) : String(i + 1);
+    return g.scale === "punkte" ? "0" : "6"; };
+  /* cfg = { actN: {S:"Senden",…}, errN: {Einordnung:"…"}, rankOf(team) -> Text } */
+  K.personStats = (log, teams, g, cfg) => teams.map(t => {
+    const all = log.filter(e => e.tid === t.tid), dec = all.filter(e => e.k !== "skip"), n = dec.length, ok = dec.filter(e => e.ok).length, bad = n - ok;
+    const arch = n ? dec.filter(e => e.docs > 0).length / n : 0, fast = dec.filter(e => e.ms < 8000 && !e.docs).length, skips = all.length - n;
+    const errs = K.cnt(dec.filter(e => !e.ok).map(e => e.err));
+    const conf = K.cnt(dec.filter(e => !e.ok && e.err === "Einordnung").map(e => cfg.actN[e.a] + " statt " + cfg.actN[e.sol]));
+    const rep = K.cnt(dec.filter(e => !e.ok).map(e => e.id)).filter(x => x[1] > 1).length;
+    const quote = n ? ok / n : 0, umf = Math.min(1, n / Math.max(1, g.ziel)), score = (g.w / 100) * quote + (1 - g.w / 100) * umf;
+    const ws = [];
+    if (n < 3) ws.push("zu wenige Entscheidungen für eine Aussage");
+    else {
+      ws.push(arch >= .7 ? "prüft fast immer im Archiv nach" : arch >= .4 ? "nutzt das Archiv bei etwa der Hälfte" : "entscheidet meist ohne Blick ins Archiv");
+      if (fast / n >= .3) ws.push("viele schnelle Entscheidungen ohne Prüfung");
+      if (skips >= 3) ws.push("stellt schwierige Meldungen oft zurück");
+      if (rep) ws.push("wiederholt Fehler bei derselben Meldung");
+      if (bad >= 2 && errs[0]) ws.push("Fehlerschwerpunkt: " + (cfg.errN[errs[0][0]] || errs[0][0]) + (errs[0][0] === "Einordnung" && conf[0] ? " (meist " + conf[0][0] + ")" : ""));
+    }
+    const auto = K.grade(g, score), fin = g.over[t.tid] != null && g.over[t.tid] !== "" ? g.over[t.tid] : auto;
+    return { t, name: t.name, rank: cfg.rankOf ? cfg.rankOf(t) : "", n, ok, bad, quote, fq: n ? bad / n : 0, arch,
+      medS: Math.round(K.med(dec.map(e => Math.min(e.ms, 300000))) / 1000), fast, skips, rueges: t.rueges || 0,
+      eW: dec.filter(e => e.err === "Einordnung").length, rep, umf, score, auto, fin, ws: ws.join("; ") };
+  }).sort((a, b) => a.name.localeCompare(b.name, "de"));
+  /* itemInfo(id) -> {lab, txt, sol, solTxt, exp} */
+  K.itemStats = (log, itemInfo, actN) => { const L = log.filter(e => e.k !== "skip"), by = {};
+    L.forEach(e => { (by[e.id] = by[e.id] || []).push(e); });
+    return Object.entries(by).map(([id, es]) => { const I = itemInfo(id), bad = es.filter(e => !e.ok);
+      return { I, n: es.length, bad: bad.length, fq: bad.length / es.length, wAct: K.cnt(bad.map(e => actN[e.a])), errs: K.cnt(bad.map(e => e.err)), who: new Set(es.map(e => e.tid)).size }; })
+      .sort((a, b) => b.bad - a.bad || b.fq - a.fq); };
+  /* Verwechslungen: Zeile = richtige Entscheidung, Spalte = gewählte Entscheidung */
+  K.confusion = (log, letters) => { const M = {}; letters.forEach(s => { M[s] = {}; letters.forEach(t => { M[s][t] = 0; }); });
+    log.filter(e => e.k !== "skip" && M[e.sol] && M[e.sol][e.a] != null).forEach(e => { M[e.sol][e.a]++; }); return M; };
+
+  /* ---------- Export ohne Bibliothek: Excel (xlsx) und Druckbericht (PDF über den Druckdialog) ---------- */
+  const CRCT = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+  K.crc32 = u => { let c = 0xFFFFFFFF; for (let i = 0; i < u.length; i++) c = CRCT[(c ^ u[i]) & 255] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; };
+  K.zipStore = files => { const enc = new TextEncoder(), parts = [], cen = []; let off = 0;
+    files.forEach(f => { const name = enc.encode(f.name), data = enc.encode(f.data), crc = K.crc32(data);
+      const h = new DataView(new ArrayBuffer(30)); h.setUint32(0, 0x04034b50, true); h.setUint16(4, 20, true); h.setUint16(6, 0x0800, true); h.setUint32(14, crc, true); h.setUint32(18, data.length, true); h.setUint32(22, data.length, true); h.setUint16(26, name.length, true);
+      parts.push(new Uint8Array(h.buffer), name, data);
+      const c = new DataView(new ArrayBuffer(46)); c.setUint32(0, 0x02014b50, true); c.setUint16(4, 20, true); c.setUint16(6, 20, true); c.setUint16(8, 0x0800, true); c.setUint32(16, crc, true); c.setUint32(20, data.length, true); c.setUint32(24, data.length, true); c.setUint16(28, name.length, true); c.setUint32(42, off, true);
+      cen.push(new Uint8Array(c.buffer), name); off += 30 + name.length + data.length; });
+    const csz = cen.reduce((s, x) => s + x.length, 0), e = new DataView(new ArrayBuffer(22)); e.setUint32(0, 0x06054b50, true); e.setUint16(8, files.length, true); e.setUint16(10, files.length, true); e.setUint32(12, csz, true); e.setUint32(16, off, true);
+    return new Blob([...parts, ...cen, new Uint8Array(e.buffer)], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" }); };
+  K.colL = i => { let s = ""; i++; while (i) { const m = (i - 1) % 26; s = String.fromCharCode(65 + m) + s; i = Math.floor((i - 1) / 26); } return s; };
+  K.xe = s => String(s == null ? "" : s).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  K.sheetXml = (rows, widths) => `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews>`
+    + `<cols>${widths.map((w, i) => `<col min="${i + 1}" max="${i + 1}" width="${w}" customWidth="1"/>`).join("")}</cols><sheetData>`
+    + rows.map((r, ri) => `<row r="${ri + 1}">` + r.map((v, ci) => { const ref = K.colL(ci) + (ri + 1), s = ri === 0 ? ' s="1"' : (v && typeof v === "object" && v.p != null ? ' s="2"' : "");
+        if (v && typeof v === "object" && v.p != null) return `<c r="${ref}"${s}><v>${v.p}</v></c>`;
+        if (typeof v === "number" && isFinite(v)) return `<c r="${ref}"${s}><v>${v}</v></c>`;
+        return `<c r="${ref}" t="inlineStr"${s}><is><t xml:space="preserve">${K.xe(v)}</t></is></c>`; }).join("") + `</row>`).join("")
+    + `</sheetData></worksheet>`;
+  /* sheets = [{name, rows, widths}]; Zellen: Zahl, Text oder {p: 0.83} für Prozent */
+  K.xlsx = (filename, sheets) => {
+    const ct = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>${sheets.map((_, i) => `<Override PartName="/xl/worksheets/sheet${i + 1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join("")}</Types>`;
+    const files = [{ name: "[Content_Types].xml", data: ct },
+      { name: "_rels/.rels", data: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>` },
+      { name: "xl/workbook.xml", data: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets>${sheets.map((s, i) => `<sheet name="${K.xe(s.name)}" sheetId="${i + 1}" r:id="rId${i + 1}"/>`).join("")}</sheets></workbook>` },
+      { name: "xl/_rels/workbook.xml.rels", data: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${sheets.map((_, i) => `<Relationship Id="rId${i + 1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet${i + 1}.xml"/>`).join("")}<Relationship Id="rId${sheets.length + 1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>` },
+      { name: "xl/styles.xml", data: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><numFmts count="1"><numFmt numFmtId="164" formatCode="0%"/></numFmts><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font></fonts><fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill></fills><borders count="1"><border/></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="3"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1" applyAlignment="1"><alignment wrapText="1" vertical="top"/></xf><xf numFmtId="164" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/></cellXfs><cellStyles count="1"><cellStyle name="Standard" xfId="0" builtinId="0"/></cellStyles></styleSheet>` }]
+      .concat(sheets.map((s, i) => ({ name: `xl/worksheets/sheet${i + 1}.xml`, data: K.sheetXml(s.rows, s.widths) })));
+    const a = document.createElement("a"); a.href = URL.createObjectURL(K.zipStore(files)); a.download = filename; document.body.appendChild(a); a.click();
+    setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500); };
+  /* html = fertiger Berichtsinhalt; öffnet den Druckdialog (als PDF speichern) */
+  K.printHtml = (title, html) => { const w = window.open("", "_blank"); if (!w) { alert("Bitte Pop-ups erlauben, dann klappt der Druck."); return; }
+    w.document.write(`<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><title>${K.esc(title)}</title><style>@page{size:A4;margin:14mm}body{font:11pt/1.35 sans-serif;color:#000}h1{font-size:16pt;margin:0 0 6px}h2{font-size:13pt;margin:14px 0 6px}table{border-collapse:collapse;width:100%;margin-bottom:8px}td,th{border:1px solid #888;padding:3px 5px;vertical-align:top;text-align:left}th{background:#e8e8e8}</style></head><body>${html}</body></html>`);
+    w.document.close(); setTimeout(() => { w.focus(); w.print(); }, 300); };
+  /* ganzes, fertiges Dokument (A4-Seiten) in neuem Fenster drucken; das Dokument rechnet seine Schriftgrößen selbst */
+  K.printSeite = doc => { const w = window.open("", "_blank"); if (!w) { alert("Bitte Pop-ups erlauben, dann klappt der Druck."); return; }
+    w.document.write(doc); w.document.close(); setTimeout(() => { w.focus(); w.print(); }, 1800); };
+  return K;
+})();
+</script>
+
+<script>/* ===== Tablet-Staffel · Detektivbüro (Spielkern) =====
+   Eine Datei für Leitstelle (Lehrkraft-Datei) und Schülerdatei. Die Leitstelle ist die Datenbank: Sie kennt die Wahrheit,
+   erzeugt die Zeugenaussagen aus dem Plan, prüft jede Abgabe und rechnet die Punkte.
+   Die Schülerdatei ist eine leere Hülle: Fälle, Texte, Kartei und Pläne kommen von der Leitstelle.
+
+   Staffel in Folge 1 (Team aus n Kindern, n = 2 bis 4; jeder Stab = ein Raum, n Räume):
+   Station r eines Stabes b liegt bei Kind (b + r) mod n. r = 0: Wände nach Zeugenaussage zeichnen. r = 1 ... n-1: Zeichnung
+   des Vorgängers verbessern und ein Möbelstück ergänzen. r = n: der Stab kommt zum Besitzer zurück (Abschlusskontrolle). */
+const WM = (() => {
+  const K = KERN;
+  const ROLLE = document.body.dataset.rolle;
+  const PFX = "fall-";
+  const $ = id => document.getElementById(id);
+  const esc = K.esc;
+  const SOLO = /[?&]solo\b/.test(location.search);
+  const norm = s => String(s == null ? "" : s).normalize("NFC").replace(/\s+/g, " ").trim();
+  const fmt = sek => (sek >= 60 ? Math.floor(sek / 60) + " min " + String(Math.round(sek % 60)).padStart(2, "0") + " s" : Math.round(sek) + " s");
+  const fill = (tpl, v) => String(tpl).replace(/\{(\w+)\}/g, (_, k) => (v[k] == null ? "" : v[k]));
+  const kopie = o => JSON.parse(JSON.stringify(o));
+
+  /* =====================================================================
+     PLAN: Zeichnen auf dem Koordinatengitter (gemeinsam für Leitstelle und Lernende)
+     Daten eines Plans: { w: [[x1,y1,x2,y2], ...] (Wände, ganze Meter), m: [[x,y,b,t,"Name"], ...] (Möbel, halbe Meter) }
+     ===================================================================== */
+  const MS = 56, ML = 36, MB = 30, MT = 12, MR = 12;     /* Pixel je Meter und Ränder */
+  const FARBE = ["#f6c177", "#9ccfd8", "#c4a7e7", "#a6d189", "#f4a6a6", "#e6d68a", "#8fb4e8", "#e0b0d0"];
+  const farbeVon = s => { let h = 0; for (const c of String(s)) h = (h * 31 + c.charCodeAt(0)) >>> 0; return FARBE[h % FARBE.length]; };
+  const px = x => ML + x * MS;
+  const py = (g, y) => MT + (g.h - y) * MS;
+  function planGroesse(cv, g) { cv.width = ML + g.w * MS + MR; cv.height = MT + g.h * MS + MB; }
+  function zeichnePlan(cv, g, d, opt) {
+    opt = opt || {}; planGroesse(cv, g);
+    const c = cv.getContext("2d");
+    c.fillStyle = "#fffdf4"; c.fillRect(0, 0, cv.width, cv.height);
+    c.strokeStyle = "#e3d9b8"; c.lineWidth = 1; c.fillStyle = "#6b5b2f"; c.font = "bold 13px system-ui, sans-serif";
+    for (let x = 0; x <= g.w; x++) { c.beginPath(); c.moveTo(px(x) + .5, py(g, 0)); c.lineTo(px(x) + .5, py(g, g.h)); c.stroke(); c.textAlign = "center"; c.fillText(String(x), px(x), py(g, 0) + 18); }
+    for (let y = 0; y <= g.h; y++) { c.beginPath(); c.moveTo(px(0), py(g, y) + .5); c.lineTo(px(g.w), py(g, y) + .5); c.stroke(); c.textAlign = "right"; c.fillText(String(y), px(0) - 7, py(g, y) + 5); }
+    c.strokeStyle = "#a89a68"; c.lineWidth = 2; c.beginPath(); c.moveTo(px(0), py(g, 0)); c.lineTo(px(g.w), py(g, 0)); c.moveTo(px(0), py(g, 0)); c.lineTo(px(0), py(g, g.h)); c.stroke();
+    c.textAlign = "left"; const eh = opt.einheit || "m"; c.fillText("x (" + eh + ")", px(g.w) - 44, py(g, 0) - 6); c.textAlign = "left"; c.fillText("y (" + eh + ")", 2, MT + 10);
+    /* Möbel */
+    (d.m || []).forEach(([x, y, w, h, name]) => {
+      c.fillStyle = farbeVon(name); c.strokeStyle = "#5a4a22"; c.lineWidth = 2;
+      c.fillRect(px(x), py(g, y + h), w * MS, h * MS); c.strokeRect(px(x), py(g, y + h), w * MS, h * MS);
+      c.fillStyle = "#2b2210"; c.font = "bold 12px system-ui, sans-serif"; c.textAlign = "center";
+      const fz = w * MS < 60 ? 10 : 12; c.font = "bold " + fz + "px system-ui, sans-serif";
+      c.fillText(name, px(x) + w * MS / 2, py(g, y + h) + h * MS / 2 + 4, Math.max(20, w * MS - 4));
+    });
+    /* Wände */
+    c.strokeStyle = "#1f1a10"; c.lineWidth = 6; c.lineCap = "round";
+    (d.w || []).forEach(([x1, y1, x2, y2]) => { c.beginPath(); c.moveTo(px(x1), py(g, y1)); c.lineTo(px(x2), py(g, y2)); c.stroke(); });
+    /* feste Türen und Fenster */
+    (opt.oeff || []).forEach(o => {
+      const x1 = px(o.x1), y1 = py(g, o.y1), x2 = px(o.x2), y2 = py(g, o.y2);
+      if (o.typ === "tuer") { c.strokeStyle = "#b5651d"; c.lineWidth = 9; c.lineCap = "butt"; c.beginPath(); c.moveTo(x1, y1); c.lineTo(x2, y2); c.stroke(); c.strokeStyle = "#ffe9c4"; c.lineWidth = 3; c.beginPath(); c.moveTo(x1, y1); c.lineTo(x2, y2); c.stroke(); }
+      else { c.strokeStyle = "#2a6fd6"; c.lineWidth = 9; c.lineCap = "butt"; c.beginPath(); c.moveTo(x1, y1); c.lineTo(x2, y2); c.stroke(); c.strokeStyle = "#cfe6ff"; c.lineWidth = 4; c.beginPath(); c.moveTo(x1, y1); c.lineTo(x2, y2); c.stroke(); }
+    });
+    /* Raumnamen im fertigen Gesamtplan */
+    (opt.namen || []).forEach(n => { c.fillStyle = "rgba(31,26,16,.5)"; c.font = "bold 15px Georgia, serif"; c.textAlign = "center"; c.fillText(n.name, px(n.x), py(g, n.y)); });
+    /* Vorschau beim Ziehen */
+    if (opt.vorschau) {
+      const v = opt.vorschau; c.setLineDash([6, 5]); c.strokeStyle = "#d6336c"; c.lineWidth = 4; c.lineCap = "round";
+      if (v.art === "wand") { c.beginPath(); c.moveTo(px(v.x1), py(g, v.y1)); c.lineTo(px(v.x2), py(g, v.y2)); c.stroke(); }
+      else { c.strokeRect(px(v.x), py(g, v.y + v.h), v.w * MS, v.h * MS); }
+      c.setLineDash([]);
+    }
+    if (opt.punkt) {   /* Zusatzaufgaben: roter Punkt und Punkte A, B */
+      opt.punkt.forEach(p => { c.fillStyle = p.farbe || "#e63946"; c.beginPath(); c.arc(px(p.x), py(g, p.y), 8, 0, 7); c.fill(); c.strokeStyle = "#fff"; c.lineWidth = 2; c.stroke();
+        if (p.name) { c.fillStyle = "#1b2440"; c.font = "bold 15px system-ui, sans-serif"; const re = p.x > g.w - 3; c.textAlign = re ? "right" : "left"; c.fillText(p.name, px(p.x) + (re ? -11 : 11), py(g, p.y) - 9); } });
+      if (opt.linie) { c.strokeStyle = "#e63946"; c.lineWidth = 3; c.setLineDash([5, 4]); c.beginPath(); c.moveTo(px(opt.linie[0]), py(g, opt.linie[1])); c.lineTo(px(opt.linie[2]), py(g, opt.linie[3])); c.stroke(); c.setLineDash([]); }
+    }
+  }
+
+  /* =====================================================================
+     LEITSTELLE
+     ===================================================================== */
+  const DATEN = (typeof DATEN0 !== "undefined") ? DATEN0 : {};
+  const H = { code: "", net: null, solo: false, spieler: {}, adressen: {}, von2pid: {}, gesendet: {}, teams: [], gestartet: false, pause: false,
+    groesse: 3, fehler: "", fertigeTeams: 0, runde: 1, webadr: "", faelle: null, fallFest: "" };
+  try { H.webadr = localStorage.getItem("st_webadr") || ""; } catch (e) { /* ohne Speicher */ }
+  const SP = {};   /* Probe-Modus: Spieler-Instanzen nach pid */
+  let SCHUELER = null;
+  const NEBEN_MAX = 6;
+  const spielerListe = () => Object.keys(H.spieler);
+  const faelleAktiv = () => (DATEN.faelle || []).filter(f => !H.faelle || H.faelle.includes(f.id));
+
+  function teamGroessen(N, S) {
+    const nT = Math.max(Math.ceil(N / 4), Math.round(N / S), 1), g = [];
+    for (let i = 0; i < nT; i++) g.push(Math.floor(N / nT) + (i < N % nT ? 1 : 0));
+    return g;
+  }
+  const rnd = n => Math.floor(Math.random() * n);
+  function teamsBilden() {
+    const pids = K.shuffle(spielerListe().filter(p => H.spieler[p].online !== false));
+    const gr = teamGroessen(pids.length, H.groesse), namen = K.shuffle(DATEN.teamnamen || []);
+    H.teams = []; let pos = 0;
+    Object.values(H.spieler).forEach(s => { s.team = -1; s.punkte = 0; s.akteGesichert = false; s.zeiten = {}; s.nebenNr = 0; s.nebenTask = null; s.fehlv = {}; s.kontr = {}; });
+    const aktiv = faelleAktiv(), fest = H.fallFest || (aktiv.length === 1 ? aktiv[0].id : "");
+    gr.forEach((n, i) => {
+      const mit = pids.slice(pos, pos + n); pos += n;
+      const nm = namen[i % Math.max(1, namen.length)] || { name: "Team " + (i + 1), emoji: "⭐" };
+      const t = { nr: i + 1, name: nm.name, emoji: nm.emoji, mitglieder: mit, n, fall: null, stimmen: {}, uneinig: false, zeugen: {}, raeume: [], batons: [], bonus: 0, fertig: 0, seit: {}, gesamt: null };
+      H.teams.push(t); mit.forEach(p => { H.spieler[p].team = i; t.seit[p] = Date.now(); });
+      if (fest) fallSetzen(t, fest);
+    });
+    H.fertigeTeams = 0; H.fertigeF2 = 0; H.fertigeF3 = 0; H.gesendet = {};
+  }
+  /* ---- Fall und Plan ---- */
+  function spiegeln(r, W) {
+    const sp = ([x, y, w, h]) => [W - x - w, y, w, h];
+    r.rect = sp(r.rect); r.moebel.forEach(m => { m.rect = sp(m.rect); });
+    r.oeffnungen.forEach(o => { const a = W - o.x1, b = W - o.x2; o.x1 = Math.min(a, b); o.x2 = Math.max(a, b); });
+  }
+  function fallSetzen(t, id) {
+    const fall = (DATEN.faelle || []).find(f => f.id === id); if (!fall) return;
+    const W = DATEN.haus.w, Hh = DATEN.haus.h, spiegel = Math.random() < 0.5;
+    t.fall = id; t.spiegel = spiegel;
+    t.raeume = fall.raeume.slice(0, t.n).map(raum => {
+      const r = kopie(raum); if (spiegel) spiegeln(r, W);
+      const [x, y, w, h] = r.rect; let w2 = w, h2 = h; const seite = Math.random() < 0.5 ? "w" : "h", delta = Math.random() < 0.5 ? 1 : -1;
+      const geht = (a, b) => (seite === "w" ? x + a <= W && a >= 2 : y + b <= Hh && b >= 2);
+      if (seite === "w") { w2 = geht(w + delta, h) ? w + delta : w - delta; } else { h2 = geht(w, h + delta) ? h + delta : h - delta; }
+      r.stated = [x, y, w2, h2]; r.fehlerSeite = seite;
+      return r;
+    });
+    t.batons = t.raeume.map(() => ({ res: [] }));
+    t.seit = {}; t.mitglieder.forEach(p => { t.seit[p] = Date.now(); });
+  }
+  const fallVon = t => (DATEN.faelle || []).find(f => f.id === t.fall);
+  const stufe = (r, n) => Math.min(r, 2, n - 1);
+  const rectWaende = ([x, y, w, h]) => [[x, y, x + w, y], [x, y + h, x + w, y + h], [x, y, x, y + h], [x + w, y, x + w, y + h]];
+  function wahrheit(t, b, r) {
+    const raum = t.raeume[b];
+    if (r === 0) return { w: rectWaende(raum.stated), m: [] };
+    return { w: rectWaende(raum.rect), m: raum.moebel.slice(0, stufe(r, t.n)).map(m => [...m.rect, m.label]) };
+  }
+  function laeufe(set) {   /* Anzahl zusammenhängender Strecken in einer Menge von Einheitskanten */
+    const linien = {};
+    set.forEach(k => { const [lin, b] = k.split("_"), pos = Number(b); (linien[lin] = linien[lin] || []).push(pos); });
+    let n = 0; Object.values(linien).forEach(l => { l.sort((p, q) => p - q); l.forEach((p, i) => { if (!i || p !== l[i - 1] + 1) n++; }); });
+    return n;
+  }
+  function kanten(waende) {
+    const s = new Set();
+    (waende || []).forEach(([x1, y1, x2, y2]) => {
+      if (x1 === x2) { for (let y = Math.min(y1, y2); y < Math.max(y1, y2); y++) s.add("v" + x1 + "_" + y); }
+      else if (y1 === y2) { for (let x = Math.min(x1, x2); x < Math.max(x1, x2); x++) s.add("h" + y1 + "_" + x); }
+    });
+    return s;
+  }
+  function diff(u, wahr) {
+    const A = kanten(u.w), B = kanten(wahr.w), fehlt = new Set(), zuviel = new Set();
+    B.forEach(k => { if (!A.has(k)) fehlt.add(k); }); A.forEach(k => { if (!B.has(k)) zuviel.add(k); });
+    let n = laeufe(fehlt) + laeufe(zuviel);
+    const rest = (u.m || []).slice();
+    wahr.m.forEach(tm => { const i = rest.findIndex(x => x[4] === tm[4] && x[0] === tm[0] && x[1] === tm[1] && x[2] === tm[2] && x[3] === tm[3]); if (i >= 0) rest.splice(i, 1); else n++; });
+    return n + rest.length;
+  }
+  function saeubern(d, labels) {
+    const W = DATEN.haus.w, Hh = DATEN.haus.h, out = { w: [], m: [] }; d = d || {};
+    (Array.isArray(d.w) ? d.w : []).slice(0, 60).forEach(s => {
+      if (!Array.isArray(s) || s.length !== 4) return; const v = s.map(Number);
+      if (v.some(q => !Number.isInteger(q))) return; const [a, b, c, e] = v;
+      if (Math.min(a, b, c, e) < 0 || Math.max(a, c) > W || Math.max(b, e) > Hh) return;
+      if (!(a === c || b === e) || (a === c && b === e)) return;
+      out.w.push([a, b, c, e]);
+    });
+    (Array.isArray(d.m) ? d.m : []).slice(0, 16).forEach(s => {
+      if (!Array.isArray(s) || s.length !== 5) return; const v = s.slice(0, 4).map(Number), name = String(s[4]);
+      if (v.some(q => !isFinite(q) || Math.round(q * 2) !== q * 2)) return; const [x, y, w, h] = v;
+      if (x < 0 || y < 0 || w < 0.5 || h < 0.5 || x + w > W || y + h > Hh || !labels.includes(name)) return;
+      out.m.push([x, y, w, h, name]);
+    });
+    return out;
+  }
+  /* ---- Texte aus dem Plan erzeugen ---- */
+  function zeugeVon(t, b) { return (DATEN.kartei || []).find(p => p.id === (t.zeugen[t.mitglieder[b]] || {}).id) || { name: "ein Zeuge", beruf: "" }; }
+  const kopfZeile = (txt, v) => fill(txt, v);
+  function stichpunkte(t, b) {
+    const T = DATEN.texte, raum = t.raeume[b], [x, y, w, h] = raum.rect, v = { raum: raum.name, x, y, w, h, x2: x + w, y2: y + h };
+    const z = [kopfZeile(T.stichpunkte_kopf, v)].concat(T.stichpunkte.map(s => "• " + fill(s, v)));
+    raum.oeffnungen.forEach(o => z.push("• " + fill(o.typ === "tuer" ? T.oeffnung_tuer : T.oeffnung_fenster, o)));
+    return z.join("\n");
+  }
+  function inventar(t, b, anzahl) {
+    const T = DATEN.texte, raum = t.raeume[b];
+    return [fill(T.inventar_kopf, { raum: raum.name })].concat(raum.moebel.slice(0, anzahl).map(m => "• " + fill(T.inventar, { label: m.label, x: m.rect[0], y: m.rect[1], w: m.rect[2], h: m.rect[3] }))).join("\n");
+  }
+  function quellen(t, b, r) {
+    const T = DATEN.texte, raum = t.raeume[b], z = zeugeVon(t, b), q = [];
+    if (r === 0) {
+      const [x, y, w, h] = raum.stated;
+      q.push({ titel: "Zeugenaussage", text: fill(T.wand, { zeuge: z.name, beruf: z.beruf, raum: raum.name, x, y, w, h }) });
+      return q;
+    }
+    const stuf = stufe(r, t.n), neu = (r < t.n && r <= 2) ? r - 1 : -1, inv = neu >= 0 ? neu : stuf;
+    q.push({ titel: "Bauplan", text: stichpunkte(t, b) });
+    if (neu >= 0) {
+      const m = raum.moebel[neu], [x, y, w, h] = m.rect, [rx, ry] = raum.rect;
+      q.push({ titel: "Zeugenaussage zum Möbelstück", text: fill(T.moebel, { zeuge: z.name, raum: raum.name, art: m.art, label: m.label, pron: m.pron, w, h, dx: x - rx, dy: y - ry }) });
+    }
+    if (inv > 0) q.push({ titel: "Inventarliste", text: inventar(t, b, inv) });
+    return q;
+  }
+  /* ---- Aufgaben ---- */
+  const f1Fertig = t => !!t.fall && t.batons.length > 0 && t.batons.every(b => b.res.length >= t.n + 1);
+  const f2Data = t => (fallVon(t) || {}).folge2;
+  const f2Aktiv = t => f1Fertig(t) && !!f2Data(t);
+  const f2Init = t => { if (!t.f2) t.f2 = { batons: t.batons.map(() => ({ res: [] })), eing: {}, urteile: {}, fertig: 0 }; return t.f2; };
+  const f2Fertig = t => f2Aktiv(t) && f2Init(t).batons.every(b => b.res.length >= t.n + 1);
+  const f3Data = t => (fallVon(t) || {}).folge3;
+  const f3Init = t => { if (!t.f3) t.f3 = { erg: {}, befund: {}, done: {}, votes: {}, runde: 0, fertig: 0, msg: "" }; return t.f3; };
+  const f3Aktiv = t => f2Fertig(t) && !!f3Data(t);
+  const f3Fertig = t => f3Aktiv(t) && f3Init(t).fertig > 0;
+  const susFor = k => [k];
+  const teamFertig = t => f1Fertig(t) && (!f2Data(t) || f2Fertig(t)) && (!f3Data(t) || f3Fertig(t));
+  const seq2 = n => (n <= 2 ? ["kopie", "messen", "urteil"] : n === 3 ? ["kopie", "messen", "recherche", "urteil"] : ["kopie", "messen", "recherche", "zeitleiste", "urteil"]);
+  const teamPunkte = t => t.mitglieder.reduce((a, p) => a + (H.spieler[p].punkte || 0), 0) + t.bonus;
+  const fortschritt = t => {
+    if (!t.fall) return 0;
+    const f1 = (Object.keys(t.zeugen).length + t.batons.reduce((a, b) => a + b.res.length, 0)) / (t.n * (t.n + 2));
+    if (!f2Data(t)) return f1;
+    const f2 = t.f2 ? (Object.keys(t.f2.eing).length + t.f2.batons.reduce((a, b) => a + b.res.length, 0)) / (t.n * (t.n + 2)) : 0;
+    if (!f3Data(t)) return (f1 + f2) / 2;
+    const einh = t.n + t.n, f3 = t.f3 ? (Object.keys(t.f3.done).length + (t.f3.fertig ? t.n : Object.keys(t.f3.votes).length)) / einh : 0;
+    return (f1 + f2 + f3) / 3;
+  };
+  const rangliste = () => H.teams.slice().sort((a, b) => teamPunkte(b) - teamPunkte(a) || a.nr - b.nr);
+
+  function aufgabeFuer(pid) {
+    const sp = H.spieler[pid]; if (!sp || sp.team < 0 || !H.gestartet) return null;
+    const t = H.teams[sp.team]; if (!t.fall) return null;
+    const k = t.mitglieder.indexOf(pid), fall = fallVon(t), A = DATEN.texte.anw;
+    if (f3Aktiv(t)) return aufgabeF3(pid, t, k);
+    if (f2Aktiv(t)) return aufgabeF2(pid, t, k);
+    if (!t.zeugen[pid]) {
+      const raum = t.raeume[k];
+      return { art: "zeuge", t, task: { id: "z-" + t.nr + "-" + k, art: "zeuge", raum: raum.name, krit: raum.krit.text, anw: A.zeuge, kartei: DATEN.kartei } };
+    }
+    let wahl = -1;   /* liegen zwei Stäbe bereit, kommt zuerst der aus der früheren Station */
+    for (let b = 0; b < t.n; b++) {
+      const r = t.batons[b].res.length;
+      if (r <= t.n && (b + r) % t.n === k && (wahl < 0 || r < t.batons[wahl].res.length)) wahl = b;
+    }
+    if (wahl < 0) return null;
+    const b = wahl, r = t.batons[b].res.length, raum = t.raeume[b], neu = (r < t.n && r <= 2) ? raum.moebel[r - 1] : null;
+    let anw = r === 0 ? A["0"] : (r === t.n ? A.ab : (neu ? fill(A.neu, { label: neu.label }) : A.pruef));
+    const labels = [...new Set(fall.raeume.flatMap(x => x.moebel.map(m => m.label)))];
+    return { art: "plan", t, b, r, task: { id: t.nr + "-" + b + "-" + r, art: "plan", raum: raum.name, station: r + 1, von: t.n + 1, abschluss: r === t.n, anw,
+      grid: { w: DATEN.haus.w, h: DATEN.haus.h }, oeffnungen: raum.oeffnungen, labels, vorlage: r === 0 ? { w: [], m: [] } : t.batons[b].res[r - 1].d, quellen: quellen(t, b, r), neu: neu ? neu.label : "" } };
+  }
+  function aufgabeF3(pid, t, k) {
+    const F3 = f3Data(t), F2 = f2Data(t), f3 = f3Init(t), A3 = DATEN.texte.anw3, persOf = i => (DATEN.kartei || []).find(x => x.id === F2.befragte[i].pid);
+    if (f3.fertig) return null;
+    for (const i of susFor(k)) {
+      if (f3.done[pid + "-" + i]) continue;
+      const p = persOf(i);
+      return { art: "f3", st: "befrag", t, i, task: { id: "g-" + t.nr + "-" + k + "-" + i, art: "f3", st: "befrag", anw: fill(A3.befrag, { name: p.name, max: F3.maxfragen }), person: { name: p.name, beruf: p.beruf, alter: p.alter, ort: p.ort, emoji: p.emoji }, fakten: F3.fakten, fragen: F3.befragte[i].fragen.map(x => ({ q: x.q, a: x.a })), max: F3.maxfragen } };
+    }
+    if (Object.keys(f3.erg).length < t.n || f3.votes[pid] != null) return null;
+    return { art: "f3", st: "finale", t, task: { id: "g-fin-" + t.nr + "-" + k + "-" + f3.runde, art: "f3", st: "finale", anw: A3.finale, msg: f3.msg, verdacht: F3.befragte.slice(0, t.n).map((_, i) => { const p = persOf(i); return { idx: i, name: p.name, emoji: p.emoji, beruf: p.beruf, alibi: t.f2.urteile[i] || "", befund: f3.befund[i] || "" }; }) } };
+  }
+  const zeit2 = u => { const [h, m] = u.split(":"); return Number(h) * 60 + Number(m); };
+  function aufgabeF2(pid, t, k) {
+    const F = f2Data(t), A2 = DATEN.texte.anw2, f2 = f2Init(t);
+    if (!f2.eing[pid]) {
+      return { art: "eingrenzen", t, task: { id: "e-" + t.nr + "-" + k, art: "eingrenzen", anw: fill(A2.eing, { n: t.n }), hinweise: F.hinweiseN[String(t.n)].filter((_, i) => i % t.n === k), kartei: DATEN.kartei, anzahl: t.n } };
+    }
+    let wahl = -1;
+    for (let b = 0; b < t.n; b++) {
+      const r = f2.batons[b].res.length;
+      if (r <= t.n && (b + r) % t.n === k && (wahl < 0 || r < f2.batons[wahl].res.length)) wahl = b;
+    }
+    if (wahl < 0) return null;
+    const b = wahl, r = f2.batons[b].res.length, st = seq2(t.n)[r], P = F.befragte[b], person = (DATEN.kartei || []).find(x => x.id === P.pid);
+    const res = f2.batons[b].res, task = { id: "f-" + t.nr + "-" + b + "-" + r, art: "f2", st, anw: A2[st], station: r + 1, von: t.n + 1, person: { name: person.name, beruf: person.beruf, alter: person.alter, ort: person.ort, emoji: person.emoji } };
+    if (st === "kopie") task.protokoll = P.protokoll;
+    else if (st === "messen") { task.orte = F.orte; task.massstab = F.massstab; task.tempo = F.tempo; task.notiz = (res[r - 1].d.text || ""); }
+    else if (st === "recherche") { task.begriff = P.begriff; task.notiz = res.map(x => x.zusammen).filter(Boolean).join("\n"); }
+    else if (st === "zeitleiste") { task.events = K.shuffle(F.zeitleiste.map((e, i) => ({ id: i, text: e.zeit + " Uhr · " + e.text }))); }
+    else if (st === "urteil") task.notiz = res.map(x => x.zusammen).filter(Boolean).join("\n");
+    return { art: "f2", st, t, b, r, task };
+  }
+  function nebenFuer(pid) {
+    const sp = H.spieler[pid]; if (!sp || sp.team < 0 || !H.gestartet) return null;
+    const t = H.teams[sp.team]; if (!t.fall || teamFertig(t) || sp.nebenNr >= NEBEN_MAX) return null;
+    if (!sp.nebenTask || sp.nebenTask.nr !== sp.nebenNr) {
+      const nr = sp.nebenNr, sorte = ["koord", "abstand", "tipp"][nr % 3], N = DATEN.texte.neben, g = { w: DATEN.haus.w, h: DATEN.haus.h };
+      const task = { id: "n-" + pid + "-" + nr, art: "neben", sorte, anw: N[sorte], grid: g }, w = { nr };
+      if (sorte === "koord") { const x = 1 + rnd(g.w - 1), y = 1 + rnd(g.h - 1); task.punkt = [x, y]; w.antwort = [x, y]; }
+      else if (sorte === "abstand") {
+        const l = 2 + rnd(7), waag = Math.random() < 0.5; let x1, y1, x2, y2;
+        if (waag) { x1 = rnd(g.w - l + 1); x2 = x1 + l; y1 = y2 = 1 + rnd(g.h - 1); } else { y1 = rnd(g.h - Math.min(l, g.h) + 1); const ll = Math.min(l, g.h); y2 = y1 + ll; x1 = x2 = 1 + rnd(g.w - 1); w.antwort = [ll]; }
+        task.a = [x1, y1]; task.b = [x2, y2]; if (!w.antwort) w.antwort = [l];
+      } else { task.text = DATEN.neben.tipp[nr % DATEN.neben.tipp.length]; w.antwort = [task.text]; }
+      w.task = task; w.versuche = 0; sp.nebenTask = w;
+    }
+    return { art: "neben", t, task: sp.nebenTask.task };
+  }
+  const aktuelleAufgabe = pid => aufgabeFuer(pid) || nebenFuer(pid);
+
+  function stand(pid) {
+    const sp = H.spieler[pid];
+    const s = { gestartet: H.gestartet, pause: H.pause, runde: H.runde, name: sp.name };
+    if (!H.gestartet) return s;
+    if (sp.team < 0) { s.wartet = true; return s; }
+    const t = H.teams[sp.team], k = t.mitglieder.indexOf(pid), a = aktuelleAufgabe(pid), rl = rangliste();
+    s.team = { nr: t.nr, name: t.name, emoji: t.emoji, n: t.n, mitglieder: t.mitglieder.map(p => H.spieler[p].name), ich: k };
+    s.ich = { punkte: sp.punkte || 0 }; s.teamPunkte = teamPunkte(t); s.fort = fortschritt(t);
+    s.rang = rl.indexOf(t) + 1; s.teams = rl.length;
+    s.rangliste = rl.slice(0, 5).map(x => ({ nr: x.nr, name: x.name, emoji: x.emoji, punkte: teamPunkte(x), fort: fortschritt(x) }));
+    if (!t.fall) {
+      s.phase = "fallwahl"; s.uneinig = t.uneinig;
+      s.faelle = faelleAktiv().map(f => ({ id: f.id, emoji: f.emoji, titel: f.titel, untertitel: f.untertitel, notiz: f.aktennotiz }));
+      s.stimmen = t.mitglieder.filter(p => t.stimmen[p]).map(p => ({ name: H.spieler[p].name, fall: t.stimmen[p], ich: p === pid }));
+      return s;
+    }
+    const fall = fallVon(t); s.phase = teamFertig(t) ? "fertig" : f3Aktiv(t) ? "folge3" : f2Fertig(t) ? "folge3" : f1Fertig(t) ? "folge2" : "ermittlung";
+    s.fall = { titel: fall.titel, untertitel: fall.untertitel, emoji: fall.emoji, prolog: fall.prolog, haus: fall.haus, intro2: f2Data(t) ? f2Data(t).intro : "" };
+    s.taskId = a ? a.task.id : null;
+    if (!a) {
+      s.teamFertig = teamFertig(t);
+      if (!s.teamFertig && f3Aktiv(t)) s.warteText = f3Init(t).votes[pid] != null ? "Du hast abgestimmt. Warte, bis alle im Team abgestimmt haben." : "Dein Team befragt noch. Sobald alle Befragungen fertig sind, geht es zum Finale. Sprich mit dem Team über deine Befunde.";
+      else if (!s.teamFertig) { const von = t.mitglieder[(k - 1 + t.n) % t.n]; s.warte = (H.spieler[von] || { name: "?" }).name; }
+      else { s.abschluss = f3Data(t) ? "Der Fall ist gelöst." : f2Data(t) ? fall.abschluss2 || f2Data(t).abschluss2 : fall.abschluss; if (f3Data(t)) { const au = f3Data(t).aufloesung; s.aufl = [au.kopf, au.luegner].concat(au.harmlos.slice(0, Math.max(0, t.n - 2)), [au.schluss]).join(" "); } if (f2Data(t)) { s.tafel = t.f2.batons.map((bt, i) => { const P = f2Data(t).befragte[i], p = (DATEN.kartei || []).find(x => x.id === P.pid); return { name: p.name, emoji: p.emoji, beruf: p.beruf, urteil: t.f2.urteile[i] || "" }; }); s.ab2 = f2Data(t).abschluss2; } }
+    }
+    return s;
+  }
+  function senden(pid, m) {
+    if (SP[pid]) { SP[pid].ein(m); return; }
+    if (H.net && H.adressen[pid]) H.net.send(H.adressen[pid], m);
+  }
+  function auftragSenden(pid) {
+    const a = aktuelleAufgabe(pid), sp = H.spieler[pid]; if (!a) return;
+    if (H.gesendet[pid] !== a.task.id) {
+      H.gesendet[pid] = a.task.id; if (a.art !== "neben") H.teams[sp.team].seit[pid] = Date.now();
+      senden(pid, { t: "auftrag", task: a.task });
+    }
+  }
+  function gesamtSenden(pid) {
+    const sp = H.spieler[pid]; if (!sp || sp.team < 0) return; const t = H.teams[sp.team];
+    if (!f1Fertig(t) || H.gesendet[pid + "g"]) return;
+    H.gesendet[pid + "g"] = true;
+    senden(pid, { t: "gesamt", plan: gesamtPlan(t) });
+  }
+  function gesamtPlan(t) {
+    const d = { w: [], m: [] }, oeff = [], namen = [];
+    t.batons.forEach((b, i) => { const x = b.res[b.res.length - 1].d; d.w.push(...x.w); d.m.push(...x.m); oeff.push(...t.raeume[i].oeffnungen); const [rx, ry, rw, rh] = t.raeume[i].rect; namen.push({ name: t.raeume[i].name, x: rx + rw / 2, y: ry + rh - 0.6 }); });
+    return { grid: { w: DATEN.haus.w, h: DATEN.haus.h }, d, oeff, namen, fehler: t.restfehler || 0, haus: fallVon(t).haus };
+  }
+  function standSenden(pid) { if (!H.spieler[pid]) return; auftragSenden(pid); gesamtSenden(pid); senden(pid, { t: "stand", s: stand(pid) }); }
+  let spTimer = null;
+  function alleSenden() { spielerListe().forEach(standSenden); clearTimeout(spTimer); spTimer = setTimeout(() => speichern(false), 1500); }
+
+  function hostMsg(von, m) {
+    if (!m || typeof m !== "object") return;
+    if (m.t === "join") {
+      let pid = String(m.pid || "").slice(0, 40) || K.rid();
+      H.alias = H.alias || {}; if (H.alias[pid]) pid = H.alias[pid];
+      if (!H.spieler[pid]) {   /* Fortsetzen ohne Akte: gleichen Namen aus dem gespeicherten Stand wiederfinden */
+        const nm = String(m.name || "").trim().toLowerCase(), alt = Object.keys(H.spieler).find(x => H.spieler[x].online === false && String(H.spieler[x].name).trim().toLowerCase() === nm);
+        if (nm && alt) { H.alias[pid] = alt; pid = alt; }
+      }
+      H.von2pid[von] = pid; H.adressen[pid] = von;
+      if (!H.spieler[pid]) H.spieler[pid] = { name: "Gast", punkte: 0, team: -1, zeiten: {}, online: true, nebenNr: 0, nebenTask: null, fehlv: {}, kontr: {} };
+      H.spieler[pid].online = true;
+      H.spieler[pid].name = String(m.name || "Gast").replace(/[<>]/g, "").trim().slice(0, 40) || "Gast";
+      delete H.gesendet[pid]; delete H.gesendet[pid + "g"];
+      standSenden(pid); aktenSenden(pid); leitRender(); return;
+    }
+    const pid = H.von2pid[von]; if (!pid || !H.spieler[pid]) return;
+    if (m.t === "abgabe") abgabe(pid, m);
+    else if (m.t === "kontrolle") kontrolle(pid, m);
+    else if (m.t === "wahl") wahl(pid, m);
+    else if (m.t === "akteauf") { akteAuf(pid, m); return; }
+    else if (m.t === "aktesichern") akteSichern(pid);
+    if (m.t === "abgabe") aktenSenden(pid);
+    alleSenden(); leitRender();
+  }
+  function wahl(pid, m) {
+    const sp = H.spieler[pid]; if (!sp || sp.team < 0 || !H.gestartet) return;
+    const t = H.teams[sp.team]; if (t.fall) return;
+    if (!faelleAktiv().some(f => f.id === m.fall)) return;
+    t.uneinig = false; t.stimmen[pid] = m.fall;
+    if (t.mitglieder.every(p => t.stimmen[p])) {
+      const ids = new Set(t.mitglieder.map(p => t.stimmen[p]));
+      if (ids.size === 1) { fallSetzen(t, [...ids][0]); } else { t.stimmen = {}; t.uneinig = true; }
+    }
+  }
+  /* ---- Akte: Beweisfotos und Notizbuch-Bilder je Kind ---- */
+  function aktenItems(pid) {
+    const sp = H.spieler[pid], out = []; if (!sp || sp.team < 0) return out; const t = H.teams[sp.team]; if (!t || !t.f2) return out;
+    const F = f2Data(t), seq = seq2(t.n);
+    t.f2.batons.forEach((bt, b) => bt.res.forEach(r => {
+      if (r.pid !== pid) return; const st = seq[r.r], P = F.befragte[b], p = (DATEN.kartei || []).find(x => x.id === P.pid), key = `f2-${b}-${r.r}`;
+      if (st === "recherche" && (r.d.hatFoto || r.d.foto)) out.push({ key, typ: "foto", titel: `Beweisfoto zum Begriff „${P.begriff}“`, text: r.d.beschr || "", bild: r.d.foto || "", hat: true });
+      else if (st === "urteil") out.push({ key, typ: "notiz", titel: `Notizbuch: ${p.name}`, text: r.d.text || "", bild: r.d.bild || "", hat: !!(r.d.hatBild || r.d.bild) });
+      else if (st === "kopie") out.push({ key, typ: "text", titel: `Notiz zur Vernehmung: ${p.name}`, text: (r.d.text || ""), bild: "", hat: false });
+    }));
+    return out;
+  }
+  function aktenSenden(pid) { const sp = H.spieler[pid]; if (!sp) return; senden(pid, { t: "aktedaten", items: aktenItems(pid), name: sp.name, fall: sp.team >= 0 && H.teams[sp.team] && H.teams[sp.team].fall ? (fallVon(H.teams[sp.team]) || {}).titel : "", team: sp.team >= 0 && H.teams[sp.team] ? H.teams[sp.team].name : "", pid, gespeichert: !!sp.akteGesichert }); }
+  function akteAuf(pid, m) {
+    const sp = H.spieler[pid]; if (!sp || sp.team < 0) return; const t = H.teams[sp.team]; if (!t.f2) return; const F = f2Data(t), seq = seq2(t.n); let n = 0;
+    (Array.isArray(m.items) ? m.items : []).slice(0, 12).forEach(it => {
+      const mm = /^f2-(\d+)-(\d+)$/.exec(String(it.key || "")); if (!mm || typeof it.bild !== "string" || !it.bild.startsWith("data:image/") || it.bild.length > 600000) return;
+      const r = (t.f2.batons[Number(mm[1])] || { res: [] }).res[Number(mm[2])]; if (!r || r.pid !== pid) return;
+      const st = seq[r.r];
+      if (st === "recherche" && !r.d.foto) { r.d.foto = it.bild; r.d.hatFoto = true; n++; }
+      else if (st === "urteil" && !r.d.bild) { r.d.bild = it.bild; r.d.hatBild = true; n++; }
+    });
+    if (n) { const pt = 4 * n; punkteBuchen(pid, pt, null, 0); senden(pid, { t: "rueck", id: "akte", art: "akte", ok: true, pt, msg: "" }); }
+    aktenSenden(pid); standSenden(pid);
+  }
+  function akteSichern(pid) {
+    const sp = H.spieler[pid]; if (!sp || sp.akteGesichert) return; const mit = aktenItems(pid).filter(x => x.bild).length, pt = 5 + 3 * Math.min(3, mit);
+    sp.akteGesichert = true; punkteBuchen(pid, pt, null, 0); senden(pid, { t: "rueck", id: "akte", art: "akte", ok: true, pt, msg: "" }); aktenSenden(pid); standSenden(pid);
+  }
+  const tempoStufen = r => (r === 0 ? [240, 420, 600] : [180, 300, 480]);
+  function tempoBonus(sek, st) { return sek < st[0] ? 5 : sek < st[1] ? 3 : sek < st[2] ? 1 : 0; }
+  function punkteBuchen(pid, p, typ, sek) { const sp = H.spieler[pid]; sp.punkte = (sp.punkte || 0) + p; if (typ && (!sp.zeiten[typ] || sek < sp.zeiten[typ])) sp.zeiten[typ] = Math.round(sek); }
+  function abgabe(pid, m) {
+    if (H.pause || !H.gestartet) return;
+    const a = aktuelleAufgabe(pid); if (!a || a.task.id !== m.id) return;
+    const d = m.d || {}, sp = H.spieler[pid];
+    if (a.art === "zeuge") {
+      const t = a.t, k = t.mitglieder.indexOf(pid), krit = t.raeume[k].krit, p = (DATEN.kartei || []).find(x => x.id === d.id);
+      if (!p) return;
+      let grund = "";
+      if (p.ort !== krit.ort) grund = `${p.name} wohnt im ${p.ort}, nicht im ${krit.ort}.`;
+      else if (krit.alterMin != null && !(p.alter > krit.alterMin)) grund = `${p.name} ist ${p.alter} Jahre alt. Gesucht ist jemand, der älter als ${krit.alterMin} ist.`;
+      else if (krit.alterMax != null && !(p.alter < krit.alterMax)) grund = `${p.name} ist ${p.alter} Jahre alt. Gesucht ist jemand, der jünger als ${krit.alterMax} ist.`;
+      if (grund) { sp.fehlv[m.id] = (sp.fehlv[m.id] || 0) + 1; return senden(pid, { t: "rueck", id: m.id, ok: false, msg: grund }); }
+      const sek = Math.max(1, (Date.now() - (t.seit[pid] || Date.now())) / 1000), pt = Math.max(4, 12 - 2 * (sp.fehlv[m.id] || 0)) + (sek < 90 ? 3 : sek < 180 ? 1 : 0);
+      t.zeugen[pid] = { id: p.id }; punkteBuchen(pid, pt, "zeuge", sek); t.seit[pid] = Date.now();
+      return senden(pid, { t: "rueck", id: m.id, ok: true, pt, msg: "" });
+    }
+    if (a.art === "f3") return abgabeF3(pid, a, m, d);
+    if (a.art === "eingrenzen") return abgabeEing(pid, a, m, d);
+    if (a.art === "f2") return abgabeF2(pid, a, m, d);
+    if (a.art === "neben") {
+      const w = sp.nebenTask, sorte = a.task.sorte; let richtig = false;
+      if (sorte === "koord") richtig = Number(d.x) === w.antwort[0] && Number(d.y) === w.antwort[1] && String(d.x).trim() !== "" && String(d.y).trim() !== "";
+      else if (sorte === "abstand") richtig = String(d.n).trim() !== "" && Number(String(d.n).replace(",", ".")) === w.antwort[0];
+      else richtig = norm(d.text) === norm(w.antwort[0]);
+      if (!richtig && sorte !== "tipp") {
+        w.versuche++;
+        if (w.versuche < 3) return senden(pid, { t: "rueck", id: m.id, ok: false, msg: "Das stimmt noch nicht. Zähle noch einmal." });
+      }
+      let pt = richtig ? (sorte === "tipp" ? 8 - Math.min(5, Math.max(0, Number(d.fehler) || 0)) : 6) : 0;
+      if (richtig) punkteBuchen(pid, pt, null, 0);
+      sp.nebenNr++; sp.nebenTask = null;
+      return senden(pid, { t: "rueck", id: m.id, ok: richtig, pt, msg: richtig ? "" : "Schade, diesmal nicht. Hier kommt die nächste Aufgabe.", art: "neben" });
+    }
+    /* Plan */
+    const { t, b, r, task } = a, labels = task.labels, neu = saeubern(d, labels);
+    const sek = Math.max(1, (Date.now() - (t.seit[pid] || Date.now())) / 1000), wahr = wahrheit(t, b, r);
+    const vorher = r === 0 ? 0 : diff(t.batons[b].res[r - 1].d, wahr), nach = diff(neu, wahr);
+    let pt;
+    if (r === 0) pt = Math.max(2, 20 - 3 * nach);
+    else pt = 10 + 3 * Math.max(0, vorher - nach) - 2 * Math.max(0, nach - vorher) + (nach === 0 ? 5 : 0);
+    pt = Math.max(1, pt) + (r === t.n ? 0 : tempoBonus(sek, tempoStufen(r)));
+    t.batons[b].res.push({ pid, r, d: neu, nach, vorher, pt, sek: Math.round(sek) });
+    punkteBuchen(pid, pt, "plan", sek); t.seit[pid] = Date.now();
+    if (f1Fertig(t) && !t.fertig) {
+      H.fertigeTeams++; t.fertig = H.fertigeTeams; t.bonus = [20, 10, 5][t.fertig - 1] || 0;
+      t.restfehler = t.batons.reduce((s, bt, i) => s + diff(bt.res[bt.res.length - 1].d, wahrheit(t, i, t.n)), 0);
+      if (t.restfehler === 0) t.bonus += 20;
+    }
+    senden(pid, { t: "rueck", id: m.id, ok: true, pt, msg: "" });
+  }
+  const num = v => { const x = Number(String(v == null ? "" : v).replace(",", ".")); return String(v == null ? "" : v).trim() === "" ? NaN : x; };
+  function abgabeEing(pid, a, m, d) {
+    const t = a.t, F = f2Data(t), sp = H.spieler[pid], f2 = f2Init(t), ids = Array.isArray(d.ids) ? d.ids.map(String) : [];
+    const V = F.verdachtN[String(t.n)], ok = ids.length === V.length && ids.every(i => V.includes(i));
+    if (!ok) {
+      sp.fehlv[m.id] = (sp.fehlv[m.id] || 0) + 1;
+      const falsch = ids.filter(i => !V.includes(i)).length;
+      return senden(pid, { t: "rueck", id: m.id, ok: false, msg: ids.length !== V.length ? `Es sind genau ${V.length} Personen gesucht, du hast ${ids.length} markiert.` : `${falsch} der markierten Personen passen nicht zu allen Hinweisen. Fragt noch einmal nach den Hinweisen der anderen.` });
+    }
+    const pt = Math.max(6, 16 - 3 * (sp.fehlv[m.id] || 0)); f2.eing[pid] = true; punkteBuchen(pid, pt, null, 0); t.seit[pid] = Date.now();
+    senden(pid, { t: "rueck", id: m.id, ok: true, pt, msg: "" });
+  }
+  function abgabeF3(pid, a, m, d) {
+    const { t, st } = a, F3 = f3Data(t), f3 = f3Init(t), sp = H.spieler[pid];
+    const sek = Math.max(1, (Date.now() - (t.seit[pid] || Date.now())) / 1000), tempo = sek < 240 ? 4 : sek < 420 ? 2 : 0;
+    if (st === "befrag") {
+      const bf = F3.befragte[a.i], w = bf.widerspruch; let ok;
+      if (d.kein) ok = !w; else ok = !!w && Number(d.aussage) === w.aussage && Number(d.fakt) === w.fakt;
+      if (!ok) { sp.fehlv[m.id] = (sp.fehlv[m.id] || 0) + 1; return senden(pid, { t: "rueck", id: m.id, ok: false, msg: d.kein ? "Hier gibt es doch einen Widerspruch. Frage anders oder lies die Fakten genauer." : "Das ist kein Widerspruch. Vergleiche die Antwort noch einmal genau mit dem Fakt." }); }
+      f3.done[pid + "-" + a.i] = true; f3.erg[a.i] = w ? "widerspruch" : "keiner";
+      f3.befund[a.i] = w ? `Widerspruch: Auf die Frage „${bf.fragen[w.aussage].q}“ antwortete die Person: „${bf.fragen[w.aussage].a}“ Das passt nicht zum Fakt: ${F3.fakten[w.fakt]}` : "Keine Widersprüche gefunden.";
+      const pt = Math.max(8, 18 - 4 * (sp.fehlv[m.id] || 0)) + tempo; punkteBuchen(pid, pt, null, 0); t.seit[pid] = Date.now();
+      return senden(pid, { t: "rueck", id: m.id, ok: true, pt, msg: "" });
+    }
+    const idx = Number(d.taeter), text = String(d.text || "").trim();
+    if (!(idx >= 0 && idx < t.n)) return;
+    if (text.length < 15) return senden(pid, { t: "rueck", id: m.id, ok: false, msg: "Begründe deine Wahl in mindestens einem Satz (15 Zeichen)." });
+    f3.votes[pid] = idx;
+    if (!t.mitglieder.every(p => f3.votes[p] != null)) return senden(pid, { t: "rueck", id: m.id, ok: true, pt: 0, msg: "" });
+    const alle = new Set(t.mitglieder.map(p => f3.votes[p]));
+    if (alle.size === 1 && [...alle][0] === F3.taeter) {
+      H.fertigeF3 = (H.fertigeF3 || 0) + 1; f3.fertig = H.fertigeF3; t.bonus += [30, 15, 8][f3.fertig - 1] || 0; t.mitglieder.forEach(p => punkteBuchen(p, 15, null, 0));
+    } else {
+      f3.msg = alle.size > 1 ? "Ihr habt verschieden gewählt. Sprecht miteinander und wählt noch einmal." : "Die Beweise reichen für diese Person nicht aus. Prüft die Befunde noch einmal.";
+      t.mitglieder.forEach(p => { f3.votes[p] = null; delete f3.votes[p]; const q = H.spieler[p]; q.punkte = Math.max(0, (q.punkte || 0) - 3); delete H.gesendet[p]; }); f3.runde++;
+    }
+    senden(pid, { t: "rueck", id: m.id, ok: true, pt: 0, msg: "" });
+  }
+  function abgabeF2(pid, a, m, d) {
+    const { t, b, r, st, task } = a, F = f2Data(t), P = F.befragte[b], f2 = f2Init(t), sp = H.spieler[pid], A = norm;
+    const sek = Math.max(1, (Date.now() - (t.seit[pid] || Date.now())) / 1000), tempo = sek < 180 ? 4 : sek < 300 ? 2 : 0;
+    const fehl = () => { sp.fehlv[m.id] = (sp.fehlv[m.id] || 0) + 1; return sp.fehlv[m.id]; };
+    const nein = msg => { fehl(); senden(pid, { t: "rueck", id: m.id, ok: false, msg }); };
+    const ablegen = (pt, res) => { res.pid = pid; res.r = r; res.pt = pt; f2.batons[b].res.push(res); punkteBuchen(pid, pt, null, 0); t.seit[pid] = Date.now(); senden(pid, { t: "rueck", id: m.id, ok: true, pt, msg: "" }); };
+    const name = task.person.name;
+    if (st === "kopie") {
+      const text = String(d.text || "").slice(0, 1500), low = text.toLowerCase();
+      const fehlt = [];
+      if (!low.includes(P.u1) || !low.includes(P.u2)) fehlt.push("die beiden Uhrzeiten");
+      if (!low.includes(P.ort1.toLowerCase()) || !low.includes(P.ort2.toLowerCase())) fehlt.push("die beiden Orte");
+      if (!low.includes(P.token[4])) fehlt.push("wie die Person unterwegs war");
+      if (fehlt.length) return nein("In deiner Notiz fehlen noch: " + fehlt.join(", ") + ".");
+      return ablegen(Math.max(6, 14 - 3 * (sp.fehlv[m.id] || 0)) + tempo, { d: { text }, zusammen: `${name}: ${text}` });
+    }
+    if (st === "messen") {
+      const falsch = [];
+      if (num(d.dcm) !== P.dcm) falsch.push("Abstand in cm");
+      if (num(d.m) !== P.m) falsch.push("Strecke in m");
+      if (num(d.min) !== P.min) falsch.push("Zeit in Minuten");
+      if (num(d.fenster) !== P.fenster) falsch.push("Zeit zwischen den Uhrzeiten");
+      if (d.moeglich !== (P.haelt ? "ja" : "nein")) falsch.push("Ist es möglich?");
+      if (falsch.length) return nein("Das stimmt noch nicht: " + falsch.join(", ") + ".");
+      return ablegen(Math.max(8, 20 - 3 * (sp.fehlv[m.id] || 0)) + tempo, { d: { dcm: P.dcm, m: P.m, min: P.min, fenster: P.fenster }, zusammen: `Messung ${name}: ${P.dcm} cm = ${P.m} m, Zeit ${P.min} min, Zeitfenster ${P.fenster} min, möglich: ${P.haelt ? "ja" : "nein"}` });
+    }
+    if (st === "recherche") {
+      const erkl = String(d.erkl || "").trim().slice(0, 600), quelle = String(d.quelle || "").trim().slice(0, 200), foto = typeof d.foto === "string" && d.foto.startsWith("data:image/") && d.foto.length < 300000 ? d.foto : "";
+      const fehlt = [];
+      if (erkl.length < 40) fehlt.push("eine Erklärung in eigenen Worten (mindestens 40 Zeichen)");
+      if (quelle.length < 4) fehlt.push("die Quelle");
+      if (!foto && !d.keinFoto) fehlt.push("das Beweisfoto (oder „Kamera geht nicht“ anhaken)");
+      if (foto && d.ordner !== "Beweise") fehlt.push("das Foto im Ordner „Beweise“ ablegen");
+      if (fehlt.length) return nein("Es fehlt noch: " + fehlt.join("; ") + ".");
+      return ablegen(Math.max(8, 16 - 3 * (sp.fehlv[m.id] || 0)) + (foto ? 3 : 0) + tempo, { d: { erkl, quelle, foto, hatFoto: !!foto, beschr: String(d.beschr || "").slice(0, 100) }, zusammen: `Begriff „${P.begriff}“: ${erkl} (Quelle: ${quelle})` });
+    }
+    if (st === "zeitleiste") {
+      const ord = Array.isArray(d.order) ? d.order.map(Number) : [], zeiten = F.zeitleiste.map(e => e.zeit), soll = F.zeitleiste.map((e, i) => i).sort((p, q) => zeit2(zeiten[p]) - zeit2(zeiten[q]));
+      if (ord.length !== soll.length || ord.some((v, i) => v !== soll[i])) return nein("Die Reihenfolge stimmt noch nicht. Die früheste Uhrzeit steht oben.");
+      return ablegen(Math.max(6, 12 - 3 * (sp.fehlv[m.id] || 0)) + tempo, { d: { ok: true }, zusammen: "" });
+    }
+    if (st === "urteil") {
+      const text = String(d.text || "").trim().slice(0, 400), bild = typeof d.bild === "string" && d.bild.startsWith("data:image/") && d.bild.length < 600000 ? d.bild : "";
+      if (!bild && text.length < 10) return nein("Markiere den wichtigsten Punkt im Notizbuch oder schreibe ihn auf (mindestens 10 Zeichen).");
+      const soll = P.haelt ? "haelt" : "bricht";
+      if (d.urteil !== soll) return nein("Dieses Urteil passt nicht zu den Zahlen. Vergleiche die Zeit, die man braucht, mit der Zeit zwischen den Uhrzeiten.");
+      f2.urteile[b] = soll;
+      ablegen(Math.max(8, 18 - 4 * (sp.fehlv[m.id] || 0)) + tempo, { d: { urteil: soll, text, bild, hatBild: !!bild }, zusammen: "" });
+      if (f2Fertig(t) && !f2.fertig) {
+        H.fertigeF2 = (H.fertigeF2 || 0) + 1; f2.fertig = H.fertigeF2; t.bonus += [20, 10, 5][f2.fertig - 1] || 0;
+      }
+    }
+  }
+  function kontrolle(pid, m) {
+    const a = aufgabeFuer(pid); if (!a || a.art !== "plan" || a.task.id !== m.id) return;
+    const sp = H.spieler[pid]; sp.kontr[m.id] = (sp.kontr[m.id] || 0) + 1;
+    if (sp.kontr[m.id] > 3) return senden(pid, { t: "rueck", id: m.id, ok: false, art: "kontrolle", msg: "Du hast schon dreimal kontrolliert." });
+    sp.punkte = Math.max(0, (sp.punkte || 0) - 2);
+    const n = diff(saeubern(m.d, a.task.labels), wahrheit(a.t, a.b, a.r));
+    senden(pid, { t: "rueck", id: m.id, ok: true, art: "kontrolle", n, msg: "" });
+  }
+
+  /* ---- Speichern und Fortsetzen (nur in diesem Browser) ---- */
+  const SPKEY = "st_stand_v1";
+  const ohneBilder = (k, v) => (typeof v === "string" && v.startsWith("data:image/") ? "" : v);
+  function speichern(manuell) {
+    if (H.solo || !H.gestartet) return;
+    try {
+      const data = { zeit: Date.now(), code: H.code, runde: H.runde, groesse: H.groesse, faelle: H.faelle, fallFest: H.fallFest, pause: H.pause, fertigeTeams: H.fertigeTeams, fertigeF2: H.fertigeF2 || 0, fertigeF3: H.fertigeF3 || 0, spieler: H.spieler, teams: H.teams, alias: H.alias || {} };
+      localStorage.setItem(SPKEY, JSON.stringify(data, ohneBilder));
+      const e = $("sinfo"); if (e && manuell) e.textContent = "Gespeichert um " + new Date().toLocaleTimeString("de-DE") + ".";
+    } catch (e) { const el = $("sinfo"); if (el) el.textContent = "Speichern nicht möglich."; }
+  }
+  function ladeStand() {
+    try { const d = JSON.parse(localStorage.getItem(SPKEY) || "null"); return d && d.code && d.teams ? d : null; } catch (e) { return null; }
+  }
+  function fortsetzen(d) {
+    H.code = d.code; H.runde = d.runde; H.groesse = d.groesse; H.faelle = d.faelle; H.fallFest = d.fallFest || ""; H.pause = true; H.gestartet = true;
+    H.fertigeTeams = d.fertigeTeams; H.fertigeF2 = d.fertigeF2; H.fertigeF3 = d.fertigeF3; H.spieler = d.spieler; H.teams = d.teams; H.alias = d.alias || {};
+    Object.values(H.spieler).forEach(sp => { sp.online = false; }); Object.keys(H.spieler).forEach(p => { if (H.teams.length) H.gesendet[p] = null; });
+    H.teams.forEach(t => { Object.keys(t.seit || {}).forEach(p => { t.seit[p] = Date.now(); }); });
+  }
+  function leitungStarten() {
+    const alt = SOLO ? null : ladeStand();
+    if (alt && confirm(`Es gibt einen gespeicherten Spielstand vom ${new Date(alt.zeit).toLocaleString("de-DE")} (Code ${alt.code}, ${alt.teams.length} Teams). Fortsetzen? Die Kinder öffnen die Seite wieder und tragen denselben Code ein. Das Spiel startet in der Pause.`)) fortsetzen(alt);
+    else H.code = String(1000 + Math.floor(Math.random() * 9000));
+    if (SOLO) { probeStart(); return; }
+    H.net = K.hostNet(H.code, PFX, {
+      open() { H.fehler = ""; leitRender(); }, msg: hostMsg, close() { leitRender(); },
+      err(e) { H.fehler = (e && e.message) || String(e); leitRender(); }
+    });
+    leitRender();
+  }
+  function probeStart() {
+    H.solo = true; H.faelle = (DATEN.faelle || []).slice(0, 1).map(f => f.id);
+    const root = $("probe");
+    root.innerHTML = `<header class="kopf probe"><b>🕵️ Tablet-Staffel</b><span>Ausprobieren: Du spielst alle drei Kinder eines Teams. Das zählt nicht mit.</span></header><div class="tabs" id="ptabs"></div><div id="pspieler"></div>`;
+    const tabs = $("ptabs"), box = $("pspieler");
+    [1, 2, 3].forEach(i => {
+      const pid = "probe" + i, el = document.createElement("div"); el.className = "sp-box"; el.style.display = i === 1 ? "" : "none"; box.appendChild(el);
+      SP[pid] = spielerBauen(el, m => { hostMsg(pid, m); }, pid);
+      H.spieler[pid] = { name: "Kind " + i, punkte: 0, team: -1, zeiten: {}, online: true, nebenNr: 0, nebenTask: null, fehlv: {}, kontr: {} };
+      H.von2pid[pid] = pid; H.adressen[pid] = pid;
+      tabs.insertAdjacentHTML("beforeend", `<button class="btn ${i === 1 ? "" : "ghost"}" data-tab="${i}">Kind ${i}</button>`);
+      SP[pid].beitreten("PROBE", "Kind " + i);
+    });
+    tabs.addEventListener("click", e => {
+      const b = e.target.closest("[data-tab]"); if (!b) return;
+      [...box.children].forEach((c, j) => { c.style.display = (j + 1 === Number(b.dataset.tab)) ? "" : "none"; });
+      [...tabs.children].forEach(x => x.classList.toggle("ghost", x !== b));
+    });
+    H.groesse = 3; H.gestartet = true; teamsBilden(); alleSenden(); leitRender();
+  }
+
+  /* ---- Leitstelle zeichnen ---- */
+  function schuelerUrl() {
+    let base = K.LAN && K.lanInfo && K.lanInfo.ips && K.lanInfo.ips.length ? "http://" + K.lanInfo.ips[0] + ":" + K.lanInfo.port + "/" : H.webadr;
+    if (!base) return "";
+    if (!/\/$/.test(base)) base += "/";
+    return base + "Staffel_Schueler.html?code=" + H.code + (K.LAN ? "&lan=1" : "");
+  }
+  function leitRender() {
+    const el = $("leit"); if (!el) return;
+    const a = document.activeElement, keep = a && a.id === "webadr" ? a.value : null;
+    const pids = spielerListe().filter(p => !SP[p]);
+    if (H.solo) { el.innerHTML = ""; el.style.display = "none"; rankPanel(); return; }
+    let h = `<header class="kopf"><b>🕵️ Tablet-Staffel</b><span>Leitstelle · Detektivbüro</span></header><main>`;
+    h += `<section class="karte"><div class="klein">Code für die Lernenden</div><div class="code">${esc(H.code)}</div>
+      <div class="klein">${K.LAN ? "Schulnetz-Modus: Die Nachrichten laufen über den Spielserver." : "Verbindung über das Internet (Vermittlungsdienst)."}${H.fehler ? ` <span class="warn">${esc(H.fehler)}</span>` : ""}</div></section>`;
+    h += `<section class="karte"><b>Schnelleinstieg</b>`;
+    h += schuelerUrl() ? `<div class="qrbox"><canvas id="qr" class="qr"></canvas><div class="klein" id="qrtext"></div></div>` : `<p class="klein" id="qrtext">Trage unten die Webadresse ein, dann erscheint der QR-Code.</p>`;
+    if (!K.LAN) h += `<label class="klein">Webadresse des Ordners mit der Schülerdatei (einmal eintragen):<input id="webadr" value="${esc(H.webadr)}" placeholder="https://bildungshexe.github.io/Mystery/Tablet-Staffel/"></label>`;
+    h += `</section>`;
+    if (!H.gestartet) {
+      const fa = DATEN.faelle || [];
+      h += `<section class="karte"><b>Vor dem Start</b><p class="klein">Angemeldet: ${pids.length ? pids.map(p => esc(H.spieler[p].name)).join(" · ") : "noch niemand"}</p>
+        <div class="zeile"><span>Teamgröße:</span> <button class="btn ${H.groesse === 3 ? "" : "ghost"}" data-aktion="gr" data-g="3">3 Kinder</button> <button class="btn ${H.groesse === 4 ? "" : "ghost"}" data-aktion="gr" data-g="4">4 Kinder</button></div>
+        <div class="klein">Fälle zur Auswahl (die Teams entscheiden anhand der Aktennotiz):</div>
+        <div class="zeile">${fa.map(f => `<label class="chip"><input type="checkbox" data-fall="${esc(f.id)}" ${!H.faelle || H.faelle.includes(f.id) ? "checked" : ""}> ${f.emoji} ${esc(f.titel)}</label>`).join("")}</div>
+        <div class="zeile"><label class="klein">Oder Fall für alle festlegen: <select id="fallfest"><option value="">Teams wählen selbst</option>${fa.map(f => `<option value="${esc(f.id)}" ${H.fallFest === f.id ? "selected" : ""}>${esc(f.titel)}</option>`).join("")}</select></label></div>
+        <p class="klein">Bei 3 Kindern hat jedes Team 3 Räume zu vermessen, bei 4 Kindern 4 Räume. Kleine Reste werden auf Teams verteilt (kleinste Teams haben 2 Kinder).</p>
+        <div class="zeile"><button class="btn" data-aktion="start" ${pids.length >= 2 ? "" : "disabled"}>Teams bilden und Ermittlung starten</button></div></section>`;
+    } else {
+      h += `<section class="karte"><b>Steuerung · Runde ${H.runde}</b><div class="zeile">
+        <button class="btn ${H.pause ? "" : "ghost"}" data-aktion="pause">${H.pause ? "▶ Weiter" : "⏸ Pause: Tablets zu!"}</button>
+        <button class="btn ghost" data-aktion="neu">Neue Runde (Teams neu mischen)</button>
+        <button class="btn ghost" data-aktion="beamer">📺 Beamer</button><button class="btn ghost" data-aktion="speichern">💾 Stand speichern</button></div><p class="klein" id="sinfo"></p></section>`;
+    }
+    h += `</main>`;
+    el.innerHTML = h;
+    if (keep != null && $("webadr")) { $("webadr").value = keep; $("webadr").focus(); }
+    qrZeichnen(); rankPanel();
+  }
+  /* ---- Beamer-Ansicht ---- */
+  function beamerRender() {
+    let el = $("beamer"); if (!el) return;
+    if (!H.beamer) { el.style.display = "none"; return; }
+    el.style.display = "block";
+    const rl = rangliste(), medal = ["🥇", "🥈", "🥉"], phase = t => !t.fall ? "wählt den Fall" : teamFertig(t) ? "✅ Fall gelöst" : f3Aktiv(t) ? "Folge 3: Befragung" : f2Aktiv(t) ? "Folge 2: Verdächtige" : "Folge 1: Tatort";
+    el.innerHTML = `<div class="bm-kopf"><div><div class="klein">Code</div><div class="bm-code">${esc(H.code)}</div></div>${schuelerUrl() ? `<canvas id="bqr" class="qr"></canvas>` : ""}<button class="btn ghost" data-aktion="beamer">✕ Beamer schließen</button></div>
+      <div class="bm-liste">${rl.map((t, i) => `<div class="bm-zeile"><span class="bm-platz">${medal[i] || i + 1}</span><span class="bm-name">${t.emoji} ${esc(t.name)}</span><span class="bm-phase">${phase(t)}</span><div class="balken"><i style="width:${Math.round(fortschritt(t) * 100)}%"></i></div><span class="bm-pkt">${teamPunkte(t)}</span></div>`).join("") || "<p class='klein'>Noch keine Teams.</p>"}</div>`;
+    const cv = $("bqr"); if (cv) { try { K.qrDraw(cv, schuelerUrl(), 5, "M"); } catch (e) { /* ohne QR */ } }
+  }
+  function rankPanel() {
+    beamerRender();
+    const el = $("rang"); if (!el) return;
+    if (!H.gestartet) { el.innerHTML = ""; return; }
+    const rl = rangliste(), medal = ["🥇", "🥈", "🥉"], ARTNAME = { zeuge: "🔎 Kartei", plan: "📐 Plan", neben: "✏️ Zusatz", eingrenzen: "🔎 Eingrenzen", kopie: "📋 Protokoll", messen: "📏 Messen", recherche: "🌐 Recherche", zeitleiste: "🕒 Zeitleiste", urteil: "📝 Notizbuch", befrag: "🎤 Befragung", finale: "⚖️ Finale" };
+    let h = `<section class="karte"><h2>Rangliste</h2><table class="tab"><tr><th>Platz</th><th>Team und Fall</th><th>Kinder und Stand</th><th>Fortschritt</th><th>Punkte</th></tr>`;
+    rl.forEach((t, i) => {
+      const kinder = t.mitglieder.map(p => {
+        const sp = H.spieler[p], a = aufgabeFuer(p), nb = !a && nebenFuer(p), sek = a ? Math.round((Date.now() - (t.seit[p] || Date.now())) / 1000) : 0;
+        let w;
+        if (!t.fall) w = "wählt den Fall";
+        else if (a) w = `${ARTNAME[a.art === "f2" || a.art === "f3" ? a.st : a.art]}${a.art === "plan" || a.art === "f2" ? " " + (a.r + 1) + "/" + (t.n + 1) + " (" + esc(a.art === "plan" ? a.task.raum : a.task.person.name) + ")" : ""} <span class="${sek > 300 ? "warn" : "klein"}">${fmt(sek)}</span>`;
+        else if (teamFertig(t)) w = "✅";
+        else w = nb ? "wartet, löst Zusatzaufgabe" : "wartet";
+        return `<div><b>${esc(sp.name)}</b> · ${w} · ${sp.punkte || 0} P.</div>`;
+      }).join("");
+      const fall = t.fall ? fallVon(t) : null;
+      h += `<tr><td>${medal[i] || i + 1}</td><td><b>${t.emoji} ${esc(t.name)}</b><div class="klein">${fall ? fall.emoji + " " + esc(fall.titel) : "noch kein Fall"}</div>${t.fertig ? `<div class="klein">Folge 1 fertig als ${t.fertig}.</div>` : ""}</td><td>${kinder}</td>
+        <td><div class="balken"><i style="width:${Math.round(fortschritt(t) * 100)}%"></i></div></td><td class="gross">${teamPunkte(t)}</td></tr>`;
+    });
+    h += `</table></section>`;
+    const fertig = H.teams.filter(f1Fertig);
+    if (fertig.length) {
+      h += `<section class="karte"><h2>Gesamtpläne der fertigen Teams</h2><div class="galerie">${fertig.map(t => `<div class="gkarte"><canvas class="gplan" data-team="${t.nr - 1}"></canvas><div class="klein">${t.emoji} ${esc(t.name)} · ${t.restfehler ? t.restfehler + " Abweichungen" : "fehlerfrei ✔"}</div></div>`).join("")}</div></section>`;
+    }
+    el.innerHTML = h;
+    el.querySelectorAll("canvas.gplan").forEach(cv => { const t = H.teams[Number(cv.dataset.team)], g = gesamtPlan(t); zeichnePlan(cv, g.grid, g.d, { oeff: g.oeff, namen: g.namen }); });
+  }
+  function qrZeichnen() {
+    const cv = $("qr"); if (!cv) return;
+    const u = schuelerUrl();
+    $("qrtext").textContent = u ? "Lernende scannen den Code oder öffnen: " + u : "Trage unten die Webadresse ein, dann erscheint der Code.";
+    if (u) { try { K.qrDraw(cv, u, 5, "M"); } catch (e) { cv.replaceWith(Object.assign(document.createElement("div"), { className: "klein", textContent: "QR-Code nicht möglich" })); } }
+  }
+
+  /* =====================================================================
+     SCHÜLERSEITE (auch im Probe-Modus: je Kind eine Instanz)
+     ===================================================================== */
+  function spielerBauen(root, zumHost, fixPid) {
+    const S = { name: "", code: "", pid: fixPid || "", net: null, verb: false, msg: "", stand: null, task: null, gesamt: null, key: "", ui: {}, toast: "", lokal: !!fixPid, aufg: null };
+    root.innerHTML = `<div class="sp"><div class="s-kopf"></div><div class="s-aufgabe"></div><div class="s-akte"></div></div>`;
+    const kopf = root.querySelector(".s-kopf"), aufg = root.querySelector(".s-aufgabe"), akteEl = root.querySelector(".s-akte");
+    S.aufg = aufg; S.akte = null; S.akteOffen = false; S.akteUp = null;
+
+    function eigenePid() { let p = sessionStorage.getItem("st_pid"); if (!p) { p = K.rid() + K.rid(); sessionStorage.setItem("st_pid", p); } return p; }
+    S.beitreten = (code, name) => {
+      if (S.net) return;
+      S.name = name; S.code = code; S.pid = S.pid || eigenePid();
+      if (S.lokal) { S.verb = true; zumHost({ t: "join", name, pid: S.pid }); return; }
+      S.msg = "Verbinde …"; kopfRender();
+      S.net = K.playerNet(code, PFX, {
+        open() { S.verb = true; S.msg = ""; S.net.send({ t: "join", name, pid: S.pid }); kopfRender(); },
+        msg(m) { S.ein(m); },
+        lost() { S.verb = false; S.msg = "Verbindung verloren. Sie wird neu aufgebaut …"; kopfRender(); },
+        err(t) { S.verb = false; S.msg = typeof t === "string" ? t : (t && t.message) || "Verbindungsproblem"; S.net = null; kopfRender(); }
+      });
+    };
+    S.senden = m => { if (S.lokal) zumHost(m); else if (S.net) S.net.send(m); };
+    S.ein = m => {
+      if (m.t === "auftrag") { S.task = m.task; S.ui = {}; }
+      else if (m.t === "stand") S.stand = m.s;
+      else if (m.t === "gesamt") { S.gesamt = m.plan; S.key = ""; }
+      else if (m.t === "rueck") { rueck(m); return; }
+      else if (m.t === "aktedaten") {
+        S.akte = m; akteRender();
+        if (S.akteUp && !S.akteHochgeladen) { S.akteHochgeladen = true; S.senden({ t: "akteauf", items: S.akteUp.items.filter(i => i.bild) }); }
+        try { if (m.items.some(i => i.bild) && !S.lokal) localStorage.setItem("st_akte_" + m.pid, JSON.stringify({ typ: "tablet-staffel-akte", v: 1, pid: m.pid, name: m.name, items: m.items })); } catch (e) { /* zu groß */ }
+        return;
+      }
+      kopfRender(); aufgabeRender();
+    };
+    /* ---- Akte: ansehen, sichern (Datei), hochladen ---- */
+    function akteRender() {
+      if (!S.akteOffen) { akteEl.innerHTML = ""; return; }
+      const a = S.akte || { items: [], name: S.name, fall: "", team: "" };
+      akteEl.innerHTML = `<div class="akte-fenster"><div class="akte-kopf"><b>📁 Akte von ${esc(a.name)}</b> <span class="klein">${esc(a.fall)} · Team ${esc(a.team)}</span></div>
+        <p class="klein">Speichere deine Akte als Datei (das gibt Punkte). Am nächsten Spieltag lädst du sie hoch, dann sind deine Fotos und Zeichnungen wieder da. Ohne Akte steht auf den Fotos nur der Stempel „GEPRÜFT“.</p>
+        <div class="akte-liste">${a.items.map(it => `<div class="akte-blatt"><div class="qtitel">${esc(it.titel)}</div>${it.bild ? `<img src="${it.bild}" alt="" class="vorschau">` : it.hat ? `<div class="stempel klein-st">GEPRÜFT</div>` : ""}${it.text ? `<div class="qtext">${esc(it.text)}</div>` : ""}</div>`).join("") || "<p class='klein'>Noch nichts in deiner Akte.</p>"}</div>
+        <div class="zeile"><button class="btn" data-aktion="akte-sichern">💾 Akte sichern (Datei)${a.gespeichert ? " ✔" : ""}</button><label class="btn ghost">📂 Akte hochladen<input type="file" id="akteup" accept=".json,application/json" hidden></label><button class="btn ghost" data-aktion="akte-zu">Schließen</button></div><p class="klein" id="akteinfo"></p></div>`;
+    }
+    function akteDatei(txt) {
+      try { const d = JSON.parse(txt); if (d.typ !== "tablet-staffel-akte" || !Array.isArray(d.items)) return null; return { pid: String(d.pid || "").slice(0, 40), name: String(d.name || "").slice(0, 40), code: String(d.code || ""), items: d.items.slice(0, 12).map(i => ({ key: String(i.key || ""), bild: typeof i.bild === "string" ? i.bild : "" })) }; } catch (e) { return null; }
+    }
+    function dateiLesen(f, fertig) { const r = new FileReader(); r.onload = () => fertig(akteDatei(String(r.result))); r.readAsText(f); }
+    root.addEventListener("change", e => {
+      const inp = e.target; if (!inp || (inp.id !== "akteup" && inp.id !== "akteup2")) return; const f = inp.files[0]; if (!f) return;
+      dateiLesen(f, a => {
+        if (!a) { const el = root.querySelector("#akteinfo, #akteinfo2"); if (el) el.textContent = "Diese Datei ist keine Akte."; return; }
+        if (inp.id === "akteup2") { S.akteUp = a; S.joinName = a.name || S.joinName; S.joinCode = S.joinCode || a.code; if (a.pid) { try { sessionStorage.setItem("st_pid", a.pid); } catch (x) { /* ignorieren */ } S.pid = a.pid; } kopfRender(); const el = root.querySelector("#akteinfo2"); if (el) el.textContent = `Akte von ${a.name} geladen (${a.items.filter(i => i.bild).length} Bilder). Trage den Code ein und tritt bei.`; }
+        else { S.senden({ t: "akteauf", items: a.items.filter(i => i.bild) }); const el = root.querySelector("#akteinfo"); if (el) el.textContent = "Akte hochgeladen."; }
+      });
+    });
+    function akteSpeichern() {
+      const a = S.akte; if (!a) return;
+      const blob = new Blob([JSON.stringify({ typ: "tablet-staffel-akte", v: 1, code: S.code, pid: a.pid, name: a.name, fall: a.fall, team: a.team, items: a.items.map(i => ({ key: i.key, typ: i.typ, titel: i.titel, text: i.text, bild: i.bild })) })], { type: "application/json" });
+      const link = document.createElement("a"); link.href = URL.createObjectURL(blob); link.download = "Akte_" + String(a.name).replace(/[^\wäöüÄÖÜß-]+/g, "_") + ".json"; document.body.appendChild(link); link.click(); setTimeout(() => { URL.revokeObjectURL(link.href); link.remove(); }, 500);
+      S.senden({ t: "aktesichern" });
+    }
+    function rueck(m) {
+      if (m.art === "akte") { S.toast = `Akte: +${m.pt} Punkte`; setTimeout(() => { S.toast = ""; kopfRender(); }, 3500); kopfRender(); return; }
+      if (m.art === "kontrolle") { const e = aufg.querySelector("#kontrolle"); if (e) e.textContent = m.ok ? (m.n === 0 ? "✅ Keine Abweichung mehr!" : `Es gibt noch ${m.n} Abweichung${m.n === 1 ? "" : "en"}.`) : m.msg; return; }
+      if (m.ok) { S.toast = `+${m.pt} Punkte`; setTimeout(() => { S.toast = ""; kopfRender(); }, 3500); }
+      kopfRender();
+      const f = aufg.querySelector(".fehlermeldung"); if (f) f.textContent = m.ok ? "" : m.msg;
+      if (m.art === "neben" && !m.ok) { S.toast = ""; }
+    }
+
+    /* ---- Kopf: Verbindung, Team, Fall ---- */
+    function kopfRender() {
+      const st = S.stand; let h = "";
+      if (!S.net && !S.lokal) {
+        const code = S.joinCode != null ? S.joinCode : (new URLSearchParams(location.search).get("code") || "").toUpperCase();
+        h += `<section class="karte"><h2>🕵️ Detektivbüro</h2><p>Trage deinen Namen oder dein Kürzel ein. Dazu kommt der Code, den deine Lehrkraft zeigt.</p>
+          <div class="zeile"><input id="name" maxlength="40" placeholder="Name oder Kürzel" value="${esc(S.joinName || "")}">
+          <input id="code" maxlength="8" placeholder="Code" value="${esc(code)}"><button class="btn" data-aktion="beitreten">Beitreten</button></div>
+          <p class="warn">${esc(S.msg)}</p>
+          <div class="zeile"><label class="btn ghost">📂 Mit meiner Akte weiterspielen (Datei hochladen)<input type="file" id="akteup2" accept=".json,application/json" hidden></label></div><p class="klein" id="akteinfo2">Zweiter Spieltag? Lade deine Akte hoch. Ohne Akte tritt einfach mit demselben Namen bei, dann ist dein Stand wieder da, aber ohne Fotos.</p></section>`;
+      } else {
+        h += `<p class="status">${S.verb ? "Verbunden" : "Verbindung wird aufgebaut …"} · ${esc(S.name)}${S.msg ? ` · <span class="warn">${esc(S.msg)}</span>` : ""}</p>`;
+        if (st && st.team) {
+          h += `<section class="karte team"><div class="tname">${st.team.emoji} Team ${esc(st.team.name)}</div>
+            <div class="klein">${st.team.mitglieder.map((n, i) => i === st.team.ich ? "<b>" + esc(n) + "</b>" : esc(n)).join(" · ")}</div>
+            <div class="punkte"><button class="btn small ghost" data-aktion="akte-auf">📁 Meine Akte</button><span>Ich: <b>${st.ich.punkte}</b> P.</span><span>Team: <b>${st.teamPunkte}</b> P.</span><span>Platz <b>${st.rang}</b> von ${st.teams}</span></div>
+            <div class="balken"><i style="width:${Math.round(st.fort * 100)}%"></i></div>
+            ${S.toast ? `<div class="toast">${esc(S.toast)}</div>` : ""}</section>`;
+        }
+        if (st && st.pause) h += `<div class="pause"><div>⏸<br>Pause<br><span>Tablets zu! Schau nach vorn.</span></div></div>`;
+      }
+      kopf.innerHTML = h;
+    }
+    /* ---- Aufgabe ---- */
+    function aufgabeRender() {
+      const st = S.stand;
+      if (!st) { if (S.key !== "warte") { S.key = "warte"; aufg.innerHTML = S.net || S.lokal ? `<section class="karte"><p>Warte auf die Leitstelle …</p></section>` : ""; } return; }
+      let key, h = "";
+      if (!st.gestartet) { key = "vor"; h = `<section class="karte"><h2>Gleich geht es los</h2><p>Warte, bis die Ermittlung startet. Die Leitstelle bildet dann die Teams.</p></section>`; }
+      else if (st.wartet) { key = "spaet"; h = `<section class="karte"><h2>Die Runde läuft schon</h2><p>Warte auf die nächste Runde. Deine Lehrkraft mischt die Teams dann neu.</p></section>`; }
+      else if (st.phase === "fallwahl") { key = "fw:" + JSON.stringify(st.stimmen) + (st.uneinig ? "u" : ""); h = fallwahlHtml(st); }
+      else if (st.taskId && S.task && S.task.id === st.taskId) { key = "t:" + S.task.id; h = null; }
+      else if (st.taskId) { key = "lade:" + st.taskId; h = `<section class="karte"><p>Dein Auftrag wird geladen …</p></section>`; }
+      else if (st.teamFertig && S.gesamt) { key = "fertig"; h = fertigHtml(st); }
+      else if (st.teamFertig) { key = "fertig0"; h = `<section class="karte"><p>Euer Plan wird zusammengesetzt …</p></section>`; }
+      else { key = "warte:" + st.warte + (st.warteText || ""); h = `<section class="karte"><h2>⏳ Der Stab ist unterwegs</h2><p>${st.warteText ? esc(st.warteText) : `Du hast gerade nichts zu tun, was dem Team hilft. <b>${esc(st.warte)}</b> gibt dir gleich einen Raum weiter.`} Zusatzaufgaben gibt es nur, solange du wartest.</p></section>`; }
+      if (key === S.key) return;
+      S.key = key;
+      if (h !== null) { aufg.innerHTML = h; if (key === "fertig") fertigInit(); return; }
+      const t = S.task;
+      if (t.art === "zeuge") { aufg.innerHTML = zeugeHtml(t, st); zeugeInit(t); }
+      else if (t.art === "eingrenzen") { aufg.innerHTML = eingHtml(t, st); S.ui.mark = new Set(); S.ui.sort = { k: "name", r: 1 }; karteiRender(); const g2 = aufg.querySelector("#gesamt2"); if (g2 && S.gesamt) zeichnePlan(g2, S.gesamt.grid, S.gesamt.d, { oeff: S.gesamt.oeff, namen: S.gesamt.namen }); }
+      else if (t.art === "f2") { aufg.innerHTML = f2Html(t, st); f2Start(t); }
+      else if (t.art === "f3") { aufg.innerHTML = f3Html(t, st); S.ui.gefragt = []; if (t.st === "befrag") f3Render(); }
+      else if (t.art === "plan") { aufg.innerHTML = planHtml(t, st); planInit(t); }
+      else { aufg.innerHTML = nebenHtml(t); nebenInit(t); }
+    }
+    const fallKopf = st => st.fall ? `<div class="fallband"><span class="fe">${st.fall.emoji}</span><div><b>${esc(st.fall.titel)}</b><div class="klein">${esc(st.fall.untertitel)}</div></div></div>` : "";
+
+    /* ---- Fallwahl ---- */
+    function fallwahlHtml(st) {
+      const stim = id => st.stimmen.filter(s => s.fall === id).map(s => esc(s.name)).join(", ");
+      const meins = (st.stimmen.find(s => s.ich) || {}).fall;
+      return `<section class="karte"><h2>📁 Neue Akten auf dem Schreibtisch</h2><p>Lest die Aktennotizen und entscheidet gemeinsam, welchen Fall euer Team übernimmt. Jedes Teammitglied wählt. Ihr kommt erst weiter, wenn alle denselben Fall gewählt haben.</p>
+        ${st.uneinig ? `<p class="warn">Ihr habt verschieden gewählt. Sprecht miteinander und wählt noch einmal.</p>` : ""}
+        <div class="aktenstapel">${st.faelle.map(f => `<article class="akte ${meins === f.id ? "gewaehlt" : ""}"><div class="reiter">${f.emoji} Fall</div><h3>${esc(f.titel)}</h3><div class="klein">${esc(f.untertitel)}</div>
+          <p class="notiz"><b>Aktennotiz:</b> ${esc(f.notiz)}</p><div class="klein">${stim(f.id) ? "Gewählt von: " + stim(f.id) : "Noch keine Stimme"}</div>
+          <button class="btn" data-aktion="wahl" data-id="${esc(f.id)}">Diesen Fall übernehmen</button></article>`).join("")}</div></section>`;
+    }
+    /* ---- Zeuge suchen (Kartei) ---- */
+    function zeugeHtml(t, st) {
+      const orte = [...new Set(t.kartei.map(p => p.ort))].sort(), berufe = [...new Set(t.kartei.map(p => p.beruf))].sort();
+      return `<section class="karte aufg">${fallKopf(st)}<div class="beinkopf bein-kartei"><span class="ic">🔎</span><div><b>Zeugen finden: ${esc(t.raum)}</b><div class="klein">Werkzeug: Kartei mit Suchen, Filtern, Sortieren</div></div></div>
+        <p class="anw">${esc(t.anw)}</p><div class="auftrag"><b>Gesucht:</b> ${esc(t.krit)}</div>
+        <div class="filter"><input id="ksuche" placeholder="Suchen (Name, Beruf)" autocomplete="off">
+          <select id="kberuf"><option value="">alle Berufe</option>${berufe.map(b => `<option>${esc(b)}</option>`).join("")}</select>
+          <select id="kort"><option value="">alle Ortsteile</option>${orte.map(o => `<option>${esc(o)}</option>`).join("")}</select>
+          <label>Alter von <input id="kvon" type="number" min="0" max="120" inputmode="numeric"></label><label>bis <input id="kbis" type="number" min="0" max="120" inputmode="numeric"></label>
+          <button class="btn ghost" data-aktion="kreset">Zurücksetzen</button></div>
+        <table class="tab ktab"><thead><tr><th data-sort="name">Name ⇅</th><th data-sort="beruf">Beruf ⇅</th><th data-sort="alter">Alter ⇅</th><th data-sort="ort">Ortsteil ⇅</th><th></th></tr></thead><tbody id="kkoerper"></tbody></table>
+        <div class="klein" id="kinfo"></div><p class="fehlermeldung warn"></p></section>`;
+    }
+    function zeugeInit(t) {
+      S.ui.sort = { k: "name", r: 1 }; karteiRender();
+      setTimeout(() => { const e = aufg.querySelector("#ksuche"); if (e && !S.lokal) e.focus(); }, 100);
+    }
+    function karteiRender() {
+      const t = S.task, tb = aufg.querySelector("#kkoerper"); if (!tb) return;
+      const eing = t.art === "eingrenzen";
+      const v = id => (aufg.querySelector(id) || {}).value || "", suche = v("#ksuche").toLowerCase(), von = v("#kvon") === "" ? null : Number(v("#kvon")), bis = v("#kbis") === "" ? null : Number(v("#kbis"));
+      let l = t.kartei.filter(p => (!suche || (p.name + " " + p.beruf).toLowerCase().includes(suche)) && (!v("#kberuf") || p.beruf === v("#kberuf")) && (!v("#kort") || p.ort === v("#kort")) && (von == null || p.alter >= von) && (bis == null || p.alter <= bis)
+        && (!v("#kbrille") || (v("#kbrille") === "ja") === p.brille) && (!v("#klinks") || (v("#klinks") === "links") === p.links) && (!v("#khund") || (v("#khund") === "ja") === p.hund));
+      const s = S.ui.sort; l.sort((a, b) => (typeof a[s.k] === "number" ? a[s.k] - b[s.k] : String(a[s.k]).localeCompare(String(b[s.k]), "de")) * s.r);
+      if (eing) {
+        tb.innerHTML = l.map(p => { const an = S.ui.mark.has(p.id); return `<tr class="${an ? "markiert" : ""}"><td><button class="btn small ${an ? "" : "ghost"}" data-aktion="mark" data-id="${esc(p.id)}">${an ? "☑" : "☐"}</button></td><td>${p.emoji} ${esc(p.name)}</td><td>${esc(p.beruf)}</td><td>${p.alter}</td><td>${esc(p.ort)}</td><td>${p.brille ? "👓" : "–"}</td><td>${p.links ? "links" : "rechts"}</td><td>${p.hund ? "🐕" : "–"}</td></tr>`; }).join("") || `<tr><td colspan="8">Keine Person gefunden. Lockere die Filter.</td></tr>`;
+        const km = aufg.querySelector("#kmarkiert"); if (km) km.textContent = `Markiert: ${S.ui.mark.size} von ${t.anzahl}`;
+      } else tb.innerHTML = l.map(p => `<tr><td>${p.emoji} ${esc(p.name)}</td><td>${esc(p.beruf)}</td><td>${p.alter}</td><td>${esc(p.ort)}</td><td><button class="btn small" data-aktion="zeuge" data-id="${esc(p.id)}">Als Zeugen wählen</button></td></tr>`).join("") || `<tr><td colspan="5">Keine Person gefunden. Lockere die Filter.</td></tr>`;
+      aufg.querySelector("#kinfo").textContent = `${l.length} von ${t.kartei.length} Personen`;
+    }
+    /* ---- Folge 2: Verdächtige eingrenzen ---- */
+    function eingHtml(t, st) {
+      const orte = [...new Set(t.kartei.map(p => p.ort))].sort(), berufe = [...new Set(t.kartei.map(p => p.beruf))].sort();
+      return `<section class="karte aufg">${fallKopf(st)}<div class="beinkopf bein-kartei"><span class="ic">🔎</span><div><b>Verdächtige eingrenzen</b><div class="klein">Werkzeug: Kartei mit mehreren Filtern, Teamarbeit</div></div></div>
+        <p class="klein">${esc(st.fall.intro2 || "")}</p><details class="gesamtbox"><summary>🗺️ Gesamtplan des Tatorts ansehen</summary><canvas id="gesamt2" class="mal"></canvas></details>
+        <p class="anw">${esc(t.anw)}</p>${t.hinweise.map(h => `<div class="auftrag">🗣️ ${esc(h)}</div>`).join("")}
+        <p class="klein">Das ist nur dein Teil. Frag deine Teammitglieder nach ihren Hinweisen.</p>
+        <div class="filter"><input id="ksuche" placeholder="Suchen" autocomplete="off"><select id="kberuf"><option value="">alle Berufe</option>${berufe.map(b => `<option>${esc(b)}</option>`).join("")}</select>
+          <select id="kort"><option value="">alle Ortsteile</option>${orte.map(o => `<option>${esc(o)}</option>`).join("")}</select>
+          <label>Alter von <input id="kvon" type="number" min="0" max="120" inputmode="numeric"></label><label>bis <input id="kbis" type="number" min="0" max="120" inputmode="numeric"></label>
+          <select id="kbrille"><option value="">Brille egal</option><option value="ja">mit Brille</option><option value="nein">ohne Brille</option></select>
+          <select id="klinks"><option value="">Hand egal</option><option value="links">links</option><option value="rechts">rechts</option></select><select id="khund"><option value="">Hund egal</option><option value="ja">mit Hund</option><option value="nein">ohne Hund</option></select>
+          <button class="btn ghost" data-aktion="kreset">Zurücksetzen</button></div>
+        <table class="tab ktab"><thead><tr><th>✔</th><th data-sort="name">Name ⇅</th><th data-sort="beruf">Beruf ⇅</th><th data-sort="alter">Alter ⇅</th><th data-sort="ort">Ortsteil ⇅</th><th>Brille</th><th>Hand</th><th>Hund</th></tr></thead><tbody id="kkoerper"></tbody></table>
+        <div class="klein" id="kinfo"></div><div class="zeile"><b id="kmarkiert"></b><button class="btn" data-aktion="senden-eing">Verdächtige bestätigen</button></div><p class="fehlermeldung warn"></p></section>`;
+    }
+    /* ---- Folge 2: Stationen ---- */
+    const kopf2 = (t, ic, klass, titel, tool) => `<div class="beinkopf ${klass}"><span class="ic">${ic}</span><div><b>${titel}: ${esc(t.person.emoji)} ${esc(t.person.name)}</b><div class="klein">Station ${t.station} von ${t.von} · Werkzeug: ${tool}</div></div></div><p class="anw">${esc(t.anw)}</p>`;
+    function f2Html(t, st) {
+      const fk = fallKopf(st), kasten = (titel, txt) => `<div class="quelle"><div class="qtitel">${titel}</div><div class="qtext">${esc(txt)}</div></div>`;
+      if (t.st === "kopie") return `<section class="karte aufg">${fk}${kopf2(t, "📋", "bein-kopie", "Vernehmung", "Markieren, Kopieren, Einfügen")}
+        <div class="quelle"><div class="qtitel">Protokoll (Text markieren und kopieren)</div><div class="qtext protokoll" id="proto">${esc(t.protokoll)}</div></div>
+        <div class="zeile"><button class="btn ghost" data-aktion="uebernehmen">📋 Markierten Text in die Notiz übernehmen</button></div>
+        <textarea id="knotiz" rows="5" class="gross-ta" placeholder="Deine Notiz: Uhrzeiten, Orte, Fortbewegung (einfügen oder tippen)"></textarea>
+        <div class="zeile"><button class="btn grossknopf" data-aktion="senden-kopie">Notiz weitergeben</button></div><p class="fehlermeldung warn"></p></section>`;
+      if (t.st === "messen") return `<section class="karte aufg">${fk}${kopf2(t, "📏", "bein-messen", "Alibi messen", "Lineal, Maßstab, Umrechnen")}
+        ${kasten("Notiz deines Vorgängers", t.notiz)}<canvas id="stadt" class="mal"></canvas><div class="info" id="linfo">Tippe zwei Orte an, um den Abstand zu messen.</div>
+        <div class="regel"><b>Maßstab:</b> 1 cm auf dem Plan = ${t.massstab} m in Wirklichkeit<br><b>Tempo:</b> zu Fuß ${t.tempo.fuss} m/min · Fahrrad ${t.tempo.rad} m/min · Auto ${t.tempo.auto} m/min</div>
+        <div class="rechnen"><label>Abstand auf dem Plan <input id="mdcm" type="number" inputmode="decimal" class="zahl"> cm</label><label>Strecke in Wirklichkeit <input id="mm" type="number" inputmode="decimal" class="zahl"> m</label>
+        <label>Man braucht <input id="mmin" type="number" inputmode="decimal" class="zahl"> Minuten</label><label>Zwischen den Uhrzeiten liegen <input id="mfen" type="number" inputmode="decimal" class="zahl"> Minuten</label>
+        <div class="zeile">Ist das Alibi möglich? <label><input type="radio" name="moegl" value="ja"> ja</label> <label><input type="radio" name="moegl" value="nein"> nein</label></div></div>
+        <div class="zeile"><button class="btn grossknopf" data-aktion="senden-messen">Ergebnis weitergeben</button></div><p class="fehlermeldung warn"></p></section>`;
+      if (t.st === "recherche") return `<section class="karte aufg">${fk}${kopf2(t, "🌐", "bein-rech", "Recherche und Beweisfoto", "Internet, Kamera, Ordner")}
+        <div class="begriff">🔍 ${esc(t.begriff)}</div><div class="zeile"><a class="btn ghost" target="_blank" rel="noopener" href="https://www.blinde-kuh.de/">Blinde Kuh</a><a class="btn ghost" target="_blank" rel="noopener" href="https://www.google.com/search?q=${encodeURIComponent(t.begriff + " Bedeutung Kinder")}">Suchen</a></div>
+        <textarea id="rerkl" rows="3" class="gross-ta" placeholder="Erkläre den Begriff in eigenen Worten"></textarea><input id="rquelle" class="gross-in" placeholder="Quelle: Name der Seite oder Adresse">
+        <div class="zeile"><label class="btn ghost">📷 Foto aufnehmen<input id="rfoto" type="file" accept="image/*" capture="environment" hidden></label><input id="rbeschr" placeholder="Beschriftung des Fotos"><select id="rordner"><option value="">Ordner wählen …</option><option>Tatort</option><option>Zeugen</option><option>Beweise</option></select></div>
+        <img id="rvor" class="vorschau" alt="" hidden><label class="klein"><input type="checkbox" id="rkein"> Die Kamera geht nicht (weniger Punkte)</label>
+        <div class="klein" id="rmappe">📁 Ordner Beweise: ${S.beweise ? S.beweise.length : 0} Foto(s)</div>
+        <div class="zeile"><button class="btn grossknopf" data-aktion="senden-rech">Ergebnis weitergeben</button></div><p class="fehlermeldung warn"></p></section>`;
+      if (t.st === "zeitleiste") return `<section class="karte aufg">${fk}${kopf2(t, "🕒", "bein-zeit", "Zeitleiste", "Ordnen mit Pfeilen")}<ol class="zeitliste" id="zliste"></ol>
+        <div class="zeile"><button class="btn grossknopf" data-aktion="senden-zeit">Reihenfolge weitergeben</button></div><p class="fehlermeldung warn"></p></section>`;
+      return `<section class="karte aufg">${fk}${kopf2(t, "📝", "bein-nb", "Urteil", "Notizbuch mit Stift, Marker, Farben, Ausschneiden")}
+        ${kasten("Ergebnisse deines Teams", t.notiz)}<div id="nb"></div>
+        <textarea id="utext" rows="2" class="gross-ta" placeholder="Oder tippen: Was ist der wichtigste Punkt?"></textarea>
+        <div class="zeile urteil"><label class="btn ghost"><input type="radio" name="urt" value="haelt"> ✔ Das Alibi hält</label><label class="btn ghost"><input type="radio" name="urt" value="bricht"> ✘ Das Alibi bricht</label></div>
+        <div class="zeile"><button class="btn grossknopf" data-aktion="senden-urteil">Urteil abgeben</button></div><p class="fehlermeldung warn"></p></section>`;
+    }
+    function f2Start(t) {
+      const u = S.ui;
+      if (t.st === "messen") {
+        const cv = aufg.querySelector("#stadt"), g = { w: 12, h: 8 }; u.pick = [];
+        const draw = () => zeichnePlan(cv, g, { w: [], m: [] }, { einheit: "cm", punkt: t.orte.map(o => ({ x: o.x, y: o.y, name: o.name, farbe: u.pick.some(p => p.name === o.name) ? "#d6336c" : "#2a6fd6" })), linie: u.pick.length === 2 ? [u.pick[0].x, u.pick[0].y, u.pick[1].x, u.pick[1].y] : null });
+        draw();
+        cv.addEventListener("pointerdown", e => {
+          const r = cv.getBoundingClientRect(), sx = cv.width / r.width, sy = cv.height / r.height, x = ((e.clientX - r.left) * sx - ML) / MS, y = g.h - ((e.clientY - r.top) * sy - MT) / MS;
+          let best = null, bd = 0.9; t.orte.forEach(o => { const d = Math.hypot(o.x - x, o.y - y); if (d < bd) { bd = d; best = o; } });
+          if (!best) return; if (u.pick.length >= 2) u.pick = []; u.pick.push(best); draw();
+          aufg.querySelector("#linfo").textContent = u.pick.length === 2 ? `${u.pick[0].name} bis ${u.pick[1].name}: ${Math.round(Math.hypot(u.pick[0].x - u.pick[1].x, u.pick[0].y - u.pick[1].y) * 10) / 10} cm auf dem Plan` : `${best.name} gewählt. Tippe den zweiten Ort an.`;
+        });
+      } else if (t.st === "recherche") {
+        aufg.querySelector("#rfoto").addEventListener("change", e => {
+          const f = e.target.files[0]; if (!f) return; const img = new Image(), url = URL.createObjectURL(f);
+          img.onload = () => { const k = Math.min(1, 480 / Math.max(img.width, img.height)), c = document.createElement("canvas"); c.width = Math.round(img.width * k); c.height = Math.round(img.height * k); c.getContext("2d").drawImage(img, 0, 0, c.width, c.height); u.foto = c.toDataURL("image/jpeg", 0.6); URL.revokeObjectURL(url); const v = aufg.querySelector("#rvor"); v.src = u.foto; v.hidden = false; };
+          img.src = url;
+        });
+      } else if (t.st === "zeitleiste") { u.order = t.events.map(e => e.id); zeitRender(); }
+      else if (t.st === "urteil") u.nb = notizbuch(aufg.querySelector("#nb"));
+    }
+    /* ---- Folge 3: Befragung und Finale ---- */
+    function f3Html(t, st) {
+      const fk = fallKopf(st);
+      if (t.st === "finale") return `<section class="karte aufg">${fk}<div class="beinkopf bein-nb"><span class="ic">⚖️</span><div><b>Finale: Wer ist der Täter?</b><div class="klein">Teamentscheidung mit Beweisen</div></div></div>
+        <p class="anw">${esc(t.anw)}</p>${t.msg ? `<p class="warn">${esc(t.msg)}</p>` : ""}
+        <div class="aktenstapel">${t.verdacht.map(v => `<article class="akte"><div class="reiter">${v.emoji}</div><h3>${esc(v.name)}</h3><div class="klein">${esc(v.beruf)}</div>
+          <p class="klein">Alibi-Prüfung: ${v.alibi === "bricht" ? "✘ Alibi bricht" : v.alibi === "haelt" ? "✔ Alibi hält" : "–"}</p><p class="notiz">${esc(v.befund)}</p>
+          <label class="btn ghost"><input type="radio" name="taeter" value="${v.idx}"> Das ist der Täter</label></article>`).join("")}</div>
+        <textarea id="ftext" rows="2" class="gross-ta" placeholder="Deine Begründung in einem Satz"></textarea>
+        <div class="zeile"><button class="btn grossknopf" data-aktion="senden-finale">Meine Wahl abgeben</button></div><p class="fehlermeldung warn"></p></section>`;
+      return `<section class="karte aufg">${fk}<div class="beinkopf bein-nb"><span class="ic">🎤</span><div><b>Befragung: ${esc(t.person.emoji)} ${esc(t.person.name)}</b><div class="klein">${esc(t.person.beruf)}, ${t.person.alter} Jahre · Werkzeug: Fragen auswählen, Aussagen vergleichen</div></div></div>
+        <p class="anw">${esc(t.anw)}</p><div class="quelle"><div class="qtitel">Fakten der Akte</div>${t.fakten.map((f, i) => `<div class="qtext">F${i + 1}: ${esc(f)}</div>`).join("")}</div>
+        <div id="fr"></div><p class="fehlermeldung warn"></p></section>`;
+    }
+    function f3Render() {
+      const t = S.task, u = S.ui, box = aufg.querySelector("#fr"); if (!box) return; const rest = t.max - u.gefragt.length;
+      box.innerHTML = `<div class="klein"><b>Noch ${rest} Frage${rest === 1 ? "" : "n"}</b></div><div class="fragen">${t.fragen.map((f, i) => `<button class="btn small ${u.gefragt.includes(i) ? "" : "ghost"}" data-aktion="frage" data-i="${i}" ${u.gefragt.includes(i) || rest <= 0 ? "disabled" : ""}>❓ ${esc(f.q)}</button>`).join("")}</div>
+        <div class="antworten">${u.gefragt.map(i => `<div class="antwort"><b>A${i + 1}: ${esc(t.fragen[i].q)}</b><br>${esc(t.fragen[i].a)}</div>`).join("") || "<p class='klein'>Noch keine Frage gestellt.</p>"}</div>
+        ${u.gefragt.length ? `<div class="rechnen"><div class="zeile">Widerspruch: <select id="wa">${u.gefragt.map(i => `<option value="${i}">Antwort A${i + 1}</option>`).join("")}</select> passt nicht zu <select id="wf">${t.fakten.map((f, i) => `<option value="${i}">Fakt F${i + 1}</option>`).join("")}</select><button class="btn" data-aktion="wid">Das ist ein Widerspruch</button></div></div>` : ""}
+        <div class="zeile"><button class="btn ghost" data-aktion="keinw">Kein Widerspruch</button><button class="btn ghost" data-aktion="neustart">🔄 Befragung neu beginnen</button></div>`;
+    }
+    function zeitRender() {
+      const t = S.task, u = S.ui, l = aufg.querySelector("#zliste"); if (!l) return;
+      l.innerHTML = u.order.map((id, i) => `<li><span>${esc(t.events.find(e => e.id === id).text)}</span><span><button class="btn small ghost" data-aktion="zup" data-i="${i}">↑</button><button class="btn small ghost" data-aktion="zdown" data-i="${i}">↓</button></span></li>`).join("");
+    }
+    /* ---- Notizbuch (Stift, Marker, Radierer, Farben, Auswahl, Ausschneiden, Kopieren, Einfügen) ---- */
+    function notizbuch(box) {
+      const FARB = ["#1b1b1b", "#d62828", "#1d6fd6", "#2a9d4b", "#f77f00", "#8e44ad"], W = 760, Hh = 300;
+      box.innerHTML = `<div class="nb"><div class="nbleiste"><button class="btn small tool an" data-nb="stift">✒️ Stift</button><button class="btn small tool" data-nb="marker">🖍️ Marker</button><button class="btn small tool" data-nb="radierer">🧽 Radierer</button><button class="btn small tool" data-nb="lasso">⬚ Auswahl</button>
+        <button class="btn small ghost" data-nb="schnitt">✂️ Ausschneiden</button><button class="btn small ghost" data-nb="kopie">📋 Kopieren</button><button class="btn small ghost" data-nb="einf">📥 Einfügen</button><button class="btn small ghost" data-nb="undo">↩</button><button class="btn small ghost" data-nb="leer">🗑️</button>
+        ${FARB.map((f, i) => `<button class="farbe ${i ? "" : "an"}" data-nb="farbe" data-f="${f}" style="background:${f}"></button>`).join("")}
+        <select data-nb="dicke"><option value="2">dünn</option><option value="4" selected>mittel</option><option value="8">dick</option></select></div>
+        <div class="nbpapier"><canvas width="${W}" height="${Hh}" class="nbc"></canvas><canvas width="${W}" height="${Hh}" class="nbo"></canvas></div></div>`;
+      const cv = box.querySelector(".nbc"), ov = box.querySelector(".nbo"), c = cv.getContext("2d"), o = ov.getContext("2d");
+      const N = { tool: "stift", farbe: FARB[0], dicke: 4, undo: [], clip: null, sel: null, drag: null, paste: false, gemalt: false };
+      c.fillStyle = "#fffef8"; c.fillRect(0, 0, W, Hh);
+      const pos = e => { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) * W / r.width, (e.clientY - r.top) * Hh / r.height]; };
+      const snap = () => { N.undo.push(c.getImageData(0, 0, W, Hh)); if (N.undo.length > 20) N.undo.shift(); };
+      const zeigSel = () => { o.clearRect(0, 0, W, Hh); if (N.sel) { o.setLineDash([6, 4]); o.strokeStyle = "#1d6fd6"; o.lineWidth = 2; o.strokeRect(N.sel.x, N.sel.y, N.sel.w, N.sel.h); } };
+      cv.parentNode.addEventListener("pointerdown", e => {
+        e.preventDefault(); const [x, y] = pos(e); try { ov.setPointerCapture(e.pointerId); } catch (x2) { /* ignorieren */ }
+        if (N.paste && N.clip) { snap(); c.putImageData(N.clip.img, Math.round(x - N.clip.w / 2), Math.round(y - N.clip.h / 2)); N.paste = false; N.gemalt = true; return; }
+        if (N.tool === "lasso") { N.drag = { x0: x, y0: y }; N.sel = null; zeigSel(); return; }
+        snap(); N.drag = { last: [x, y] }; N.gemalt = true; punkt(x, y, x, y);
+      });
+      function punkt(x0, y0, x1, y1) {
+        c.lineCap = "round"; c.lineJoin = "round"; c.beginPath(); c.moveTo(x0, y0); c.lineTo(x1, y1);
+        if (N.tool === "radierer") { c.globalAlpha = 1; c.strokeStyle = "#fffef8"; c.lineWidth = 22; }
+        else if (N.tool === "marker") { c.globalAlpha = 0.35; c.strokeStyle = N.farbe; c.lineWidth = 20; }
+        else { c.globalAlpha = 1; c.strokeStyle = N.farbe; c.lineWidth = N.dicke; }
+        c.stroke(); c.globalAlpha = 1;
+      }
+      cv.parentNode.addEventListener("pointermove", e => {
+        if (!N.drag) return; e.preventDefault(); const [x, y] = pos(e);
+        if (N.tool === "lasso") { N.sel = { x: Math.min(N.drag.x0, x), y: Math.min(N.drag.y0, y), w: Math.abs(x - N.drag.x0), h: Math.abs(y - N.drag.y0) }; zeigSel(); return; }
+        punkt(N.drag.last[0], N.drag.last[1], x, y); N.drag.last = [x, y];
+      });
+      const ende = () => { N.drag = null; };
+      cv.parentNode.addEventListener("pointerup", ende); cv.parentNode.addEventListener("pointercancel", ende);
+      box.addEventListener("click", e => {
+        const b = e.target.closest("[data-nb]"); if (!b) return; const a = b.dataset.nb;
+        if (["stift", "marker", "radierer", "lasso"].includes(a)) { N.tool = a; N.paste = false; box.querySelectorAll(".tool").forEach(x => x.classList.toggle("an", x === b)); if (a !== "lasso") { N.sel = null; zeigSel(); } }
+        else if (a === "farbe") { N.farbe = b.dataset.f; box.querySelectorAll(".farbe").forEach(x => x.classList.toggle("an", x === b)); if (N.tool === "radierer") N.tool = "stift"; }
+        else if (a === "undo") { const im = N.undo.pop(); if (im) c.putImageData(im, 0, 0); }
+        else if (a === "leer") { snap(); c.fillStyle = "#fffef8"; c.fillRect(0, 0, W, Hh); N.gemalt = false; }
+        else if ((a === "kopie" || a === "schnitt") && N.sel && N.sel.w > 4 && N.sel.h > 4) {
+          const s = N.sel; N.clip = { img: c.getImageData(Math.round(s.x), Math.round(s.y), Math.round(s.w), Math.round(s.h)), w: Math.round(s.w), h: Math.round(s.h) };
+          if (a === "schnitt") { snap(); c.fillStyle = "#fffef8"; c.fillRect(s.x, s.y, s.w, s.h); }
+        } else if (a === "einf" && N.clip) { N.paste = true; box.querySelector(".nbo").style.cursor = "copy"; }
+      });
+      box.querySelector("[data-nb=dicke]").addEventListener("change", e => { N.dicke = Number(e.target.value); });
+      return { bild: () => (N.gemalt ? cv.toDataURL("image/jpeg", 0.6) : "") };
+    }
+
+    /* ---- Plan ---- */
+    function planHtml(t, st) {
+      return `<section class="karte aufg">${fallKopf(st)}<div class="beinkopf bein-plan"><span class="ic">📐</span><div><b>${esc(t.raum)}: Station ${t.station} von ${t.von}</b><div class="klein">Werkzeug: Koordinatengitter, ein Kästchen = 1 m</div></div></div>
+        <p class="anw">${esc(t.anw)}</p>
+        <div class="plan"><div class="quellen">${t.quellen.map(q => `<div class="quelle"><div class="qtitel">${esc(q.titel)}</div><div class="qtext">${esc(q.text)}</div></div>`).join("")}</div>
+          <div class="werkstatt"><canvas id="plan" class="mal"></canvas>
+            <div class="info" id="pinfo">Tippe oder ziehe auf dem Gitter. Zeiger: –</div>
+            <div class="zeile werkzeug">
+              <button class="btn tool an" data-aktion="tool" data-w="wand">✏️ Wand</button>
+              <button class="btn tool" data-aktion="tool" data-w="moebel">🪑 Möbel</button>
+              <select id="mlabel">${t.labels.map(l => `<option ${l === t.neu ? "selected" : ""}>${esc(l)}</option>`).join("")}</select>
+              <button class="btn tool" data-aktion="tool" data-w="radierer">🧽 Radierer</button>
+              <button class="btn ghost" data-aktion="undo">↩ Rückgängig</button></div>
+            <div class="zeile"><span class="legende">🟫 Tür · 🟦 Fenster (fest eingezeichnet)</span></div>
+            <div class="zeile"><button class="btn ghost" data-aktion="kontrollieren">Kontrolle (−2 P.)</button><span id="kontrolle" class="klein"></span></div>
+            <div class="zeile"><button class="btn grossknopf" data-aktion="senden-plan">${t.abschluss ? "Raum abschließen" : "Fertig, weitergeben"}</button></div></div></div>
+        <p class="fehlermeldung warn"></p></section>`;
+    }
+    function planInit(t) {
+      const u = S.ui; u.d = kopie(t.vorlage); u.undo = []; u.tool = "wand"; u.drag = null;
+      planNeuZeichnen();
+      const cv = aufg.querySelector("#plan");
+      const pos = e => { const r = cv.getBoundingClientRect(), sx = cv.width / r.width, sy = cv.height / r.height;
+        return [((e.clientX - r.left) * sx - ML) / MS, t.grid.h - ((e.clientY - r.top) * sy - MT) / MS]; };
+      const snap = (v, s) => Math.round(v / s) * s;
+      const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+      const info = txt => { const el = aufg.querySelector("#pinfo"); if (el) el.textContent = txt; };
+      cv.addEventListener("pointerdown", e => {
+        e.preventDefault(); cv.setPointerCapture(e.pointerId); const p = pos(e);
+        if (u.tool === "radierer") { radieren(p); return; }
+        const s = u.tool === "wand" ? 1 : 0.5, x = clamp(snap(p[0], s), 0, t.grid.w), y = clamp(snap(p[1], s), 0, t.grid.h);
+        u.drag = { x0: x, y0: y, x1: x, y1: y };
+      });
+      cv.addEventListener("pointermove", e => {
+        const p = pos(e); const s = u.tool === "wand" ? 1 : 0.5;
+        info(`Zeiger: x = ${clamp(snap(p[0], s), 0, t.grid.w)} m, y = ${clamp(snap(p[1], s), 0, t.grid.h)} m`);
+        if (!u.drag) return; e.preventDefault();
+        u.drag.x1 = clamp(snap(p[0], s), 0, t.grid.w); u.drag.y1 = clamp(snap(p[1], s), 0, t.grid.h);
+        if (u.tool === "wand") { if (Math.abs(u.drag.x1 - u.drag.x0) >= Math.abs(u.drag.y1 - u.drag.y0)) u.drag.y1 = u.drag.y0; else u.drag.x1 = u.drag.x0; info(`Wand: ${Math.abs(u.drag.x1 - u.drag.x0) + Math.abs(u.drag.y1 - u.drag.y0)} m lang`); }
+        else info(`Möbel: ${Math.abs(u.drag.x1 - u.drag.x0)} m × ${Math.abs(u.drag.y1 - u.drag.y0)} m`);
+        planNeuZeichnen();
+      });
+      const ende = e => {
+        if (!u.drag) return; const d = u.drag; u.drag = null;
+        if (u.tool === "wand") { if (Math.abs(d.x1 - d.x0) + Math.abs(d.y1 - d.y0) >= 1) { merke(); u.d.w.push([d.x0, d.y0, d.x1, d.y1]); } }
+        else { const w = Math.abs(d.x1 - d.x0), h = Math.abs(d.y1 - d.y0); if (w >= 0.5 && h >= 0.5) { merke(); u.d.m.push([Math.min(d.x0, d.x1), Math.min(d.y0, d.y1), w, h, (aufg.querySelector("#mlabel") || {}).value || t.labels[0]]); } }
+        planNeuZeichnen();
+      };
+      cv.addEventListener("pointerup", ende); cv.addEventListener("pointercancel", () => { u.drag = null; planNeuZeichnen(); });
+      function merke() { u.undo.push(kopie(u.d)); if (u.undo.length > 30) u.undo.shift(); }
+      function radieren(p) {
+        const [x, y] = p; let best = null, bd = 0.5;
+        u.d.m.forEach((m, i) => { if (x >= m[0] && x <= m[0] + m[2] && y >= m[1] && y <= m[1] + m[3]) { best = { art: "m", i }; bd = 0; } });
+        u.d.w.forEach((w, i) => { const [x1, y1, x2, y2] = w, dx = x2 - x1, dy = y2 - y1, l2 = dx * dx + dy * dy, tt = Math.max(0, Math.min(1, ((x - x1) * dx + (y - y1) * dy) / l2)), d = Math.hypot(x - (x1 + tt * dx), y - (y1 + tt * dy)); if (d < bd) { bd = d; best = { art: "w", i }; } });
+        if (best) { merke(); u.d[best.art].splice(best.i, 1); planNeuZeichnen(); }
+      }
+      S.ui.merke = merke;
+    }
+    function planNeuZeichnen() {
+      const u = S.ui, t = S.task, cv = aufg.querySelector("#plan"); if (!cv || !u.d) return;
+      let vor = null; if (u.drag) { const d = u.drag; vor = u.tool === "wand" ? { art: "wand", x1: d.x0, y1: d.y0, x2: d.x1, y2: d.y1 } : { art: "moebel", x: Math.min(d.x0, d.x1), y: Math.min(d.y0, d.y1), w: Math.abs(d.x1 - d.x0), h: Math.abs(d.y1 - d.y0) }; }
+      zeichnePlan(cv, t.grid, u.d, { oeff: t.oeffnungen, vorschau: vor });
+    }
+    /* ---- Zusatzaufgaben (während der Wartezeit) ---- */
+    function nebenHtml(t) {
+      let h = `<section class="karte aufg"><div class="beinkopf bein-neben"><span class="ic">✏️</span><div><b>Zusatzaufgabe für die Wartezeit</b><div class="klein">Dein Stab ist unterwegs. Solange gibt es kleine Extrapunkte.</div></div></div><p class="anw">${esc(t.anw)}</p>`;
+      if (t.sorte === "tipp") h += `<div class="satz" id="satz">${esc(t.text)}</div><input id="tippen" class="gross-in" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Hier tippen"><div class="live" id="live"></div>`;
+      else if (t.sorte === "koord") h += `<canvas id="nplan" class="mal klein-plan"></canvas><div class="zeile"><label>x = <input id="nx" type="number" inputmode="numeric" class="zahl"></label><label>y = <input id="ny" type="number" inputmode="numeric" class="zahl"></label><button class="btn" data-aktion="senden-neben">Prüfen</button></div>`;
+      else h += `<canvas id="nplan" class="mal klein-plan"></canvas><div class="zeile"><label>Abstand: <input id="nn" type="number" inputmode="decimal" class="zahl"> m</label><button class="btn" data-aktion="senden-neben">Prüfen</button></div>`;
+      return h + `<p class="fehlermeldung warn"></p></section>`;
+    }
+    function nebenInit(t) {
+      const u = S.ui; u.t0 = Date.now(); u.fehler = 0; u.sek0 = null;
+      const cv = aufg.querySelector("#nplan");
+      if (cv) {
+        if (t.sorte === "koord") zeichnePlan(cv, t.grid, { w: [], m: [] }, { punkt: [{ x: t.punkt[0], y: t.punkt[1] }] });
+        else zeichnePlan(cv, t.grid, { w: [], m: [] }, { punkt: [{ x: t.a[0], y: t.a[1], name: "A", farbe: "#2a6fd6" }, { x: t.b[0], y: t.b[1], name: "B", farbe: "#d6336c" }], linie: [t.a[0], t.a[1], t.b[0], t.b[1]] });
+      }
+      if (t.sorte === "tipp") {
+        const inp = aufg.querySelector("#tippen"), live = aufg.querySelector("#live"), satz = aufg.querySelector("#satz"); let letzt = "";
+        inp.addEventListener("paste", e => { e.preventDefault(); live.textContent = "Einfügen ist hier nicht erlaubt. Tippe den Satz selbst."; });
+        inp.addEventListener("input", () => {
+          const v = inp.value, ziel = t.text; if (u.sek0 === null && v.length) u.sek0 = Date.now();
+          if (v.length > letzt.length && ziel.startsWith(letzt) && !ziel.startsWith(v)) u.fehler++;
+          letzt = v; let i = 0; while (i < v.length && v[i] === ziel[i]) i++;
+          satz.innerHTML = `<span class="richtig">${esc(ziel.slice(0, i))}</span>${i < v.length ? `<span class="falsch">${esc(ziel.slice(i, v.length) || ziel[i] || "")}</span>` : ""}<span>${esc(ziel.slice(Math.max(i, v.length)))}</span>`;
+          live.textContent = ziel.startsWith(v) ? `${v.length} von ${ziel.length} Zeichen` : "Da ist ein Fehler. Lösche zurück bis zur grünen Stelle."; live.className = "live " + (ziel.startsWith(v) ? "" : "warn");
+          if (v === ziel) { inp.disabled = true; S.senden({ t: "abgabe", id: t.id, d: { text: v, fehler: u.fehler } }); }
+        });
+        setTimeout(() => { if (!S.lokal) inp.focus(); }, 100);
+      }
+    }
+    /* ---- Gesamtplan am Ende von Folge 1 ---- */
+    function fertigHtml(st) {
+      const g = S.gesamt, tafel = st.tafel ? `<h3>🗂️ Die Verdächtigen</h3><table class="tab"><tr><th>Person</th><th>Alibi</th></tr>${st.tafel.map(p => `<tr><td>${p.emoji} ${esc(p.name)} (${esc(p.beruf)})</td><td>${p.urteil === "bricht" ? "✘ bricht" : p.urteil === "haelt" ? "✔ hält" : "…"}</td></tr>`).join("")}</table>` : "";
+      return `<section class="karte fertig">${fallKopf(st)}<div class="stempel">GESICHERT</div><h2>🎉 ${st.aufl ? "Fall gelöst!" : st.tafel ? "Folge 2 geschafft: Die Verdächtigen" : "Folge 1 geschafft: Der Tatort"}</h2><p>${esc(st.abschluss || "")}</p>${st.aufl ? `<div class="auftrag">${esc(st.aufl)}</div>` : ""}${tafel}
+        <canvas id="gesamt" class="mal"></canvas><p class="klein">${g && g.fehler ? `Im Gesamtplan gibt es noch ${g.fehler} Abweichung${g.fehler === 1 ? "" : "en"}.` : "Der Plan stimmt in allen Räumen."} Euer Team ist auf Platz ${st.rang} von ${st.teams}. Schaut nach vorn: Deine Lehrkraft bespricht jetzt die Ergebnisse.</p></section>`;
+    }
+    function fertigInit() { const cv = aufg.querySelector("#gesamt"), g = S.gesamt; if (cv && g) zeichnePlan(cv, g.grid, g.d, { oeff: g.oeff, namen: g.namen }); }
+
+    /* ---- Ereignisse ---- */
+    root.addEventListener("click", e => {
+      const th = e.target.closest("th[data-sort]");
+      if (th) { const s = S.ui.sort; S.ui.sort = { k: th.dataset.sort, r: s.k === th.dataset.sort ? -s.r : 1 }; karteiRender(); return; }
+      const b = e.target.closest("[data-aktion]"); if (!b) return; const a = b.dataset.aktion, u = S.ui, t = S.task;
+      if (a === "beitreten") {
+        const name = (root.querySelector("#name").value || "").trim().slice(0, 40) || "Gast", code = (root.querySelector("#code").value || "").trim().toUpperCase();
+        S.joinName = name; S.joinCode = code;
+        if (!code) { S.msg = "Bitte den Code eintragen."; kopfRender(); return; }
+        S.beitreten(code, name);
+      } else if (a === "wahl") S.senden({ t: "wahl", fall: b.dataset.id });
+      else if (a === "zeuge") S.senden({ t: "abgabe", id: t.id, d: { id: b.dataset.id } });
+      else if (a === "kreset") { ["#ksuche", "#kberuf", "#kort", "#kvon", "#kbis", "#kbrille", "#klinks", "#khund"].forEach(i => { const e2 = aufg.querySelector(i); if (e2) e2.value = ""; }); karteiRender(); }
+      else if (a === "tool") { u.tool = b.dataset.w; aufg.querySelectorAll(".tool").forEach(x => x.classList.toggle("an", x === b)); }
+      else if (a === "undo") { if (u.undo && u.undo.length) { u.d = u.undo.pop(); planNeuZeichnen(); } }
+      else if (a === "kontrollieren") S.senden({ t: "kontrolle", id: t.id, d: u.d });
+      else if (a === "senden-plan") { b.disabled = true; setTimeout(() => { b.disabled = false; }, 3000); S.senden({ t: "abgabe", id: t.id, d: u.d }); }
+      else if (a === "akte-auf") { S.akteOffen = true; akteRender(); }
+      else if (a === "akte-zu") { S.akteOffen = false; akteRender(); }
+      else if (a === "akte-sichern") akteSpeichern();
+      else if (a === "mark") { if (u.mark.has(b.dataset.id)) u.mark.delete(b.dataset.id); else u.mark.add(b.dataset.id); karteiRender(); }
+      else if (a === "senden-eing") S.senden({ t: "abgabe", id: t.id, d: { ids: [...u.mark] } });
+      else if (a === "uebernehmen") { const sel = String(window.getSelection ? window.getSelection() : "").trim(), ta = aufg.querySelector("#knotiz"); if (sel) { ta.value = (ta.value ? ta.value + " " : "") + sel; } }
+      else if (a === "senden-kopie") S.senden({ t: "abgabe", id: t.id, d: { text: aufg.querySelector("#knotiz").value } });
+      else if (a === "senden-messen") { const v = id => aufg.querySelector(id).value, r = aufg.querySelector("input[name=moegl]:checked"); S.senden({ t: "abgabe", id: t.id, d: { dcm: v("#mdcm"), m: v("#mm"), min: v("#mmin"), fenster: v("#mfen"), moeglich: r ? r.value : "" } }); }
+      else if (a === "senden-rech") {
+        const v = id => aufg.querySelector(id).value, d = { erkl: v("#rerkl"), quelle: v("#rquelle"), foto: u.foto || "", beschr: v("#rbeschr"), ordner: v("#rordner"), keinFoto: aufg.querySelector("#rkein").checked };
+        if (d.foto && d.ordner === "Beweise" && d.erkl.trim().length >= 40 && d.quelle.trim().length >= 4) S.beweise = (S.beweise || []).concat([{ bild: d.foto, text: d.beschr }]);
+        S.senden({ t: "abgabe", id: t.id, d });
+      }
+      else if (a === "frage") { if (u.gefragt.length < t.max) { u.gefragt.push(Number(b.dataset.i)); f3Render(); } }
+      else if (a === "neustart") { u.gefragt = []; f3Render(); }
+      else if (a === "wid") S.senden({ t: "abgabe", id: t.id, d: { aussage: aufg.querySelector("#wa").value, fakt: aufg.querySelector("#wf").value } });
+      else if (a === "keinw") S.senden({ t: "abgabe", id: t.id, d: { kein: true } });
+      else if (a === "senden-finale") { const r = aufg.querySelector("input[name=taeter]:checked"); if (!r) { aufg.querySelector(".fehlermeldung").textContent = "Wähle zuerst eine Person."; return; } S.senden({ t: "abgabe", id: t.id, d: { taeter: r.value, text: aufg.querySelector("#ftext").value } }); }
+      else if (a === "zup" || a === "zdown") { const i = Number(b.dataset.i), j = a === "zup" ? i - 1 : i + 1; if (j >= 0 && j < u.order.length) { [u.order[i], u.order[j]] = [u.order[j], u.order[i]]; zeitRender(); } }
+      else if (a === "senden-zeit") S.senden({ t: "abgabe", id: t.id, d: { order: u.order } });
+      else if (a === "senden-urteil") { const r = aufg.querySelector("input[name=urt]:checked"); if (!r) { aufg.querySelector(".fehlermeldung").textContent = "Wähle zuerst: Das Alibi hält oder es bricht."; return; } S.senden({ t: "abgabe", id: t.id, d: { urteil: r.value, text: aufg.querySelector("#utext").value, bild: u.nb ? u.nb.bild() : "" } }); }
+      else if (a === "senden-neben") {
+        const v = id => (aufg.querySelector(id) || {}).value;
+        S.senden({ t: "abgabe", id: t.id, d: t.sorte === "koord" ? { x: v("#nx"), y: v("#ny") } : { n: v("#nn") } });
+      }
+    });
+    root.addEventListener("input", e => { if (e.target.closest(".filter")) karteiRender(); });
+    kopfRender(); aufgabeRender();
+    S.neu = () => { kopfRender(); aufgabeRender(); };
+    return S;
+  }
+
+  /* =====================================================================
+     Ereignisse Leitstelle und Start
+     ===================================================================== */
+  document.addEventListener("click", e => {
+    if (ROLLE !== "lehrkraft") return;
+    const b = e.target.closest("#leit [data-aktion], #beamer [data-aktion]"); if (!b) return; const a = b.dataset.aktion;
+    if (a === "gr") { H.groesse = Number(b.dataset.g) === 4 ? 4 : 3; leitRender(); }
+    else if (a === "start") { H.gestartet = true; H.pause = false; teamsBilden(); alleSenden(); leitRender(); }
+    else if (a === "pause") { H.pause = !H.pause; alleSenden(); leitRender(); }
+    else if (a === "beamer") { H.beamer = !H.beamer; beamerRender(); }
+    else if (a === "speichern") { speichern(true); }
+    else if (a === "neu") { if (!confirm("Neue Runde starten? Die bisherigen Punkte und Ergebnisse gehen verloren.")) return; H.runde++; H.pause = false; H.gestartet = true; teamsBilden(); alleSenden(); leitRender(); }
+  });
+  document.addEventListener("change", e => {
+    const t = e.target; if (!t) return;
+    if (t.id === "webadr") { H.webadr = t.value.trim(); try { localStorage.setItem("st_webadr", H.webadr); } catch (x) { /* ignorieren */ } qrZeichnen(); }
+    if (t.id === "fallfest") { H.fallFest = t.value; }
+    if (t.dataset && t.dataset.fall) {
+      const alle = (DATEN.faelle || []).map(f => f.id), akt = new Set(H.faelle || alle);
+      if (t.checked) akt.add(t.dataset.fall); else akt.delete(t.dataset.fall);
+      H.faelle = alle.filter(x => akt.has(x)); if (!H.faelle.length) { H.faelle = [t.dataset.fall]; } leitRender();
+    }
+  });
+
+  (function start() {
+    if (ROLLE === "lehrkraft") {
+      (K.HTTP ? K.lanProbe() : Promise.resolve()).then(leitungStarten);
+      setInterval(() => { if (H.gestartet) rankPanel(); }, 5000);
+    } else {
+      const S = spielerBauen($("app"), null);
+      SCHUELER = S;
+      (K.HTTP ? K.lanProbe() : Promise.resolve()).then(() => S.neu());
+    }
+  })();
+  return { H, SP, DATEN, diff, wahrheit, hostMsg, teamsBilden, alleSenden, aufgabeFuer, neuStart() { H.faelle = null; H.fallFest = ""; teamsBilden(); alleSenden(); }, get S() { return SCHUELER; } };
+})();
+</script>
+</body></html>
