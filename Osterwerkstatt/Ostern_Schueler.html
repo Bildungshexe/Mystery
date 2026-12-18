@@ -1,0 +1,1100 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Osterwerkstatt – Lernende</title>
+<style>*{box-sizing:border-box}html,body{margin:0}
+:root{--bg:linear-gradient(#e8f5df,#d4ebc6);--text:#23402e;--kopf:linear-gradient(#3f8a62,#2f6f4e);--kopftext:#fff8d6;--k1:#ffffff;--k2:#f0f8e6;--rand:#b9d9a3;--kante:#9cc784;--titel:#2f6f4e;--b1:#ffe08a;--b2:#f2b928;--bd:#a07a14;--btext:#3b2c00;--soft:#eef7e6}
+body[data-stufe="0"]{--bg:repeating-linear-gradient(90deg,#2b2117 0 58px,#241b12 58px 62px);--text:#eadfc0;--kopf:linear-gradient(#5a4028,#3a2a1a);--kopftext:#f0dfa8;--k1:#f1e5c6;--k2:#d9c598;--rand:#6a4a2a;--kante:#4a331c;--titel:#5a3a18;--b1:#d8b36a;--b2:#9a6f34;--bd:#4a331c;--btext:#2a1a08;--soft:#e4d4aa}
+body[data-stufe="1"]{--bg:repeating-linear-gradient(90deg,#9a7444 0 70px,#8d693a 70px 73px);--text:#2c1d0c;--kopf:linear-gradient(#b0834a,#7a5430);--kopftext:#fff2c8;--k1:#fdf3d8;--k2:#ecd9a6;--rand:#a47c44;--kante:#7a5430;--titel:#6a4210;--b1:#ffd98a;--b2:#e3a53b;--bd:#8a5c14;--btext:#3a2400;--soft:#f3e4b8}
+body[data-stufe="3"]{--bg:linear-gradient(#0f2f3a,#1b4a56 60%,#0f2f3a);--text:#d8f0f2;--kopf:linear-gradient(#1f5566,#123846);--kopftext:#ffe9a8;--k1:#fffaf0;--k2:#f1e8d0;--rand:#c9962e;--kante:#8a6a1c;--titel:#1b4a56;--b1:#ffeaa0;--b2:#dcaa32;--bd:#7a5a10;--btext:#3a2a00;--soft:#f4ecd4}
+body[data-stufe="4"]{--bg:radial-gradient(ellipse at 50% 0,#6a3fa0,transparent 60%),linear-gradient(#2a1450,#1c0f3a);--text:#fff3d0;--kopf:linear-gradient(#f3d77a,#b8872a);--kopftext:#3a1a5a;--k1:#fffdf4;--k2:#f3ead2;--rand:#e8c860;--kante:#9a7418;--titel:#5a2a8a;--b1:#fff0a8;--b2:#e0a82a;--bd:#8a6a14;--btext:#3a1a00;--soft:#f6edd2}
+body{font:18px/1.45 system-ui,"Segoe UI",Arial,sans-serif;color:var(--text);background:var(--bg) fixed;min-height:100vh;transition:background .8s}
+.kopf{display:flex;gap:12px;align-items:baseline;padding:10px 16px;background:var(--kopf);color:var(--kopftext);border-bottom:4px solid var(--rand);box-shadow:0 6px 14px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.35);text-shadow:0 1px 2px rgba(0,0,0,.35)}.kopf b{font-size:23px}.kopf span{opacity:.9}.kopf.probe{background:linear-gradient(#8a4a8a,#5a2a5a);color:#fff}
+main{max-width:1100px;margin:0 auto;padding:14px}
+.karte{position:relative;color:#2a2417;background:linear-gradient(var(--k1),var(--k2));border:2px solid var(--rand);border-radius:16px;padding:14px 16px;margin:0 0 16px;box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 -14px 20px -14px rgba(0,0,0,.2),0 4px 0 var(--kante),0 16px 22px -10px rgba(0,0,0,.55)}
+.karte::before{content:"";position:absolute;left:0;right:0;top:0;height:42%;border-radius:14px 14px 50% 50%/14px 14px 18px 18px;background:linear-gradient(rgba(255,255,255,.55),rgba(255,255,255,0));pointer-events:none}
+.karte>*{position:relative}
+.karte h2{margin:0 0 6px;font-size:24px;color:var(--titel);text-shadow:0 1px 0 rgba(255,255,255,.7)}
+.klein{font-size:15.5px;opacity:.85}.warn{color:#b3261e;font-weight:700}.off{opacity:.45}
+.code{font:700 54px/1.1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.1em;color:var(--titel);text-shadow:0 2px 0 rgba(255,255,255,.7),0 4px 6px rgba(0,0,0,.25)}
+.zeile{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+input,select,textarea{font:inherit;padding:10px;border:2px solid var(--rand);border-radius:10px;background:#fffef8;color:#2a2417;max-width:100%;box-shadow:inset 0 3px 6px rgba(0,0,0,.14)}
+textarea{width:100%}label{display:block;margin:6px 0;font-weight:600}
+.btn{font:inherit;font-weight:700;padding:11px 18px;border-radius:13px;border:2px solid var(--bd);background:linear-gradient(var(--b1),var(--b2));color:var(--btext);cursor:pointer;min-height:48px;box-shadow:inset 0 2px 0 rgba(255,255,255,.75),inset 0 -4px 0 rgba(0,0,0,.14),0 4px 0 var(--bd),0 10px 14px -4px rgba(0,0,0,.45);text-shadow:0 1px 0 rgba(255,255,255,.5);transition:transform .07s,box-shadow .07s}
+.btn:active{transform:translateY(3px);box-shadow:inset 0 2px 0 rgba(255,255,255,.6),0 1px 0 var(--bd),0 3px 6px rgba(0,0,0,.4)}
+.btn.ghost{background:linear-gradient(#fff,var(--soft));border-color:var(--rand);color:var(--titel);box-shadow:inset 0 2px 0 #fff,inset 0 -3px 0 rgba(0,0,0,.08),0 3px 0 var(--kante),0 8px 10px -4px rgba(0,0,0,.35)}
+.btn:disabled{opacity:.5;cursor:default}.btn.small{padding:6px 10px;min-height:40px;font-size:16px}.btn.an{outline:3px solid var(--titel)}
+.status{margin:6px 14px;font-size:15.5px;opacity:.9}
+.sp{max-width:900px;margin:0 auto;padding:10px}
+.tabs{padding:8px 10px;display:flex;gap:8px}
+.tname{font-size:24px;font-weight:800;color:var(--titel)}
+.stand{display:flex;gap:12px;align-items:center;margin:8px 0}.stand .gross{font-weight:800;font-size:22px;white-space:nowrap}
+.balken{position:relative;flex:1;height:20px;background:linear-gradient(#b9c9a8,#dcead0);border-radius:12px;overflow:hidden;border:2px solid var(--rand);box-shadow:inset 0 3px 5px rgba(0,0,0,.3)}.balken i{display:block;height:100%;background:linear-gradient(#fff2a8,#f2b928 55%,#d9981a);box-shadow:0 0 10px rgba(255,200,60,.8);position:relative}.balken i::after{content:"";position:absolute;left:4px;right:4px;top:2px;height:5px;border-radius:5px;background:rgba(255,255,255,.65)}
+.toast{background:linear-gradient(#fff6c0,#ffe58a);border:2px solid #e0b020;border-radius:12px;padding:8px 12px;margin-top:8px;font-weight:700;box-shadow:0 4px 8px rgba(0,0,0,.25),inset 0 1px 0 #fff}
+.wahlen{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:10px}
+.gross-btn{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;font-size:36px;padding:14px 16px}.gross-btn b{font-size:22px}.gross-btn small{font-size:15.5px;font-weight:500}
+.gross-btn.hase{background:linear-gradient(#ffc98a,#f08a24);border-color:#a85b0e;box-shadow:inset 0 2px 0 rgba(255,255,255,.75),inset 0 -4px 0 rgba(0,0,0,.14),0 4px 0 #a85b0e,0 10px 14px -4px rgba(0,0,0,.45)}
+.karten{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin:10px 0}
+.kartei{display:flex;gap:10px;background:linear-gradient(#fffef6,#fff4cf);border:2px solid #e8c040;border-radius:14px;padding:10px;box-shadow:0 5px 0 #c9a02a,0 12px 14px -6px rgba(0,0,0,.4),inset 0 1px 0 #fff;transform:rotate(-.4deg)}.kartei:nth-child(even){transform:rotate(.5deg)}
+.kartei .kb{font:800 30px/1 system-ui;background:radial-gradient(circle at 35% 30%,#fff3a8,#f2b928 60%,#b98a10);color:#3b2c00;border-radius:50%;width:46px;height:46px;display:flex;align-items:center;justify-content:center;flex:none;box-shadow:0 3px 5px rgba(0,0,0,.4),inset 0 -3px 4px rgba(0,0,0,.2)}
+.kartei p{margin:4px 0 0}
+.antwort{background:var(--soft);border-radius:14px;padding:10px 12px;box-shadow:inset 0 3px 8px rgba(0,0,0,.12)}
+.hinweis{background:linear-gradient(#fff6c0,#ffe58a);border-left:5px solid #e0b020;padding:8px 12px;border-radius:8px;font-weight:600}
+.wissen{border-color:#c9962e}.wissen h2{color:#8a5a10}
+.malbereich{display:flex;gap:16px;flex-wrap:wrap;align-items:flex-start}
+#mal{width:min(100%,260px);height:auto;touch-action:none;background:repeating-conic-gradient(#eee 0 25%,#fff 0 50%) 0 0/16px 16px;border-radius:14px;cursor:crosshair;filter:drop-shadow(0 8px 8px rgba(0,0,0,.4))}
+.maltools{flex:1;min-width:220px}.farben{display:flex;flex-wrap:wrap;gap:8px}.farbe{width:46px;height:46px;border-radius:50%;border:3px solid #fff;cursor:pointer;box-shadow:0 0 0 2px #7b8f7f,0 5px 6px rgba(0,0,0,.4),inset 0 -6px 8px rgba(0,0,0,.25),inset 0 4px 5px rgba(255,255,255,.55)}.farbe.an{box-shadow:0 0 0 4px var(--titel),0 5px 6px rgba(0,0,0,.4),inset 0 -6px 8px rgba(0,0,0,.25)}
+.pause{position:fixed;inset:0;background:rgba(20,30,24,.96);color:#fff8d6;display:flex;align-items:center;justify-content:center;text-align:center;font:800 56px/1.3 system-ui;z-index:50}.pause span{font-size:24px;font-weight:500}
+.qrbox{display:flex;gap:16px;align-items:center;flex-wrap:wrap}.qr{width:200px;height:200px;image-rendering:pixelated;border:6px solid #fff;border-radius:6px;box-shadow:0 6px 12px rgba(0,0,0,.4)}
+.tab{border-collapse:collapse;width:100%}.tab th,.tab td{border-bottom:1px solid rgba(0,0,0,.12);padding:6px 8px;text-align:left;vertical-align:top}.tab .gross{font-size:22px;font-weight:800}
+/* Szene */
+.szene{display:block;width:100%;height:auto;aspect-ratio:1200/340;background:#222;border-bottom:4px solid var(--rand);box-shadow:0 12px 26px -6px rgba(0,0,0,.6)}
+.szene.klein{border:3px solid var(--rand);border-radius:16px;margin:8px 0;max-height:170px;object-fit:cover;box-shadow:0 8px 16px -4px rgba(0,0,0,.55)}
+.szene.gross{border:4px solid var(--rand);border-radius:18px;margin:14px 0;box-shadow:0 14px 30px -8px rgba(0,0,0,.7)}
+.wechsel{animation:wechsel 1.8s ease-out}@keyframes wechsel{0%{filter:brightness(3) saturate(.2);transform:scale(1.03)}40%{filter:brightness(1.6)}100%{filter:none;transform:none}}
+.stufe{display:inline-block;padding:2px 14px;border-radius:20px;background:linear-gradient(var(--b1),var(--b2));color:var(--btext);font-weight:800;border:2px solid var(--bd);box-shadow:0 3px 0 var(--bd),0 6px 8px rgba(0,0,0,.35);margin-bottom:6px}
+/* Eierwand: Vitrine mit glänzenden 3D-Eiern */
+.wand{display:grid;grid-template-columns:repeat(auto-fill,minmax(50px,1fr));gap:12px 8px;margin:10px 0;padding:14px;border-radius:16px;background:linear-gradient(#efe4c4,#d9c898);box-shadow:inset 0 6px 14px rgba(0,0,0,.28),inset 0 -2px 0 rgba(255,255,255,.7)}
+.wand.gross{margin-bottom:70px;grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:18px 12px;background:linear-gradient(#f7edd0,#dccb9c)}
+.eiw{position:relative;display:block;width:100%;aspect-ratio:4/5;filter:drop-shadow(0 7px 4px rgba(0,0,0,.4))}
+.wand.gross .eiw{-webkit-box-reflect:below 3px linear-gradient(transparent 62%,rgba(255,255,255,.35))}
+.eiw::before{content:"";position:absolute;inset:0;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:radial-gradient(ellipse at 68% 78%,rgba(0,0,0,.34),rgba(0,0,0,0) 62%);pointer-events:none;z-index:2}
+.eiw::after{content:"";position:absolute;left:20%;top:9%;width:30%;height:22%;border-radius:50%;background:radial-gradient(ellipse,rgba(255,255,255,.92),rgba(255,255,255,0) 72%);transform:rotate(-28deg);pointer-events:none;z-index:3}
+.ei{display:block;width:100%;aspect-ratio:4/5;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;border:2px solid rgba(70,40,10,.75);background:#fff}
+img.ei.bild{border:none;object-fit:contain;background:none}
+.eiw .ei.leer{background:linear-gradient(#f5f0e0,#e2dac4);border:2px dashed #b8b09a}.eiw:has(.leer){filter:none}.eiw:has(.leer)::before,.eiw:has(.leer)::after{display:none}
+.ei.m0{background:repeating-linear-gradient(0deg,#e63946 0 12%,#ffd23f 12% 24%)}.ei.m1{background:radial-gradient(circle,#fff 18%,#4895ef 20% 40%,#fff 42%) 0 0/50% 40%,#4895ef}
+.ei.m2{background:repeating-linear-gradient(45deg,#6bbf59 0 10%,#fff 10% 20%)}.ei.m3{background:linear-gradient(#f78fb3 50%,#9b5de5 50%)}
+.ei.m4{background:radial-gradient(circle,#ffd23f 25%,#f4a261 27%)}.ei.m5{background:repeating-linear-gradient(90deg,#2a9d8f 0 14%,#fff 14% 28%)}
+.ei.m6{background:conic-gradient(#e63946,#ffd23f,#6bbf59,#4895ef,#9b5de5,#e63946)}.ei.m7{background:radial-gradient(circle at 30% 30%,#fff 10%,#f78fb3 12% 60%,#e63946 62%)}
+.ei.hase{box-shadow:0 0 0 3px #f2c94c}
+.hasen{display:flex;gap:16px;flex-wrap:wrap;margin:22px 0 8px}.hase{position:relative;display:flex;flex-direction:column;align-items:center;font-size:44px;line-height:1;padding:8px 12px 6px;border-radius:16px;background:linear-gradient(#fffaf0,#efe3c0);box-shadow:inset 0 1px 0 #fff,0 8px 10px -4px rgba(0,0,0,.4)}.hase small{font-size:14px;color:#3a3a2a;text-align:center;max-width:120px}
+.hase::after{content:"";position:absolute;left:18%;right:18%;bottom:-6px;height:10px;border-radius:50%;background:radial-gradient(rgba(0,0,0,.45),transparent 70%)}
+.hase.aus{filter:grayscale(1);opacity:.5}.hase.an.malt{animation:hop 1s infinite}@keyframes hop{50%{transform:translateY(-8px)}}
+.moehren{font-size:24px}.moehren .leer{opacity:.25}.moehren small{font-size:15px;opacity:.85}
+.ende{padding:14px;border-radius:14px;font-size:26px;font-weight:800;text-align:center;margin:8px 0;box-shadow:0 6px 12px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.7)}.ende.ja{background:linear-gradient(#e6ffd0,#a8e08a);color:#1d5a2c}.ende.nein{background:linear-gradient(#fff6c0,#ffe58a);color:#7a5a00}
+#beamer{position:fixed;inset:0;background:var(--bg);color:var(--text);z-index:40;overflow:auto;padding:18px}
+.bm-kopf{display:flex;gap:20px;align-items:center;flex-wrap:wrap}.bm-code{font:800 64px/1 ui-monospace,monospace;color:var(--kopftext);text-shadow:0 3px 8px rgba(0,0,0,.5)}.bm-mitte{flex:1;min-width:320px}.bm-mitte h1{margin:0 0 4px;font-size:40px;text-shadow:0 3px 8px rgba(0,0,0,.45)}
+.bm-mitte .stand .gross{font-size:34px}
+#beamer .wand{color:#2a2417}#beamer .hasen,#beamer .moehren{color:#2a2417}#beamer .moehren{color:var(--text)}
+@media (max-width:600px){.code{font-size:40px}}
+</style></head>
+<body data-rolle="schueler">
+<div id="app"></div>
+<script src="assets/peerjs.min.js"></script>
+<script>/* ===== SPIELKERN · gemeinsame Mechanik für Bewertungsspiele (Eilmeldung-Vorlage) =====
+   Keine Spielinhalte und keine Oberfläche hier. Enthält:
+   Vernetzung (Leitstand/Tablets), Zufallsreihenfolge, Bewertungsmodus, Protokoll,
+   Auswertung (Personen, Fragen, Verwechslungen), Notenschlüssel, Excel- und Druckexport. */
+const KERN = (() => {
+  const K = {};
+  K.BC = typeof location !== "undefined" && /[?#&]bc\b/.test(location.href); /* lokaler Test ohne Internet */
+  /* Schulnetz-Modus: Ein Windows-Rechner läuft als Spielserver (Spielserver.ps1) und reicht Nachrichten zwischen den Geräten weiter.
+     Aktiv mit ?lan=1 in der Adresse (Leitstelle) oder automatisch, wenn die Seite von einem Spielserver kommt (Lernende). */
+  K.HTTP = typeof location !== "undefined" && /^https?:$/.test(location.protocol);
+  K.LAN = K.HTTP && /[?&]lan=1\b/.test(location.search);
+  K.lanInfo = null;   /* {ips:[...], port:n}, sobald der Spielserver geantwortet hat */
+  K.lanProbe = () => (K.HTTP ? fetch("/lan/info", { cache: "no-store" }).then(r => { if (!r.ok) throw 0; return r.json(); }).then(j => { if (j && j.ips) { K.lanInfo = j; K.LAN = true; } return K.lanInfo; }).catch(() => null) : Promise.resolve(null));
+  if (K.HTTP) K.lanProbe();
+
+  /* ---------- QR-Code (eigener Generator, keine Bibliothek, funktioniert ohne Internet) ----------
+     K.qr(text, ecl) -> Matrix (Array von Zeilen mit true = dunkel). Byte-Modus (UTF-8), Version 1 bis 20, ecl "L" | "M" | "Q" | "H".
+     K.qrDraw(canvas, text, px, ecl) zeichnet den Code mit weißem Rand (Ruhezone) als Rasterbild. */
+  const QR_ECC = { L: [7,10,15,20,26,18,20,24,30,18,20,24,26,30,22,24,28,30,28,28], M: [10,16,26,18,24,16,18,22,22,26,30,22,22,24,24,28,28,26,26,26],
+    Q: [13,22,18,26,18,24,18,22,20,24,28,26,24,20,30,24,28,28,26,30], H: [17,28,22,16,22,28,26,26,24,28,24,28,22,24,24,30,28,28,26,28] };
+  const QR_BLK = { L: [1,1,1,1,1,2,2,2,2,4,4,4,4,4,6,6,6,6,7,8], M: [1,1,2,2,2,4,4,4,5,5,5,8,9,9,10,10,11,13,14,16],
+    Q: [1,1,2,2,4,4,6,6,8,8,8,10,12,16,12,17,16,18,21,20], H: [1,1,2,4,4,4,5,6,8,8,11,11,16,16,18,16,19,21,25,25] };
+  const QR_FMT = { L: 1, M: 0, Q: 3, H: 2 };
+  const qrRaw = v => { let r = (16 * v + 128) * v + 64; if (v >= 2) { const a = Math.floor(v / 7) + 2; r -= (25 * a - 10) * a - 55; if (v >= 7) r -= 36; } return r; };
+  const qrGexp = [], qrGlog = []; (() => { let x = 1; for (let i = 0; i < 255; i++) { qrGexp[i] = x; qrGlog[x] = i; x <<= 1; if (x & 256) x ^= 0x11D; } })();
+  const qrMul = (a, b) => (a && b) ? qrGexp[(qrGlog[a] + qrGlog[b]) % 255] : 0;
+  const qrRsDiv = n => { const r = new Array(n).fill(0); r[n - 1] = 1; let root = 1; for (let i = 0; i < n; i++) { for (let j = 0; j < n; j++) { r[j] = qrMul(r[j], root); if (j + 1 < n) r[j] ^= r[j + 1]; } root = qrMul(root, 2); } return r; };
+  const qrRsRem = (data, div) => { const r = new Array(div.length).fill(0); data.forEach(b => { const f = b ^ r.shift(); r.push(0); div.forEach((c, i) => { r[i] ^= qrMul(c, f); }); }); return r; };
+  K.qr = (text, ecl) => {
+    ecl = ecl || "M"; const bytes = Array.from(new TextEncoder().encode(text)); let ver = 0, cap = 0;
+    for (let v = 1; v <= 20; v++) { const dc = Math.floor(qrRaw(v) / 8) - QR_ECC[ecl][v - 1] * QR_BLK[ecl][v - 1]; if (4 + (v <= 9 ? 8 : 16) + bytes.length * 8 <= dc * 8) { ver = v; cap = dc; break; } }
+    if (!ver) throw new Error("Text zu lang für den QR-Code");
+    const bits = []; const put = (val, n) => { for (let i = n - 1; i >= 0; i--) bits.push((val >>> i) & 1); };
+    put(4, 4); put(bytes.length, ver <= 9 ? 8 : 16); bytes.forEach(b => put(b, 8)); put(0, Math.min(4, cap * 8 - bits.length)); while (bits.length % 8) bits.push(0);
+    for (let pad = 0xEC; bits.length < cap * 8; pad ^= 0xEC ^ 0x11) put(pad, 8);
+    const data = []; for (let i = 0; i < bits.length; i += 8) { let b = 0; for (let j = 0; j < 8; j++) b = (b << 1) | bits[i + j]; data.push(b); }
+    const nb = QR_BLK[ecl][ver - 1], eccLen = QR_ECC[ecl][ver - 1], raw = Math.floor(qrRaw(ver) / 8), nShort = nb - raw % nb, shortLen = Math.floor(raw / nb), div = qrRsDiv(eccLen), blocks = [];
+    for (let i = 0, k = 0; i < nb; i++) { const len = shortLen - eccLen + (i < nShort ? 0 : 1), d = data.slice(k, k + len); k += len; const e = qrRsRem(d, div); if (i < nShort) d.push(0); blocks.push({ d, e, pad: i < nShort }); }
+    const all = []; for (let i = 0; i < blocks[blocks.length - 1].d.length; i++) blocks.forEach((b, j) => { if (i !== shortLen - eccLen || !b.pad) all.push(b.d[i]); }); for (let i = 0; i < eccLen; i++) blocks.forEach(b => all.push(b.e[i]));
+    const size = ver * 4 + 17, M = Array.from({ length: size }, () => new Array(size).fill(false)), F = Array.from({ length: size }, () => new Array(size).fill(false));
+    const setF = (x, y, d) => { if (x >= 0 && x < size && y >= 0 && y < size) { M[y][x] = d; F[y][x] = true; } };
+    for (let i = 0; i < size; i++) { setF(6, i, i % 2 === 0); setF(i, 6, i % 2 === 0); }
+    [[3, 3], [size - 4, 3], [3, size - 4]].forEach(([cx, cy]) => { for (let dy = -4; dy <= 4; dy++) for (let dx = -4; dx <= 4; dx++) { const d = Math.max(Math.abs(dx), Math.abs(dy)); setF(cx + dx, cy + dy, d !== 2 && d !== 4); } });
+    if (ver >= 2) { const na = Math.floor(ver / 7) + 2, step = ver === 32 ? 26 : Math.ceil((ver * 4 + 4) / (na * 2 - 2)) * 2, pos = [6]; for (let p = size - 7; pos.length < na; p -= step) pos.splice(1, 0, p);
+      pos.forEach((cx, i) => pos.forEach((cy, j) => { if ((i === 0 && j === 0) || (i === 0 && j === na - 1) || (i === na - 1 && j === 0)) return; for (let dy = -2; dy <= 2; dy++) for (let dx = -2; dx <= 2; dx++) setF(cx + dx, cy + dy, Math.max(Math.abs(dx), Math.abs(dy)) !== 1); })); }
+    const fmt = mask => { const d = (QR_FMT[ecl] << 3) | mask; let r = d; for (let i = 0; i < 10; i++) r = (r << 1) ^ ((r >>> 9) * 0x537); const b = ((d << 10) | r) ^ 0x5412, g = i => ((b >>> i) & 1) !== 0;
+      for (let i = 0; i <= 5; i++) setF(8, i, g(i)); setF(8, 7, g(6)); setF(8, 8, g(7)); setF(7, 8, g(8)); for (let i = 9; i < 15; i++) setF(14 - i, 8, g(i));
+      for (let i = 0; i < 8; i++) setF(size - 1 - i, 8, g(i)); for (let i = 8; i < 15; i++) setF(8, size - 15 + i, g(i)); setF(8, size - 8, true); };
+    fmt(0);
+    if (ver >= 7) { let r = ver; for (let i = 0; i < 12; i++) r = (r << 1) ^ ((r >>> 11) * 0x1F25); const b = (ver << 12) | r; for (let i = 0; i < 18; i++) { const bit = ((b >>> i) & 1) !== 0, a = size - 11 + i % 3, c = Math.floor(i / 3); setF(a, c, bit); setF(c, a, bit); } }
+    let bi = 0; for (let right = size - 1; right >= 1; right -= 2) { if (right === 6) right = 5; for (let v = 0; v < size; v++) for (let j = 0; j < 2; j++) { const x = right - j, up = ((right + 1) & 2) === 0, y = up ? size - 1 - v : v;
+      if (!F[y][x] && bi < all.length * 8) { M[y][x] = ((all[bi >>> 3] >>> (7 - (bi & 7))) & 1) !== 0; bi++; } } }
+    const MASK = [(x, y) => (x + y) % 2 === 0, (x, y) => y % 2 === 0, (x, y) => x % 3 === 0, (x, y) => (x + y) % 3 === 0, (x, y) => (Math.floor(x / 3) + Math.floor(y / 2)) % 2 === 0,
+      (x, y) => x * y % 2 + x * y % 3 === 0, (x, y) => (x * y % 2 + x * y % 3) % 2 === 0, (x, y) => ((x + y) % 2 + x * y % 3) % 2 === 0];
+    const apply = m => { for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) if (!F[y][x] && MASK[m](x, y)) M[y][x] = !M[y][x]; };
+    const penalty = () => { let p = 0; const line = get => { let run = 1, hist = []; for (let i = 1; i <= size; i++) { if (i < size && get(i) === get(i - 1)) run++; else { hist.push(run); if (run >= 5) p += 3 + run - 5; run = 1; } }
+        const s = hist.join(","); const pat = /(^|,)(\d+),1,3,1,1(,|$)/; if (hist.length >= 5) for (let k = 0; k + 4 < hist.length; k++) { const [a, b, c, d, e] = hist.slice(k, k + 5); if (b === 1 && c === 3 && d === 1 && e === 1 && (a >= 4 || (hist[k + 5] || 0) >= 4)) p += 40; } };
+      for (let y = 0; y < size; y++) line(i => M[y][i]); for (let x = 0; x < size; x++) line(i => M[i][x]);
+      for (let y = 0; y < size - 1; y++) for (let x = 0; x < size - 1; x++) if (M[y][x] === M[y][x + 1] && M[y][x] === M[y + 1][x] && M[y][x] === M[y + 1][x + 1]) p += 3;
+      let dark = 0; M.forEach(r => r.forEach(c => { if (c) dark++; })); p += Math.floor(Math.abs(dark * 20 - size * size * 10) / (size * size)) * 10; return p; };
+    let best = 0, bp = Infinity; for (let m = 0; m < 8; m++) { apply(m); fmt(m); const p = penalty(); if (p < bp) { bp = p; best = m; } apply(m); }
+    apply(best); fmt(best); return M;
+  };
+  K.qrDraw = (cv, text, px, ecl) => { const M = K.qr(text, ecl), n = M.length, q = 4, sz = n + 2 * q; cv.width = cv.height = sz * px; const g = cv.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, cv.width, cv.height); g.fillStyle = "#000";
+    for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) if (M[y][x]) g.fillRect((x + q) * px, (y + q) * px, px, px); return M; };
+  K.rid = () => Math.random().toString(36).slice(2, 9);
+  K.esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  K.newCode = () => { const A = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"; let s = ""; for (let i = 0; i < 5; i++) s += A[Math.floor(Math.random() * A.length)]; return s; };
+  K.shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  /* Gleicher Seed = gleiche Reihenfolge (Bewertungsmodus: alle bekommen dieselbe Abfolge) */
+  K.seeded = (a, seed) => { a = a.slice(); let x = seed >>> 0; const rnd = () => { x = (x + 0x6D2B79F5) >>> 0; let t = x; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+    for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  K.med = a => { if (!a.length) return 0; const s = a.slice().sort((x, y) => x - y), h = s.length >> 1; return s.length % 2 ? s[h] : (s[h - 1] + s[h]) / 2; };
+  K.cnt = arr => { const o = {}; arr.forEach(x => { if (x != null && x !== "") o[x] = (o[x] || 0) + 1; }); return Object.entries(o).sort((a, b) => b[1] - a[1]); };
+  K.pc = x => Math.round(x * 100) + " %";
+
+  /* ---------- Vernetzung: Host = Leitstand, Gäste = Tablets ----------
+     on (Host): {open(), msg(cid, m), close(cid), err(e)}; send(cid, m)
+     on (Gast): {open(), msg(m), lost(), err(text)}; send(m) */
+  /* Transport über den Spielserver: Nachrichten gehen per POST /lan/send?to=ID in die Warteschlange des Empfängers,
+     jedes Gerät holt seine Warteschlange regelmäßig mit GET /lan/poll?me=ID ab. Die Schicht ist wie PeerJS gekapselt. */
+  const lanSend = (to, obj) => fetch("/lan/send?to=" + encodeURIComponent(to), { method: "POST", body: JSON.stringify(obj) }).then(r => r.ok).catch(() => false);
+  const lanPoll = me => fetch("/lan/poll?me=" + encodeURIComponent(me), { cache: "no-store" }).then(r => { if (!r.ok) throw 0; return r.json(); });
+  K.lanHost = (code, pfx, on) => {
+    const me = pfx + code, seen = {}, gone = {}; let alive = true, opened = false;
+    const tick = () => { if (!alive) return;
+      lanPoll(me).then(list => { if (!opened) { opened = true; on.open(); }
+        list.forEach(o => { if (!o || !o.from) return; seen[o.from] = Date.now();
+          if (gone[o.from]) { delete gone[o.from]; lanSend(o.from, { m: { __k: "back" } }); }
+          if (o.m && o.m.__k === "hi") { lanSend(o.from, { m: { __k: "ack" } }); return; }
+          if (o.m && o.m.__k === "ping") return;
+          on.msg(o.from, o.m); }); })
+        .catch(() => { if (!opened) on.err({ type: "lan", message: "Spielserver nicht erreichbar" }); })
+        .finally(() => { if (alive) setTimeout(tick, 350); }); };
+    const sweep = setInterval(() => { const t = Date.now(); Object.keys(seen).forEach(id => { if (t - seen[id] > 20000) { delete seen[id]; gone[id] = 1; on.close(id); } }); }, 5000);
+    tick();
+    return { send(cid, m) { lanSend(cid, { from: me, m }); }, destroy() { alive = false; clearInterval(sweep); } };
+  };
+  K.lanPlayer = (code, pfx, on) => {
+    const me = "p" + K.rid() + K.rid(), host = pfx + code; let alive = true, linked = false, lastOk = Date.now(), asked = 0, lost = false;
+    const hi = () => { if (!alive || linked) return; lanSend(host, { from: me, m: { __k: "hi" } });
+      if (++asked === 4) on.err("Raum nicht gefunden. Stimmt der Code? Ist die Leitstelle im Schulnetz geöffnet?"); setTimeout(hi, 2000); };
+    const tick = () => { if (!alive) return;
+      lanPoll(me).then(list => { lastOk = Date.now(); if (lost) { lost = false; linked = false; asked = 0; hi(); }
+        list.forEach(o => { if (!o || !o.m) return;
+          if (o.m.__k === "ack") { if (!linked) { linked = true; on.open(); } return; }
+          if (o.m.__k === "back") { if (linked) on.open(); return; }
+          if (linked) on.msg(o.m); }); })
+        .catch(() => { if (!lost && Date.now() - lastOk > 6000) { lost = true; if (linked) on.lost(); } })
+        .finally(() => { if (alive) setTimeout(tick, 450); }); };
+    const ping = setInterval(() => { if (linked) lanSend(host, { from: me, m: { __k: "ping" } }); }, 6000);
+    hi(); tick();
+    return { send(m) { lanSend(host, { from: me, m }); }, destroy() { alive = false; clearInterval(ping); } };
+  };
+  K.hostNet = (code, pfx, on) => {
+    if (K.BC) { const ch = new BroadcastChannel("kern-" + pfx + code);
+      ch.onmessage = e => { const m = e.data; if (m.to === "host") on.msg(m.from, m.m); };
+      setTimeout(on.open, 50);
+      return { send(cid, m) { ch.postMessage({ to: cid, m }); }, destroy() { ch.close(); } }; }
+    if (K.LAN) return K.lanHost(code, pfx, on);
+    const conns = {}; const peer = new Peer(pfx + code, { debug: 0 });
+    peer.on("open", () => on.open());
+    peer.on("connection", c => {
+      c.on("open", () => { conns[c.peer] = c; });
+      c.on("data", d => { conns[c.peer] = c; let m = d; if (typeof d === "string") { try { m = JSON.parse(d); } catch (e) { return; } } on.msg(c.peer, m); });
+      c.on("close", () => { if (conns[c.peer] === c) { delete conns[c.peer]; on.close(c.peer); } });
+      c.on("error", () => {});
+    });
+    peer.on("disconnected", () => setTimeout(() => { try { peer.reconnect(); } catch (e) {} }, 1500));
+    peer.on("error", e => on.err(e));
+    return { send(cid, m) { const c = conns[cid]; if (c && c.open) { try { c.send(JSON.stringify(m)); } catch (e) {} } }, destroy() { try { peer.destroy(); } catch (e) {} } };
+  };
+  K.playerNet = (code, pfx, on) => {
+    if (K.BC) { const me = "p" + K.rid(); const ch = new BroadcastChannel("kern-" + pfx + code);
+      ch.onmessage = e => { const m = e.data; if (m.to === me) on.msg(m.m); };
+      setTimeout(on.open, 50);
+      return { send(m) { ch.postMessage({ to: "host", from: me, m }); } }; }
+    if (K.LAN) return K.lanPlayer(code, pfx, on);
+    let conn = null; const peer = new Peer({ debug: 0 });
+    const connect = () => { conn = peer.connect(pfx + code, { reliable: true, serialization: "json" });
+      conn.on("open", () => on.open());
+      conn.on("data", d => { let m = d; if (typeof d === "string") { try { m = JSON.parse(d); } catch (e) { return; } } on.msg(m); });
+      conn.on("close", () => { on.lost(); setTimeout(connect, 2500); });
+      conn.on("error", () => {}); };
+    peer.on("open", connect);
+    peer.on("error", e => { if (e.type === "peer-unavailable") { on.err("Raum nicht gefunden. Stimmt der Code? Ist die Leitstelle geöffnet?"); setTimeout(connect, 4000); } else on.err("Verbindungsproblem: " + (e.type || e)); });
+    peer.on("disconnected", () => { try { peer.reconnect(); } catch (e) {} });
+    return { send(m) { if (conn && conn.open) { try { conn.send(JSON.stringify(m)); } catch (e) {} } } };
+  };
+
+  /* ---------- Bewertung ----------
+     g = { w: Gewicht Lösungsgrad in %, ziel: Entscheidungen für vollen Umfang, scale: "punkte"|"noten",
+           th: {punkte:[...], noten:[...]} Schwellen in %, over: {tid: manuelle Note} }
+     Gesamtwert = w·Lösungsgrad + (1−w)·Umfang                                           */
+  K.gsDefault = maxDec => ({ w: 70, ziel: Math.max(10, Math.round(maxDec * 0.8)), scale: "punkte",
+    th: { punkte: [95, 90, 85, 80, 75, 70, 65, 60, 55, 50, 45, 40, 33, 27, 20, 0], noten: [85, 70, 55, 40, 20, 0] }, over: {} });
+  K.grade = (g, score) => { const th = g.th[g.scale];
+    for (let i = 0; i < th.length; i++) if (score * 100 >= th[i]) return g.scale === "punkte" ? String(15 - i) : String(i + 1);
+    return g.scale === "punkte" ? "0" : "6"; };
+  /* cfg = { actN: {S:"Senden",…}, errN: {Einordnung:"…"}, rankOf(team) -> Text } */
+  K.personStats = (log, teams, g, cfg) => teams.map(t => {
+    const all = log.filter(e => e.tid === t.tid), dec = all.filter(e => e.k !== "skip"), n = dec.length, ok = dec.filter(e => e.ok).length, bad = n - ok;
+    const arch = n ? dec.filter(e => e.docs > 0).length / n : 0, fast = dec.filter(e => e.ms < 8000 && !e.docs).length, skips = all.length - n;
+    const errs = K.cnt(dec.filter(e => !e.ok).map(e => e.err));
+    const conf = K.cnt(dec.filter(e => !e.ok && e.err === "Einordnung").map(e => cfg.actN[e.a] + " statt " + cfg.actN[e.sol]));
+    const rep = K.cnt(dec.filter(e => !e.ok).map(e => e.id)).filter(x => x[1] > 1).length;
+    const quote = n ? ok / n : 0, umf = Math.min(1, n / Math.max(1, g.ziel)), score = (g.w / 100) * quote + (1 - g.w / 100) * umf;
+    const ws = [];
+    if (n < 3) ws.push("zu wenige Entscheidungen für eine Aussage");
+    else {
+      ws.push(arch >= .7 ? "prüft fast immer im Archiv nach" : arch >= .4 ? "nutzt das Archiv bei etwa der Hälfte" : "entscheidet meist ohne Blick ins Archiv");
+      if (fast / n >= .3) ws.push("viele schnelle Entscheidungen ohne Prüfung");
+      if (skips >= 3) ws.push("stellt schwierige Meldungen oft zurück");
+      if (rep) ws.push("wiederholt Fehler bei derselben Meldung");
+      if (bad >= 2 && errs[0]) ws.push("Fehlerschwerpunkt: " + (cfg.errN[errs[0][0]] || errs[0][0]) + (errs[0][0] === "Einordnung" && conf[0] ? " (meist " + conf[0][0] + ")" : ""));
+    }
+    const auto = K.grade(g, score), fin = g.over[t.tid] != null && g.over[t.tid] !== "" ? g.over[t.tid] : auto;
+    return { t, name: t.name, rank: cfg.rankOf ? cfg.rankOf(t) : "", n, ok, bad, quote, fq: n ? bad / n : 0, arch,
+      medS: Math.round(K.med(dec.map(e => Math.min(e.ms, 300000))) / 1000), fast, skips, rueges: t.rueges || 0,
+      eW: dec.filter(e => e.err === "Einordnung").length, rep, umf, score, auto, fin, ws: ws.join("; ") };
+  }).sort((a, b) => a.name.localeCompare(b.name, "de"));
+  /* itemInfo(id) -> {lab, txt, sol, solTxt, exp} */
+  K.itemStats = (log, itemInfo, actN) => { const L = log.filter(e => e.k !== "skip"), by = {};
+    L.forEach(e => { (by[e.id] = by[e.id] || []).push(e); });
+    return Object.entries(by).map(([id, es]) => { const I = itemInfo(id), bad = es.filter(e => !e.ok);
+      return { I, n: es.length, bad: bad.length, fq: bad.length / es.length, wAct: K.cnt(bad.map(e => actN[e.a])), errs: K.cnt(bad.map(e => e.err)), who: new Set(es.map(e => e.tid)).size }; })
+      .sort((a, b) => b.bad - a.bad || b.fq - a.fq); };
+  /* Verwechslungen: Zeile = richtige Entscheidung, Spalte = gewählte Entscheidung */
+  K.confusion = (log, letters) => { const M = {}; letters.forEach(s => { M[s] = {}; letters.forEach(t => { M[s][t] = 0; }); });
+    log.filter(e => e.k !== "skip" && M[e.sol] && M[e.sol][e.a] != null).forEach(e => { M[e.sol][e.a]++; }); return M; };
+
+  /* ---------- Export ohne Bibliothek: Excel (xlsx) und Druckbericht (PDF über den Druckdialog) ---------- */
+  const CRCT = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+  K.crc32 = u => { let c = 0xFFFFFFFF; for (let i = 0; i < u.length; i++) c = CRCT[(c ^ u[i]) & 255] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; };
+  K.zipStore = files => { const enc = new TextEncoder(), parts = [], cen = []; let off = 0;
+    files.forEach(f => { const name = enc.encode(f.name), data = enc.encode(f.data), crc = K.crc32(data);
+      const h = new DataView(new ArrayBuffer(30)); h.setUint32(0, 0x04034b50, true); h.setUint16(4, 20, true); h.setUint16(6, 0x0800, true); h.setUint32(14, crc, true); h.setUint32(18, data.length, true); h.setUint32(22, data.length, true); h.setUint16(26, name.length, true);
+      parts.push(new Uint8Array(h.buffer), name, data);
+      const c = new DataView(new ArrayBuffer(46)); c.setUint32(0, 0x02014b50, true); c.setUint16(4, 20, true); c.setUint16(6, 20, true); c.setUint16(8, 0x0800, true); c.setUint32(16, crc, true); c.setUint32(20, data.length, true); c.setUint32(24, data.length, true); c.setUint16(28, name.length, true); c.setUint32(42, off, true);
+      cen.push(new Uint8Array(c.buffer), name); off += 30 + name.length + data.length; });
+    const csz = cen.reduce((s, x) => s + x.length, 0), e = new DataView(new ArrayBuffer(22)); e.setUint32(0, 0x06054b50, true); e.setUint16(8, files.length, true); e.setUint16(10, files.length, true); e.setUint32(12, csz, true); e.setUint32(16, off, true);
+    return new Blob([...parts, ...cen, new Uint8Array(e.buffer)], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" }); };
+  K.colL = i => { let s = ""; i++; while (i) { const m = (i - 1) % 26; s = String.fromCharCode(65 + m) + s; i = Math.floor((i - 1) / 26); } return s; };
+  K.xe = s => String(s == null ? "" : s).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  K.sheetXml = (rows, widths) => `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews>`
+    + `<cols>${widths.map((w, i) => `<col min="${i + 1}" max="${i + 1}" width="${w}" customWidth="1"/>`).join("")}</cols><sheetData>`
+    + rows.map((r, ri) => `<row r="${ri + 1}">` + r.map((v, ci) => { const ref = K.colL(ci) + (ri + 1), s = ri === 0 ? ' s="1"' : (v && typeof v === "object" && v.p != null ? ' s="2"' : "");
+        if (v && typeof v === "object" && v.p != null) return `<c r="${ref}"${s}><v>${v.p}</v></c>`;
+        if (typeof v === "number" && isFinite(v)) return `<c r="${ref}"${s}><v>${v}</v></c>`;
+        return `<c r="${ref}" t="inlineStr"${s}><is><t xml:space="preserve">${K.xe(v)}</t></is></c>`; }).join("") + `</row>`).join("")
+    + `</sheetData></worksheet>`;
+  /* sheets = [{name, rows, widths}]; Zellen: Zahl, Text oder {p: 0.83} für Prozent */
+  K.xlsx = (filename, sheets) => {
+    const ct = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>${sheets.map((_, i) => `<Override PartName="/xl/worksheets/sheet${i + 1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join("")}</Types>`;
+    const files = [{ name: "[Content_Types].xml", data: ct },
+      { name: "_rels/.rels", data: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>` },
+      { name: "xl/workbook.xml", data: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets>${sheets.map((s, i) => `<sheet name="${K.xe(s.name)}" sheetId="${i + 1}" r:id="rId${i + 1}"/>`).join("")}</sheets></workbook>` },
+      { name: "xl/_rels/workbook.xml.rels", data: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${sheets.map((_, i) => `<Relationship Id="rId${i + 1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet${i + 1}.xml"/>`).join("")}<Relationship Id="rId${sheets.length + 1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>` },
+      { name: "xl/styles.xml", data: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><numFmts count="1"><numFmt numFmtId="164" formatCode="0%"/></numFmts><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font></fonts><fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill></fills><borders count="1"><border/></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="3"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1" applyAlignment="1"><alignment wrapText="1" vertical="top"/></xf><xf numFmtId="164" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/></cellXfs><cellStyles count="1"><cellStyle name="Standard" xfId="0" builtinId="0"/></cellStyles></styleSheet>` }]
+      .concat(sheets.map((s, i) => ({ name: `xl/worksheets/sheet${i + 1}.xml`, data: K.sheetXml(s.rows, s.widths) })));
+    const a = document.createElement("a"); a.href = URL.createObjectURL(K.zipStore(files)); a.download = filename; document.body.appendChild(a); a.click();
+    setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500); };
+  /* html = fertiger Berichtsinhalt; öffnet den Druckdialog (als PDF speichern) */
+  K.printHtml = (title, html) => { const w = window.open("", "_blank"); if (!w) { alert("Bitte Pop-ups erlauben, dann klappt der Druck."); return; }
+    w.document.write(`<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><title>${K.esc(title)}</title><style>@page{size:A4;margin:14mm}body{font:11pt/1.35 sans-serif;color:#000}h1{font-size:16pt;margin:0 0 6px}h2{font-size:13pt;margin:14px 0 6px}table{border-collapse:collapse;width:100%;margin-bottom:8px}td,th{border:1px solid #888;padding:3px 5px;vertical-align:top;text-align:left}th{background:#e8e8e8}</style></head><body>${html}</body></html>`);
+    w.document.close(); setTimeout(() => { w.focus(); w.print(); }, 300); };
+  /* ganzes, fertiges Dokument (A4-Seiten) in neuem Fenster drucken; das Dokument rechnet seine Schriftgrößen selbst */
+  K.printSeite = doc => { const w = window.open("", "_blank"); if (!w) { alert("Bitte Pop-ups erlauben, dann klappt der Druck."); return; }
+    w.document.write(doc); w.document.close(); setTimeout(() => { w.focus(); w.print(); }, 1800); };
+  return K;
+})();
+</script>
+
+<script>/* ===== Osterwerkstatt · Szene (Rasterbild, aus Programmcode gemalt) =====
+   Fünf Stufen, je nach freigespielten Malerhasen (0 bis 4): Bretterbude, Werkstatt, Atelier, Galerie, Designpalast.
+   Gemalt wird mit Farbverläufen, Schatten, additivem Licht und Spiegelung auf dem Boden. Keine Vektorgrafik, keine Fremdbilder. */
+const SZENE = (() => {
+  const W = 1200, HH = 340, F = 250;     /* Bildgröße und Fußbodenlinie */
+  const NAMEN = ["Bretterbude", "Werkstatt", "Atelier", "Galerie", "Designpalast"];
+  const cache = {};
+  const VX = 600, YH = 103, KK = F - YH, ZB = KK / (HH - YH);   /* Fluchtpunkt (VX, YH) auf Augenhöhe; z = 1 an der Rückwand, ZB am unteren Bildrand */
+  const fx = (X, z) => VX + X / z, fy = z => YH + KK / z;
+  const mk = seed => { let x = seed >>> 0; return () => { x = (x + 0x6D2B79F5) >>> 0; let t = x; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; };
+  const rgba = (h, a) => { const n = parseInt(h.slice(1), 16); return `rgba(${n >> 16},${(n >> 8) & 255},${n & 255},${a})`; };
+  const lg = (g, x0, y0, x1, y1, st) => { const r = g.createLinearGradient(x0, y0, x1, y1); st.forEach(([o, c]) => r.addColorStop(o, c)); return r; };
+  const rg = (g, x, y, r0, r1, st) => { const r = g.createRadialGradient(x, y, r0, x, y, r1); st.forEach(([o, c]) => r.addColorStop(o, c)); return r; };
+  const glow = (g, x, y, r, col, a) => { g.save(); g.globalCompositeOperation = "lighter"; g.fillStyle = rg(g, x, y, 0, r, [[0, rgba(col, a)], [1, rgba(col, 0)]]); g.fillRect(x - r, y - r, 2 * r, 2 * r); g.restore(); };
+  const cone = (g, x, y, w0, w1, h, col, a) => { g.save(); g.globalCompositeOperation = "lighter"; g.fillStyle = lg(g, 0, y, 0, y + h, [[0, rgba(col, a)], [1, rgba(col, 0)]]); g.beginPath(); g.moveTo(x - w0 / 2, y); g.lineTo(x + w0 / 2, y); g.lineTo(x + w1 / 2, y + h); g.lineTo(x - w1 / 2, y + h); g.closePath(); g.fill(); g.restore(); };
+  const ell = (g, x, y, rx, ry, fill) => { g.beginPath(); g.ellipse(x, y, rx, ry, 0, 0, 7); g.fillStyle = fill; g.fill(); };
+  const rr = (g, x, y, w, h, r) => { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); };
+  const schatten = (g, x, y, rx, ry, a) => ell(g, x, y, rx, ry, rg(g, x, y, 0, rx, [[0, `rgba(0,0,0,${a})`], [1, "rgba(0,0,0,0)"]]));
+
+  /* Holz: senkrechte Bretter mit Maserung, Astlöchern und Licht/Schatten an den Kanten */
+  function bretter(g, x, y, w, h, bw, cols, R, spalt) {
+    for (let bx = x; bx < x + w; bx += bw) {
+      const c = cols[Math.floor(R() * cols.length)], ww = Math.min(bw, x + w - bx);
+      g.fillStyle = lg(g, bx, 0, bx + ww, 0, [[0, "rgba(0,0,0,.35)"], [.08, "rgba(0,0,0,0)"], [.9, "rgba(0,0,0,0)"], [1, "rgba(0,0,0,.45)"]]);
+      g.fillStyle = c; g.fillRect(bx, y, ww - spalt, h);
+      g.fillStyle = lg(g, bx, 0, bx + ww, 0, [[0, "rgba(0,0,0,.4)"], [.12, "rgba(255,255,255,.06)"], [.5, "rgba(255,255,255,.1)"], [.9, "rgba(0,0,0,.05)"], [1, "rgba(0,0,0,.5)"]]); g.fillRect(bx, y, ww - spalt, h);
+      g.strokeStyle = "rgba(0,0,0,.16)"; g.lineWidth = 1;
+      for (let k = 0; k < 5; k++) { const gx = bx + 4 + R() * (ww - 8); g.beginPath(); g.moveTo(gx, y); g.bezierCurveTo(gx + 6 * (R() - .5), y + h * .3, gx - 6 * (R() - .5), y + h * .6, gx + 4 * (R() - .5), y + h); g.stroke(); }
+      if (R() < .35) { const ky = y + 20 + R() * (h - 40), kx = bx + ww * .5; ell(g, kx, ky, 5, 9, "rgba(40,22,8,.55)"); g.strokeStyle = "rgba(40,22,8,.3)"; g.beginPath(); g.ellipse(kx, ky, 9, 15, 0, 0, 7); g.stroke(); }
+    }
+  }
+  function boden(g, c1, c2, R, linien) {
+    g.fillStyle = lg(g, 0, F, 0, HH, [[0, c1], [1, c2]]); g.fillRect(0, F, W, HH - F);
+    g.strokeStyle = "rgba(0,0,0,.25)"; g.lineWidth = 1.5;
+    for (let X = -1800; X <= 1800; X += linien) { g.beginPath(); g.moveTo(fx(X, 1), F); g.lineTo(fx(X, ZB), HH); g.stroke(); }
+    g.strokeStyle = "rgba(0,0,0,.14)"; for (let z = 1 - .09; z > ZB; z -= .09) { g.beginPath(); g.moveTo(0, fy(z)); g.lineTo(W, fy(z)); g.stroke(); }
+    g.fillStyle = lg(g, 0, F, 0, F + 14, [[0, "rgba(0,0,0,.45)"], [1, "rgba(0,0,0,0)"]]); g.fillRect(0, F, W, 14);   /* Schatten an der Wand */
+  }
+  /* Spiegelung der Szene über dem Boden */
+  function spiegel(g, cv, tiefe, a) {
+    const k = cv.height / HH; g.save(); g.beginPath(); g.rect(0, F, W, tiefe); g.clip(); g.globalAlpha = a; g.translate(0, 2 * F); g.scale(1, -1);
+    g.drawImage(cv, 0, (F - tiefe) * k, cv.width, tiefe * k, 0, F - tiefe, W, tiefe); g.restore();
+    g.fillStyle = lg(g, 0, F, 0, F + tiefe, [[0, "rgba(255,255,255,.10)"], [1, "rgba(255,255,255,0)"]]); g.fillRect(0, F, W, tiefe);
+  }
+  /* Quader in Ein-Punkt-Perspektive: Vorderseite parallel zur Wand, Tiefe läuft zum Fluchtpunkt.
+     Sichtbar sind die Oberseite (liegt sie unter der Augenhöhe) und die dem Fluchtpunkt zugewandte Seite. */
+  function kiste(g, x, y, w, h, d, top, front, side) {
+    const k = 1 - d / 160, bp = (px, py) => [VX + (px - VX) * k, YH + (py - YH) * k];
+    const ftl = [x, y], ftr = [x + w, y], fbl = [x, y + h], fbr = [x + w, y + h], btl = bp(x, y), btr = bp(x + w, y), bbl = bp(x, y + h), bbr = bp(x + w, y + h);
+    const poly = (pts, fill) => { g.beginPath(); pts.forEach((p, i) => (i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1]))); g.closePath(); g.fillStyle = fill; g.fill(); g.strokeStyle = "rgba(0,0,0,.4)"; g.lineWidth = 1.3; g.stroke(); };
+    if (x > VX) poly([ftl, fbl, bbl, btl], side); else if (x + w < VX) poly([ftr, fbr, bbr, btr], side);
+    if (y > YH) poly([ftl, ftr, btr, btl], top);
+    g.fillStyle = front; g.fillRect(x, y, w, h); g.fillStyle = lg(g, 0, y, 0, y + h, [[0, "rgba(255,255,255,.14)"], [1, "rgba(0,0,0,.3)"]]); g.fillRect(x, y, w, h);
+    g.strokeStyle = "rgba(0,0,0,.45)"; g.lineWidth = 1.5; g.strokeRect(x, y, w, h);
+  }
+  /* Fliesenboden in Perspektive */
+  function fliesen(g, T, c1, c2) {
+    const dz = T / 650;
+    for (let z0 = 1; z0 > ZB - .001; z0 -= dz) { const z1 = Math.max(ZB, z0 - dz), j = Math.round((1 - z0) / dz);
+      for (let i = -16; i < 16; i++) { g.fillStyle = (i + j) % 2 ? c1 : c2; g.beginPath(); g.moveTo(fx(i * T, z0), fy(z0)); g.lineTo(fx((i + 1) * T, z0), fy(z0)); g.lineTo(fx((i + 1) * T, z1), fy(z1)); g.lineTo(fx(i * T, z1), fy(z1)); g.closePath(); g.fill(); } }
+    g.fillStyle = lg(g, 0, F, 0, HH, [[0, "rgba(0,0,0,.25)"], [.15, "rgba(0,0,0,0)"], [1, "rgba(0,0,0,.2)"]]); g.fillRect(0, F, W, HH - F);
+  }
+  function ei(g, x, y, s, c1, c2, glanz) {   /* 3D-Ei mit Licht oben links, Schatten unten rechts */
+    g.save(); g.translate(x, y); g.scale(s, s); g.beginPath(); g.moveTo(0, -22); g.bezierCurveTo(14, -22, 21, 2, 21, 12); g.bezierCurveTo(21, 26, 11, 33, 0, 33); g.bezierCurveTo(-11, 33, -21, 26, -21, 12); g.bezierCurveTo(-21, 2, -14, -22, 0, -22); g.closePath();
+    g.fillStyle = rg(g, -8, -4, 2, 38, [[0, c1], [1, c2]]); g.shadowColor = "rgba(0,0,0,.45)"; g.shadowBlur = 8; g.shadowOffsetY = 4; g.fill(); g.shadowColor = "transparent";
+    g.fillStyle = rg(g, 6, 14, 6, 34, [[0, "rgba(0,0,0,0)"], [1, "rgba(0,0,0,.35)"]]); g.fill();
+    if (glanz) { g.save(); g.translate(-8, -8); g.rotate(-.5); ell(g, 0, 0, 4.5, 9, rg(g, 0, 0, 0, 9, [[0, "rgba(255,255,255,.95)"], [1, "rgba(255,255,255,0)"]])); g.restore(); }
+    g.restore();
+  }
+  function lampe(g, x, y1, farbe, schirm, a) {
+    g.strokeStyle = "#222"; g.lineWidth = 2; g.beginPath(); g.moveTo(x, 0); g.lineTo(x, y1); g.stroke();
+    glow(g, x, y1 + 14, 120, farbe, a); cone(g, x, y1 + 14, 40, 260, 230, farbe, a * .55);
+    g.fillStyle = lg(g, x - 30, 0, x + 30, 0, [[0, schirm[0]], [.5, schirm[1]], [1, schirm[0]]]); g.beginPath(); g.moveTo(x - 10, y1 - 6); g.lineTo(x + 10, y1 - 6); g.lineTo(x + 32, y1 + 16); g.lineTo(x - 32, y1 + 16); g.closePath(); g.fill();
+    ell(g, x, y1 + 17, 14, 7, rgba(farbe, .95));
+  }
+  function topf(g, x, y, c, blume) {
+    g.fillStyle = lg(g, x - 16, 0, x + 16, 0, [[0, "#7a3a22"], [.4, "#c46a45"], [1, "#6a2f1c"]]); g.beginPath(); g.moveTo(x - 16, y - 26); g.lineTo(x + 16, y - 26); g.lineTo(x + 11, y); g.lineTo(x - 11, y); g.closePath(); g.fill();
+    ell(g, x, y - 26, 16, 4.5, "#3c2414");
+    for (let i = 0; i < 3; i++) { const bx = x + (i - 1) * 9, by = y - 56 - (i % 2) * 8; g.strokeStyle = "#3f8a3a"; g.lineWidth = 3; g.beginPath(); g.moveTo(bx, y - 26); g.lineTo(bx, by); g.stroke(); ell(g, bx, by, 6.5, 9, rg(g, bx - 2, by - 3, 1, 9, [[0, "#fff"], [.3, c], [1, "#00000055"]])); }
+  }
+  function farbtopf(g, x, y, c) {
+    g.fillStyle = lg(g, x - 13, 0, x + 13, 0, [[0, "#555"], [.35, "#d8dde2"], [1, "#4a4f55"]]); g.fillRect(x - 13, y - 22, 26, 22); ell(g, x, y, 13, 4, "#3a3f45"); ell(g, x, y - 22, 13, 4.5, c);
+    ell(g, x - 4, y - 23, 4, 1.4, "rgba(255,255,255,.7)"); g.fillStyle = c; g.beginPath(); g.moveTo(x - 13, y - 22); g.lineTo(x - 11, y - 14); g.lineTo(x - 9, y - 22); g.fill();
+  }
+  function funkeln(g, x, y, r, a) {
+    g.save(); g.globalCompositeOperation = "lighter"; glow(g, x, y, r * 2.2, "#fff6c8", a * .5); g.fillStyle = `rgba(255,250,220,${a})`;
+    g.beginPath(); g.moveTo(x, y - r); g.quadraticCurveTo(x, y, x + r * .22, y - r * .22); g.quadraticCurveTo(x, y, x + r, y); g.quadraticCurveTo(x, y, x + r * .22, y + r * .22); g.quadraticCurveTo(x, y, x, y + r); g.quadraticCurveTo(x, y, x - r * .22, y + r * .22); g.quadraticCurveTo(x, y, x - r, y); g.quadraticCurveTo(x, y, x - r * .22, y - r * .22); g.quadraticCurveTo(x, y, x, y - r); g.fill(); g.restore();
+  }
+  const schild = (g, x, y, w, txt, drehung, c1, c2, txtc) => {
+    g.save(); g.translate(x, y); g.rotate(drehung); g.shadowColor = "rgba(0,0,0,.5)"; g.shadowBlur = 10; g.shadowOffsetY = 5;
+    g.fillStyle = lg(g, 0, -20, 0, 22, [[0, c1], [1, c2]]); rr(g, -w / 2, -20, w, 42, 4); g.fill(); g.shadowColor = "transparent";
+    g.strokeStyle = "rgba(0,0,0,.4)"; g.lineWidth = 2; g.stroke(); g.fillStyle = txtc; g.font = "700 25px Georgia,serif"; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText(txt, 0, 2);
+    ell(g, -w / 2 + 8, 0, 2.5, 2.5, "#999"); ell(g, w / 2 - 8, 0, 2.5, 2.5, "#999"); g.restore();
+  };
+
+  /* ---------------- Stufe 0: Bretterbude ---------------- */
+  function s0(g, cv) {
+    const R = mk(3);
+    g.fillStyle = "#1a120b"; g.fillRect(0, 0, W, HH);
+    bretter(g, 0, 0, W, F, 62, ["#5b4129", "#4a3421", "#664a2e", "#3f2c1b"], R, 4);
+    for (let i = 0; i < 9; i++) { const x = 62 * Math.floor(R() * 19) + 58; g.fillStyle = lg(g, 0, 0, 0, F, [[0, "rgba(255,226,150,.0)"], [.15, "rgba(255,226,150,.85)"], [1, "rgba(255,226,150,.15)"]]); g.fillRect(x, 0, 4, F); }
+    boden(g, "#3a2a1a", "#1b130b", R, 70);
+    for (let i = 0; i < 6; i++) { const x = 150 + i * 190 + R() * 40; g.save(); g.globalCompositeOperation = "lighter"; g.fillStyle = lg(g, x, F, x - 140, HH, [[0, "rgba(255,226,150,.25)"], [1, "rgba(255,226,150,.02)"]]); g.beginPath(); g.moveTo(x, F); g.lineTo(x + 6, F); g.lineTo(x - 134, HH); g.lineTo(x - 146, HH); g.closePath(); g.fill(); g.restore(); }
+    g.save(); g.translate(150, 112); g.rotate(-.06); g.fillStyle = lg(g, 0, 0, 0, 12, [[0, "#8a6a42"], [1, "#4a321c"]]); g.shadowColor = "rgba(0,0,0,.6)"; g.shadowBlur = 8; g.shadowOffsetY = 6; g.fillRect(0, 0, 240, 12); g.shadowColor = "transparent"; farbtopf(g, 40, 0, "#8a2a2a"); farbtopf(g, 110, 0, "#2a4a8a"); g.restore();
+    kiste(g, 860, 196, 90, 56, 36, "#9a784a", "#6a4a2a", "#4a3220"); kiste(g, 975, 214, 70, 38, 30, "#8a6a40", "#5a3e22", "#3e2a18"); kiste(g, 880, 150, 50, 42, 22, "#a58250", "#6e4e2c", "#4e3720");
+    schatten(g, 910, 254, 110, 12, .5); schatten(g, 1000, 254, 60, 8, .4);
+    g.fillStyle = lg(g, 420, 0, 520, 0, [[0, "#5a5a5a"], [.4, "#c9ccd0"], [1, "#4a4a4a"]]); g.beginPath(); g.moveTo(420, 190); g.lineTo(520, 190); g.lineTo(508, 250); g.lineTo(432, 250); g.closePath(); g.fill(); ell(g, 470, 190, 50, 8, "#222"); ell(g, 470, 250, 38, 6, "rgba(0,0,0,.5)");
+    schild(g, 640, 64, 360, "OSTERWERKSTATT", -.03, "#8a6a42", "#5b4129", "#2a1c10"); g.save(); g.fillStyle = "#f6e2a8"; g.font = "italic 17px Georgia,serif"; g.textAlign = "center"; g.fillText("(Baustelle · bitte nicht stören)", 640, 104); g.restore();
+    g.strokeStyle = "rgba(230,230,230,.35)"; g.lineWidth = 1; for (let k = 1; k < 7; k++) { g.beginPath(); g.moveTo(0, 0); g.quadraticCurveTo(k * 8, k * 10, 70, k * 11); g.stroke(); g.beginPath(); g.moveTo(0, 0); g.lineTo(k * 12, 80 - k * 6); g.stroke(); }
+    lampe(g, 640, 138, "#ffd27a", ["#2a2a2a", "#555"], .55);
+    g.save(); g.globalCompositeOperation = "lighter"; ell(g, 640, 152, 7, 7, "rgba(255,240,180,.95)"); g.restore();
+    spiegel(g, cv, 50, .07);
+  }
+  /* ---------------- Stufe 1: Werkstatt ---------------- */
+  function s1(g, cv) {
+    const R = mk(5);
+    bretter(g, 0, 0, W, F, 74, ["#c49a5c", "#b98d50", "#cfa466", "#ad8348"], R, 2);
+    g.fillStyle = lg(g, 0, 0, 0, F, [[0, "rgba(255,240,200,.0)"], [1, "rgba(0,0,0,.28)"]]); g.fillRect(0, 0, W, F);
+    boden(g, "#7a5a34", "#40301c", R, 58);
+    g.save(); g.shadowColor = "rgba(0,0,0,.6)"; g.shadowBlur = 14; g.shadowOffsetY = 6; g.fillStyle = "#6a4a28"; rr(g, 70, 30, 240, 150, 6); g.fill(); g.restore();
+    g.fillStyle = lg(g, 0, 40, 0, 170, [[0, "#9fd8ff"], [.7, "#e8f6ff"], [1, "#a8d98a"]]); g.fillRect(84, 44, 212, 122); ell(g, 230, 80, 22, 22, rg(g, 230, 80, 2, 24, [[0, "#fff"], [1, "rgba(255,240,150,.0)"]]));
+    g.save(); g.beginPath(); g.rect(84, 44, 212, 122); g.clip(); ell(g, 140, 170, 100, 40, "#7bbf5a"); ell(g, 260, 176, 120, 40, "#68ad4a"); g.restore();
+    g.fillStyle = "#6a4a28"; g.fillRect(186, 44, 6, 122); g.fillRect(84, 100, 212, 6); g.fillStyle = "rgba(255,255,255,.28)"; g.beginPath(); g.moveTo(84, 44); g.lineTo(180, 44); g.lineTo(84, 120); g.closePath(); g.fill();
+    g.save(); g.globalCompositeOperation = "lighter"; g.fillStyle = lg(g, 100, 50, 520, 250, [[0, "rgba(255,244,190,.5)"], [1, "rgba(255,244,190,0)"]]); g.beginPath(); g.moveTo(90, 50); g.lineTo(290, 50); g.lineTo(640, F); g.lineTo(350, F); g.closePath(); g.fill(); g.restore();
+    topf(g, 140, 182, "#ff6f91"); topf(g, 240, 182, "#ffd23f");
+    schatten(g, 560, 252, 230, 12, .5);
+    g.fillStyle = "#4a321c"; g.fillRect(380, 170, 22, 80); g.fillRect(718, 170, 22, 80);
+    kiste(g, 350, 174, 440, 26, 46, "#e4bd7e", "#b78a50", "#8a6a3a");
+    [["#e63946", 430], ["#ffd23f", 480], ["#4895ef", 530], ["#6bbf59", 580]].forEach(([c, x]) => farbtopf(g, x, 164, c));
+    ei(g, 640, 142, .55, "#fff6dd", "#e0a0a8", true); ei(g, 680, 148, .5, "#e8f0ff", "#8aa8e8", true);
+    g.fillStyle = "#c98b2b"; g.fillRect(716, 120, 12, 30); for (let i = 0; i < 3; i++) { g.strokeStyle = ["#333", "#7a3a1a", "#555"][i]; g.lineWidth = 3; g.beginPath(); g.moveTo(718 + i * 3, 122); g.lineTo(716 + i * 6 - 8, 96 - i * 4); g.stroke(); }
+    g.fillStyle = "#6a4a28"; g.fillRect(880, 60, 230, 120); g.fillStyle = "rgba(0,0,0,.25)"; for (let i = 0; i < 8; i++) for (let j = 0; j < 4; j++) ell(g, 900 + i * 28, 80 + j * 28, 2.5, 2.5, "rgba(0,0,0,.45)");
+    for (let i = 0; i < 5; i++) { const x = 905 + i * 42; g.strokeStyle = "#2a1c10"; g.lineWidth = 3; g.beginPath(); g.moveTo(x, 80); g.lineTo(x, 130); g.stroke(); ell(g, x, 142, 5, 14, ["#e63946", "#4895ef", "#ffd23f", "#6bbf59", "#9b5de5"][i]); }
+    lampe(g, 450, 100, "#ffe8a8", ["#2f6f4e", "#58a87e"], .5); lampe(g, 760, 90, "#ffe8a8", ["#2f6f4e", "#58a87e"], .5);
+    schild(g, 600, 52, 380, "Osterwerkstatt", .0, "#e8c987", "#b78a50", "#3a2410");
+    g.fillStyle = "rgba(255,255,255,.07)"; g.fillRect(0, F, W, 40); spiegel(g, cv, 60, .12);
+  }
+  /* ---------------- Stufe 2: Atelier ---------------- */
+  function s2(g, cv) {
+    const R = mk(9);
+    g.fillStyle = lg(g, 0, 0, 0, F, [[0, "#fff8e0"], [1, "#f2e6c4"]]); g.fillRect(0, 0, W, F);
+    g.fillStyle = lg(g, 0, 150, 0, F, [[0, "#b8e0c4"], [1, "#8cc6a0"]]); g.fillRect(0, 150, W, F - 150); g.fillStyle = "#fff"; g.fillRect(0, 148, W, 5); g.fillStyle = "rgba(0,0,0,.15)"; g.fillRect(0, 153, W, 3);
+    for (let x = 30; x < W; x += 60) { g.strokeStyle = "rgba(255,255,255,.45)"; g.lineWidth = 2; rr(g, x, 168, 46, 70, 4); g.stroke(); }
+    g.save(); g.shadowColor = "rgba(0,0,0,.45)"; g.shadowBlur = 16; g.shadowOffsetY = 6; g.fillStyle = "#fff"; g.beginPath(); g.moveTo(420, F - 20); g.lineTo(420, 80); g.arc(540, 80, 120, Math.PI, 0); g.lineTo(660, F - 20); g.closePath(); g.fill(); g.restore();
+    g.save(); g.beginPath(); g.moveTo(432, F - 20); g.lineTo(432, 80); g.arc(540, 80, 108, Math.PI, 0); g.lineTo(648, F - 20); g.closePath(); g.clip();
+    g.fillStyle = lg(g, 0, 0, 0, 230, [[0, "#7ec8ff"], [1, "#e0f4ff"]]); g.fillRect(420, 0, 240, 250); ell(g, 580, 70, 30, 30, rg(g, 580, 70, 2, 34, [[0, "#fff"], [.5, "#fff3a0"], [1, "rgba(255,240,140,0)"]]));
+    ell(g, 500, 220, 200, 60, "#6bbf59"); ell(g, 640, 235, 180, 55, "#58a847"); for (let i = 0; i < 9; i++) { const x = 440 + i * 24, y = 205 + (i % 3) * 8; g.strokeStyle = "#3f8a3a"; g.lineWidth = 2; g.beginPath(); g.moveTo(x, y + 14); g.lineTo(x, y); g.stroke(); ell(g, x, y - 3, 5, 7, ["#ff6f91", "#ffd23f", "#fff", "#9b5de5"][i % 4]); }
+    g.restore(); g.fillStyle = "rgba(255,255,255,.5)"; g.fillRect(538, 70, 4, 160); g.fillRect(432, 120, 216, 4);
+    const vorhang = (x, dir) => { g.fillStyle = lg(g, x, 0, x + dir * 70, 0, [[0, "#f6a6b8"], [.25, "#ffd0da"], [.5, "#e88aa0"], [.75, "#ffd0da"], [1, "#d8708a"]]); g.beginPath(); g.moveTo(x, 20); g.lineTo(x + dir * 80, 20); g.quadraticCurveTo(x + dir * 50, 120, x + dir * 90, F - 20); g.lineTo(x, F - 20); g.closePath(); g.fill(); };
+    vorhang(412, -1); vorhang(668, 1);
+    g.save(); g.globalCompositeOperation = "lighter"; g.fillStyle = lg(g, 440, 80, 700, F, [[0, "rgba(255,246,190,.55)"], [1, "rgba(255,246,190,0)"]]); g.beginPath(); g.moveTo(430, 60); g.lineTo(650, 60); g.lineTo(980, F); g.lineTo(520, F); g.closePath(); g.fill(); g.restore();
+    boden(g, "#d9b27a", "#a47a44", R, 50);
+    for (let y = F; y < HH; y += 18) { g.fillStyle = `rgba(255,255,255,${.04 + (y - F) / 1200})`; g.fillRect(0, y, W, 2); }
+    ell(g, 600, 300, 260, 28, rg(g, 600, 300, 10, 260, [[0, "#ff9fb4"], [.5, "#f67b98"], [1, "rgba(246,123,152,0)"]]));
+    const staffelei = (x, c1, c2) => { g.strokeStyle = "#5a3a1c"; g.lineWidth = 6; g.lineCap = "round"; g.beginPath(); g.moveTo(x - 52, F + 6); g.lineTo(x - 8, 70); g.moveTo(x + 52, F + 6); g.lineTo(x + 8, 70); g.moveTo(x, F + 6); g.lineTo(x, 110); g.stroke(); schatten(g, x, F + 8, 70, 9, .4);
+      g.save(); g.shadowColor = "rgba(0,0,0,.4)"; g.shadowBlur = 8; g.shadowOffsetY = 4; g.fillStyle = "#fffdf5"; g.fillRect(x - 55, 88, 110, 100); g.restore(); g.fillStyle = lg(g, x - 55, 88, x + 55, 188, [[0, c1], [1, c2]]); g.fillRect(x - 46, 97, 92, 82); ei(g, x, 130, 1.1, "#fff", c2, true); };
+    staffelei(180, "#cfeaff", "#4895ef"); staffelei(900, "#ffe9a8", "#f4a261");
+    g.strokeStyle = "rgba(60,40,20,.55)"; g.lineWidth = 2; g.beginPath(); g.moveTo(0, 14); g.quadraticCurveTo(300, 60, 600, 24); g.quadraticCurveTo(900, 60, 1200, 14); g.stroke();
+    ["#ff6f91", "#ffd23f", "#6bbf59", "#4895ef", "#9b5de5", "#f4a261"].forEach((c, i) => { for (let k = 0; k < 4; k++) { const t = (i * 4 + k) / 24, x = t * 1200, y = 14 + Math.sin(t * Math.PI * 2 + .6) * 22 + 22; g.fillStyle = c; g.beginPath(); g.moveTo(x - 14, y - 8); g.lineTo(x + 14, y - 8); g.lineTo(x, y + 26); g.closePath(); g.fill(); g.fillStyle = "rgba(255,255,255,.3)"; g.beginPath(); g.moveTo(x - 14, y - 8); g.lineTo(x, y - 8); g.lineTo(x - 4, y + 18); g.closePath(); g.fill(); } });
+    topf(g, 60, 238, "#ff6f91"); topf(g, 1120, 238, "#ffd23f");
+    spiegel(g, cv, 70, .2);
+  }
+  /* ---------------- Stufe 3: Galerie ---------------- */
+  function s3(g, cv) {
+    const R = mk(13);
+    g.fillStyle = lg(g, 0, 0, 0, F, [[0, "#1b4a56"], [1, "#0f2f3a"]]); g.fillRect(0, 0, W, F);
+    for (let x = 30; x < W; x += 60) for (let y = 20; y < F; y += 60) { g.fillStyle = "rgba(255,255,255,.035)"; ell(g, x + (y % 120 ? 30 : 0), y, 14, 22, "rgba(255,255,255,.035)"); }
+    g.fillStyle = "#f4ead0"; g.fillRect(0, F - 22, W, 22); g.fillStyle = lg(g, 0, F - 22, 0, F, [[0, "rgba(255,255,255,.6)"], [1, "rgba(0,0,0,.25)"]]); g.fillRect(0, F - 22, W, 22);
+    for (let y = 0; y < 16; y++) { g.fillStyle = y % 2 ? "#f1f1ec" : "#2b3a40"; }
+    fliesen(g, 110, "#eef1f2", "#5c6c74");
+    const rahmen = (x, y, w, h, c1, c2) => { g.save(); g.shadowColor = "rgba(0,0,0,.6)"; g.shadowBlur = 14; g.shadowOffsetY = 8; g.fillStyle = lg(g, x, y, x + w, y + h, [[0, "#fff0a0"], [.3, "#c9962e"], [.6, "#f6d878"], [1, "#8a6a1c"]]); g.fillRect(x - 10, y - 10, w + 20, h + 20); g.restore(); g.fillStyle = "#3a2a0c"; g.fillRect(x - 3, y - 3, w + 6, h + 6); g.fillStyle = lg(g, x, y, x + w, y + h, [[0, c1], [1, c2]]); g.fillRect(x, y, w, h);
+      ei(g, x + w / 2, y + h / 2 - 8, Math.min(w, h) / 60, "#fff", c2, true); g.fillStyle = lg(g, x, y, x + w, y + h, [[0, "rgba(255,255,255,.35)"], [.4, "rgba(255,255,255,0)"], [1, "rgba(255,255,255,0)"]]); g.fillRect(x, y, w, h);
+      g.fillStyle = "#b8902a"; g.fillRect(x + w / 2 - 22, y - 30, 44, 8); cone(g, x + w / 2, y - 22, 20, w + 60, h + 60, "#ffe9b0", .35); };
+    rahmen(110, 70, 130, 120, "#ffd0e0", "#e0457a"); rahmen(330, 60, 170, 130, "#cfeaff", "#2a78d8"); rahmen(700, 60, 170, 130, "#e6ffd0", "#4aa83a"); rahmen(960, 70, 130, 120, "#ffe9a8", "#e8902a");
+    const sockel = (x, hoehe, c) => { schatten(g, x, F + 6, 70, 9, .45); kiste(g, x - 36, F - hoehe, 72, hoehe, 22, "#ffffff", "#e4e8ea", "#b4bcc2");
+      ei(g, x, F - hoehe - 36, 1.2, "#fff", c, true); g.save(); g.globalAlpha = .18; g.fillStyle = "#cfeaff"; rr(g, x - 30, F - hoehe - 76, 60, 76, 26); g.fill(); g.restore(); cone(g, x, 0, 12, 170, F - hoehe - 40, "#fff2c0", .35); };
+    sockel(600, 60, "#9b5de5"); sockel(250, 44, "#f4a261"); sockel(950, 44, "#2a9d8f");
+    for (const x of [430, 800]) { g.fillStyle = lg(g, x - 4, 0, x + 4, 0, [[0, "#8a6a1c"], [.5, "#ffe58a"], [1, "#8a6a1c"]]); g.fillRect(x - 4, F - 56, 8, 58); ell(g, x, F - 58, 8, 8, "#ffe58a"); ell(g, x, F + 3, 16, 5, "#a47a20"); }
+    g.strokeStyle = "#b3202c"; g.lineWidth = 6; g.beginPath(); g.moveTo(430, F - 50); g.quadraticCurveTo(615, F - 20, 800, F - 50); g.stroke(); g.strokeStyle = "rgba(255,160,160,.6)"; g.lineWidth = 2; g.beginPath(); g.moveTo(430, F - 52); g.quadraticCurveTo(615, F - 22, 800, F - 52); g.stroke();
+    spiegel(g, cv, 90, .3);
+  }
+  /* ---------------- Stufe 4: Designpalast ---------------- */
+  function s4(g, cv) {
+    const R = mk(21);
+    g.fillStyle = lg(g, 0, 0, 0, F, [[0, "#3a1d6a"], [.5, "#7a3a8a"], [1, "#f0a8a0"]]); g.fillRect(0, 0, W, F);
+    g.save(); g.beginPath(); g.moveTo(180, F); g.lineTo(180, 120); g.arc(600, 120, 420, Math.PI, 0); g.lineTo(1020, F); g.closePath(); g.clip();
+    g.fillStyle = lg(g, 0, 0, 0, F, [[0, "#5a3a9a"], [.45, "#d078a8"], [1, "#ffc890"]]); g.fillRect(180, 0, 840, F); glow(g, 600, 70, 300, "#fff0b0", .5);
+    g.save(); g.globalCompositeOperation = "lighter"; for (let i = 0; i < 16; i++) { const a = i / 16 * Math.PI * 2; g.fillStyle = "rgba(255,250,210,.09)"; g.beginPath(); g.moveTo(600, 60); g.lineTo(600 + Math.cos(a - .05) * 700, 60 + Math.sin(a - .05) * 700); g.lineTo(600 + Math.cos(a + .05) * 700, 60 + Math.sin(a + .05) * 700); g.closePath(); g.fill(); } g.restore();
+    g.strokeStyle = "rgba(255,230,160,.55)"; g.lineWidth = 4; for (let i = -6; i <= 6; i++) { g.beginPath(); g.moveTo(600, 120); g.lineTo(600 + i * 90, -300 + 0); g.stroke(); } for (let r = 120; r < 560; r += 120) { g.beginPath(); g.arc(600, 120, r, Math.PI, 0); g.stroke(); }
+    g.restore();
+    const saeule = x => { g.save(); g.shadowColor = "rgba(0,0,0,.6)"; g.shadowBlur = 16; g.shadowOffsetX = x < 600 ? 8 : -8; g.fillStyle = lg(g, x - 34, 0, x + 34, 0, [[0, "#7a5a14"], [.25, "#ffe58a"], [.45, "#fff7c8"], [.7, "#c9962e"], [1, "#6a4a0e"]]); g.fillRect(x - 34, 60, 68, F - 60); g.restore();
+      for (let k = -2; k <= 2; k++) { g.fillStyle = "rgba(60,40,0,.25)"; g.fillRect(x + k * 12 - 2, 78, 3, F - 100); } g.fillStyle = lg(g, 0, 40, 0, 70, [[0, "#fff0a0"], [1, "#a47a20"]]); g.fillRect(x - 46, 44, 92, 24); g.fillRect(x - 44, F - 22, 88, 22); };
+    saeule(100); saeule(1100); saeule(310); saeule(890);
+    g.fillStyle = lg(g, 0, 0, 0, 44, [[0, "#8a6a1c"], [1, "#ffe58a"]]); g.fillRect(0, 20, W, 24);
+    fliesen(g, 120, "#f7f2e8", "#c8bfae");
+    g.fillStyle = lg(g, 0, F, 0, HH, [[0, "#c02030"], [1, "#7a1020"]]); g.beginPath(); g.moveTo(fx(-150, 1), F); g.lineTo(fx(150, 1), F); g.lineTo(fx(150, ZB), HH); g.lineTo(fx(-150, ZB), HH); g.closePath(); g.fill();
+    g.strokeStyle = "#ffe58a"; g.lineWidth = 3; g.beginPath(); g.moveTo(fx(-150, 1), F); g.lineTo(fx(-150, ZB), HH); g.moveTo(fx(150, 1), F); g.lineTo(fx(150, ZB), HH); g.stroke();
+    glow(g, 600, F - 60, 180, "#ffd86a", .6); schatten(g, 600, F + 4, 90, 10, .5);
+    kiste(g, 556, F - 58, 88, 58, 24, "#fff2b0", "#d9aa3a", "#a47a1c");
+    ei(g, 600, F - 122, 2.3, "#fff7c8", "#c9962e", true); glow(g, 585, F - 150, 60, "#ffffff", .5);
+    g.strokeStyle = "#ffe58a"; g.lineWidth = 3; g.beginPath(); g.moveTo(600, 0); g.lineTo(600, 40); g.stroke();
+    for (let i = 0; i < 7; i++) { const a = -1.2 + i * .4, x = 600 + Math.sin(a) * 130, y = 60 + Math.cos(a) * 30 + 30; g.strokeStyle = "#e8c860"; g.lineWidth = 2; g.beginPath(); g.moveTo(600, 40); g.lineTo(x, y); g.stroke(); for (let k = 0; k < 3; k++) { const cx = x, cy = y + k * 14; g.fillStyle = rg(g, cx - 2, cy - 2, 0, 9, [[0, "#fff"], [.5, "#cfe8ff"], [1, "#7aa8e0"]]); g.beginPath(); g.moveTo(cx, cy - 8); g.lineTo(cx + 6, cy); g.lineTo(cx, cy + 8); g.lineTo(cx - 6, cy); g.closePath(); g.fill(); } }
+    glow(g, 600, 70, 110, "#fff2b0", .45);
+    for (let i = 0; i < 26; i++) funkeln(g, 120 + R() * 960, 40 + R() * 200, 5 + R() * 8, .4 + R() * .5);
+    spiegel(g, cv, 100, .42);
+  }
+
+  const STUFEN = [s0, s1, s2, s3, s4];
+  const BX = [250, 520, 800, 1000];
+  function zeichne(stufe) {
+    const cv = document.createElement("canvas"); cv.width = W; cv.height = HH; const g = cv.getContext("2d");
+    STUFEN[stufe](g, cv);
+    g.font = '44px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif'; g.textAlign = "center"; g.textBaseline = "alphabetic";
+    for (let i = 0; i < stufe; i++) { const x = BX[i], y = F + 44; schatten(g, x, y + 3, 30, 6, .5); g.save(); g.shadowColor = "rgba(0,0,0,.4)"; g.shadowBlur = 8; g.shadowOffsetY = 4; g.fillText("🐰", x, y); g.restore(); glow(g, x - 10, y - 30, 40, "#fff", .08); }
+    g.save(); g.fillStyle = rg(g, 600, 170, 200, 720, [[0, "rgba(0,0,0,0)"], [1, `rgba(0,0,0,${stufe < 2 ? .6 : .38})`]]); g.fillRect(0, 0, W, HH); g.restore();
+    return cv;
+  }
+  /* Szene in alle Zeichenflächen mit class "szene" im Element einsetzen */
+  function einsetzen(root, stufe) {
+    if (!root) return; stufe = Math.max(0, Math.min(4, stufe | 0));
+    root.querySelectorAll("canvas.szene").forEach(c => {
+      if (c.width !== W) { c.width = W; c.height = HH; }
+      if (c.dataset.stufe === String(stufe)) return;
+      const neu = c.dataset.stufe !== undefined; c.dataset.stufe = String(stufe);
+      if (!cache[stufe]) cache[stufe] = zeichne(stufe);
+      c.getContext("2d").drawImage(cache[stufe], 0, 0);
+      if (neu) { c.classList.remove("wechsel"); void c.offsetWidth; c.classList.add("wechsel"); }
+    });
+  }
+  return { einsetzen, NAMEN, zeichne };
+})();
+
+/* ===== Osterwerkstatt · Rettet Ostern (Spielkern) =====
+   Eine Datei für Leitstelle (Lehrkraft-Datei) und Schülerdatei. Die Leitstelle ist die Datenbank: Sie kennt Rätsel und Lösungen,
+   prüft jede Abgabe, führt die gemeinsame Eierwand und steuert die Malerhasen.
+   Die Schülerdatei ist eine leere Hülle: Rätselkarten und Texte kommen von der Leitstelle.
+
+   Ablauf eines Teams (2 bis 4 Kinder): wählen (Ei-Rätsel oder Hasen-Hilfe) -> Rätsel lösen (jedes Kind hat eigene Karten,
+   Karte i liegt bei Kind (i + Rätselnummer) mod n) -> bei Ei: ein Kind bemalt es -> Ei kommt an die Wand der Klasse.
+   Hasen-Hilfe bringt Möhren: Malerhasen malen nur mit Möhren selbst Eier. Neue Hasen werden durch den Wand-Fortschritt freigespielt. */
+const OW = (() => {
+  const K = KERN;
+  const ROLLE = document.body.dataset.rolle;
+  const PFX = "ost-";
+  const $ = id => document.getElementById(id);
+  const esc = K.esc;
+  const SOLO = /[?&]solo\b/.test(location.search);
+  const norm = s => String(s == null ? "" : s).normalize("NFC").replace(/\s+/g, " ").trim();
+  const gross = s => norm(s).toUpperCase().replace(/[^A-ZÄÖÜ0-9-]/g, "");
+  const rnd = n => Math.floor(Math.random() * n);
+  const mmss = s => { s = Math.max(0, Math.round(s)); return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); };
+  const DATEN = (typeof DATEN0 !== "undefined") ? DATEN0 : {};
+  const STUFEN = [8, 10, 12];             /* Eier je Team: leicht, normal, schwer */
+  const SCHWELLEN = [0.15, 0.35, 0.55, 0.75];   /* Anteil der Wand, ab dem Malerhase 1 bis 4 frei wird */
+  const MOEHREN_MAX = 10, MOEHREN_PLUS = 4, ZERFALL = 60, TAKT = 180;
+  const SOLO_ZIEL = 12;
+
+  /* =====================================================================
+     LEITSTELLE (Host): Zustand und Regeln
+     ===================================================================== */
+  const H = { code: "", net: null, solo: false, spieler: {}, adressen: {}, von2pid: {}, teams: [], gestartet: false, pause: false, ende: false, gerettet: false,
+    groesse: 3, minuten: 45, stufe: 1, ziel: 0, eier: [], hasen: 0, moehren: 0, moehrenT: 0, takt: 0, rest: 0, runde: 1, webadr: "", fehler: "", beamer: false, meld: null };
+  try { H.webadr = localStorage.getItem("ow_webadr") || ""; } catch (e) { /* ohne Speicher */ }
+  const SP = {};     /* Probe-Modus: Spieler-Instanzen nach pid */
+  let SCHUELER = null;
+  const spielerListe = () => Object.keys(H.spieler);
+  const hasenNamen = () => (DATEN.texte && DATEN.texte.hasen) || ["Hoppel", "Flocke", "Pünktchen", "Schnuppel"];
+  const bemalt = () => H.eier.length;
+
+  function teamGroessen(N, S) {
+    const nT = Math.max(Math.ceil(N / 4), Math.round(N / S), 1), g = [];
+    for (let i = 0; i < nT; i++) g.push(Math.floor(N / nT) + (i < N % nT ? 1 : 0));
+    return g;
+  }
+  function pidsOnline() { return spielerListe().filter(p => H.spieler[p].online !== false); }
+  function teamsBilden() {
+    const pids = K.shuffle(pidsOnline());
+    const gr = teamGroessen(pids.length, H.groesse), tn = DATEN.texte.teamnamen, te = DATEN.texte.teamemoji, off = rnd(tn.length);
+    H.teams = []; let pos = 0;
+    Object.values(H.spieler).forEach(s => { s.team = -1; s.eier = 0; s.hilfen = 0; });
+    gr.forEach((n, i) => {
+      const mit = pids.slice(pos, pos + n); pos += n;
+      const t = { nr: i + 1, name: tn[(off + i) % tn.length], emoji: te[(off + i) % te.length], mitglieder: mit, n, phase: "wahl", art: null, inst: null, versuche: 0, hinweis: "",
+        anders: false, eiNr: 0, eier: 0, hilfen: 0, queue: K.shuffle((DATEN.raetsel || []).map((_, k) => k)), qpos: 0, seit: Date.now(), malerPid: null };
+      H.teams.push(t); mit.forEach(p => { H.spieler[p].team = i; });
+    });
+    H.ziel = H.solo ? SOLO_ZIEL : Math.max(8, H.teams.length * STUFEN[H.stufe]);
+    H.eier = []; H.hasen = 0; H.moehren = 0; H.moehrenT = 0; H.takt = 0; H.ende = false; H.gerettet = false; H.meld = null;
+    H.rest = H.solo ? 0 : H.minuten * 60;
+  }
+  function nachzuegler(pid) {    /* spät angemeldet: kleinstes Team mit weniger als 4 Kindern */
+    const sp = H.spieler[pid]; if (sp.team >= 0 || !H.gestartet || !H.teams.length) return;
+    const t = H.teams.filter(x => x.n < 4).sort((a, b) => a.n - b.n)[0]; if (!t) return;
+    t.mitglieder.push(pid); t.n++; sp.team = t.nr - 1; sp.eier = sp.eier || 0; sp.hilfen = sp.hilfen || 0;
+  }
+  const meldung = txt => { H.meld = { text: txt, bis: Date.now() + 9000 }; };
+
+  /* ---- Rätsel-Instanzen: Karten, Frage, Prüfung ---- */
+  const LB = ["A", "B", "C", "D"];
+  const tageText = o => o === 0 ? "Dieser Tag ist der Ostersonntag selbst." : (o < 0 ? Math.abs(o) + (o === -1 ? " Tag" : " Tage") + " vor Ostersonntag." : o + (o === 1 ? " Tag" : " Tage") + " nach Ostersonntag.");
+  function instanz(r) {
+    const T = DATEN.texte;
+    const inst = { id: r.id + ":" + rnd(1e6), typ: r.typ, karten: [], frage: "", form: { typ: "" }, loesung: null, tipp: T.tipps[r.typ] || "", wissen: r.wissen || "" };
+    if (r.typ === "fehler") {
+      inst.karten = r.teile_falsch.map((t, i) => ({ b: LB[i], titel: "Teil " + (i + 1), text: t }));
+      inst.frage = "Das sind die vier Teile eines Satzes in der richtigen Reihenfolge (A, B, C, D). In jedem Teil steckt genau ein Fehler. Schreibt den ganzen Satz richtig auf.";
+      inst.form = { typ: "satz" }; inst.loesung = r.loesung;
+    } else if (r.typ === "kennwort") {
+      inst.karten = r.karten.map((k, i) => ({ b: LB[i], titel: "Rätsel " + LB[i], text: k.clue + " Das Lösungswort hat " + k.len + " Buchstaben. Für das Kennwort zählt der " + k.pos + ". Buchstabe." }));
+      inst.frage = "Jede Karte hat ein eigenes Rätsel. Der gesuchte Buchstabe jeder Karte ergibt zusammen, von A bis D, das Kennwort.";
+      inst.form = { typ: "wort", len: r.karten.length }; inst.loesung = r.loesung;
+    } else if (r.typ === "brief") {
+      const perm = K.shuffle([0, 1, 2, 3]);
+      inst.karten = perm.map((z, i) => ({ b: LB[i], titel: "Satzteil " + LB[i], text: r.zeilen[z] }));
+      inst.frage = "Das sind die Teile eines Textes (" + r.textsorte + "), aber durcheinander. Bringt sie in die richtige Reihenfolge. Nennt die Buchstaben der Karten, vom Anfang bis zum Ende.";
+      inst.form = { typ: "reihe", len: 4 };
+      inst.loesung = [0, 1, 2, 3].map(z => LB[perm.indexOf(z)]).join("");
+    } else if (r.typ === "medien") {
+      const perm = K.shuffle(["R", "A", "H", "C"]);
+      inst.karten = perm.map((k, i) => ({ b: LB[i], titel: "Meldung " + LB[i], text: r[k] }));
+      const fr = { H: "Welche Meldung stammt nur vom Hörensagen und nennt keine Quelle?", A: "Welche Meldung will vor allem etwas verkaufen?", C: "Welche Meldung übertreibt und will Angst machen oder Klicks sammeln?" };
+      inst.frage = "Es geht um: " + r.thema + ". Lest alle vier Meldungen vor. Eine ist verlässlich. 1) Welche? 2) " + fr[r.frage2];
+      inst.form = { typ: "zwei", l1: "Die verlässliche Meldung ist", l2: "Diese Meldung ist es" };
+      inst.loesung = { x: LB[perm.indexOf("R")], y: LB[perm.indexOf(r.frage2)] };
+    } else if (r.typ === "tage") {
+      const perm = K.shuffle([0, 1, 2, 3]);
+      inst.karten = perm.map((z, i) => ({ b: LB[i], titel: r.tage[z].tag, text: r.tage[z].brauch + " Dieser Tag liegt: " + tageText(r.tage[z].offset) }));
+      inst.frage = "Das sind vier Tage rund um Ostern. 1) Bringt sie in die richtige Reihenfolge (Buchstaben, frühester Tag zuerst). 2) Wie viele Tage liegen zwischen dem frühesten und dem spätesten Tag?";
+      inst.form = { typ: "reihezahl", len: 4 };
+      const offs = perm.map(z => r.tage[z].offset), idx = [0, 1, 2, 3].sort((a, b) => offs[a] - offs[b]);
+      inst.loesung = { reihe: idx.map(i => LB[i]).join(""), zahl: Math.max(...offs) - Math.min(...offs) };
+    }
+    return inst;
+  }
+  function pruefe(inst, a) {
+    a = a || {};
+    if (inst.typ === "fehler") {
+      const ok = norm(a.satz) === norm(inst.loesung); if (ok) return { ok: true };
+      const w = norm(a.satz).split(" "), l = norm(inst.loesung).split(" ");
+      return { ok: false, w, l };
+    }
+    if (inst.typ === "kennwort") return { ok: gross(a.wort) === inst.loesung };
+    if (inst.typ === "brief") return { ok: gross(a.reihe) === inst.loesung };
+    if (inst.typ === "medien") { const x = gross(a.x) === inst.loesung.x, y = gross(a.y) === inst.loesung.y; return { ok: x && y, x, y }; }
+    if (inst.typ === "tage") { const x = gross(a.reihe) === inst.loesung.reihe, y = Number(String(a.zahl).replace(",", ".")) === inst.loesung.zahl; return { ok: x && y, x, y }; }
+    return { ok: false };
+  }
+  function hinweisFuer(t, res) {
+    const T = DATEN.texte, inst = t.inst;
+    if (inst.typ === "fehler") {
+      const teile = inst.karten.map(k => norm(k.text).split(" ").length), l = norm(inst.loesung).split(" "), w = res.w;
+      if (w.length !== l.length) return "Euer Satz hat " + (w.length < l.length ? "zu wenige" : "zu viele") + " Wörter. Der richtige Satz hat " + l.length + " Wörter.";
+      let p = 0; const bad = [];
+      teile.forEach((n, i) => { for (let j = 0; j < n; j++) if (w[p + j] !== l[p + j]) { bad.push(LB[i]); break; } p += n; });
+      return bad.length ? "Noch nicht richtig sind die Teile: " + bad.join(", ") + "." : "";
+    }
+    if (inst.typ === "medien") return res.x ? "Die erste Antwort stimmt. Prüft die zweite noch einmal." : (res.y ? "Die zweite Antwort stimmt. Prüft die erste noch einmal." : T.tipps.medien);
+    if (inst.typ === "tage") return res.x ? "Die Reihenfolge stimmt. Prüft die Zahl der Tage." : (res.y ? "Die Zahl stimmt. Prüft die Reihenfolge." : T.tipps.tage);
+    return T.tipps[inst.typ] || "";
+  }
+
+  /* ---- Ablauf je Team ---- */
+  function neuesRaetsel(t) {
+    const pool = DATEN.raetsel || [];
+    if (t.qpos >= t.queue.length) { t.queue = K.shuffle(pool.map((_, k) => k)); t.qpos = 0; }
+    t.inst = instanz(pool[t.queue[t.qpos++]]); t.versuche = 0; t.hinweis = ""; t.wissen = ""; t.seit = Date.now();
+  }
+  function maler(t) {        /* wer malt: Kind (eiNr mod n), sonst das nächste, das online ist */
+    for (let i = 0; i < t.n; i++) { const p = t.mitglieder[(t.eiNr + i) % t.n]; if (H.spieler[p] && H.spieler[p].online !== false) return p; }
+    return t.mitglieder[0];
+  }
+  function hasenFrei() { const z = Math.max(1, H.ziel); return SCHWELLEN.filter(f => bemalt() >= Math.ceil(f * z)).length; }
+  function eiAnWand(e) {
+    if (H.ende || H.eier.length >= H.ziel) return;
+    H.eier.push(e);
+    const n = hasenFrei();
+    if (n > H.hasen) { const neu = hasenNamen()[n - 1] || "Hase"; H.hasen = n; meldung("🐰 Neuer Malerhase: " + neu + "! Aus der " + SZENE.NAMEN[n - 1] + " wird " + (n === 1 ? "eine " : n === 4 ? "ein " : "ein ") + SZENE.NAMEN[n] + "!"); }
+    if (H.eier.length >= H.ziel) beenden(true);
+  }
+  function beenden(gerettet) { H.ende = true; H.gerettet = !!gerettet; H.pause = false; }
+  function hasenMalt() { eiAnWand({ team: 0, bild: null, muster: rnd(8), von: "Malerhase", hase: true }); }
+  function tick() {
+    if (!H.gestartet || H.pause || H.ende) return;
+    if (!H.solo) { H.rest = Math.max(0, H.rest - 1); if (H.rest <= 0) { beenden(false); alleSenden(); leitRender(); return; } }
+    if (H.moehren > 0 && H.hasen > 0) {
+      H.takt += H.hasen; if (H.takt >= TAKT) { H.takt -= TAKT; hasenMalt(); }
+    }
+    if (H.moehren > 0) { H.moehrenT++; if (H.moehrenT >= ZERFALL) { H.moehrenT = 0; H.moehren--; } }
+    document.querySelectorAll(".zeit").forEach(x => { x.textContent = "⏱ " + mmss(H.rest); });
+    if (++tick.n % 5 === 0 || H.ende) { alleSenden(); beamerRender(); rankPanel(); }
+  }
+  tick.n = 0;
+
+  function wahl(pid, m) {
+    const sp = H.spieler[pid], t = sp.team >= 0 ? H.teams[sp.team] : null; if (!t || H.pause || H.ende) return;
+    if (t.phase === "wahl" && (m.art === "ei" || m.art === "hase")) { t.art = m.art; t.phase = "raetsel"; t.anders = false; neuesRaetsel(t); }
+    else if (t.phase === "raetsel" && m.art === "anders" && !t.anders && t.versuche === 0) { t.anders = true; neuesRaetsel(t); }
+  }
+  function abgabe(pid, m) {
+    const sp = H.spieler[pid], t = sp.team >= 0 ? H.teams[sp.team] : null; if (!t) return;
+    const rueck = o => senden(pid, Object.assign({ t: "rueck", art: "abgabe" }, o));
+    if (H.pause || H.ende) return rueck({ ok: false, msg: "Gerade geht nichts." });
+    if (t.phase !== "raetsel" || !t.inst || m.taskId !== t.inst.id) return rueck({ ok: false, msg: "Dieses Rätsel ist schon erledigt." });
+    const res = pruefe(t.inst, m.a);
+    if (!res.ok) {
+      t.versuche++;
+      if (t.versuche >= 2) t.hinweis = hinweisFuer(t, res) || t.inst.tipp;
+      return rueck({ ok: false, msg: "Das stimmt noch nicht. Sprecht noch einmal alles im Team durch." });
+    }
+    if (t.art === "ei") { t.phase = "malen"; t.malerPid = maler(t); }
+    else { H.moehren = Math.min(MOEHREN_MAX, H.moehren + MOEHREN_PLUS); t.hilfen++; sp.hilfen = (sp.hilfen || 0) + 1; t.phase = "wahl"; t.eiNr++; meldung("🥕 " + t.name + " bringt Möhren für die Hasen!"); }
+    t.wissen = t.inst.wissen || ""; t.inst = t.phase === "malen" ? t.inst : null; t.seit = Date.now();
+    rueck({ ok: true, msg: "" });
+  }
+  function malen(pid, m) {
+    const sp = H.spieler[pid], t = sp.team >= 0 ? H.teams[sp.team] : null; if (!t || t.phase !== "malen" || H.ende) return;
+    if (pid !== maler(t)) return;
+    const bild = typeof m.bild === "string" && /^data:image\/png;base64,[A-Za-z0-9+/=]+$/.test(m.bild) && m.bild.length < 120000 ? m.bild : null;
+    t.phase = "wahl"; t.inst = null; t.eiNr++; t.eier++; sp.eier = (sp.eier || 0) + 1; t.seit = Date.now();
+    eiAnWand({ team: t.nr, bild, muster: rnd(8), von: sp.name });
+  }
+
+  /* ---- Nachrichten an die Kinder ---- */
+  function kartenFuer(t, pid) {
+    const akt = t.mitglieder.filter(p => H.spieler[p] && H.spieler[p].online !== false), idx = akt.indexOf(pid);   /* Kinder ohne Verbindung bekommen keine Karten */
+    if (!t.inst || idx < 0) return [];
+    return t.inst.karten.filter((k, i) => (i + t.eiNr) % akt.length === idx).map(k => ({ b: k.b, titel: k.titel, text: k.text }));
+  }
+  function stand(pid) {
+    const sp = H.spieler[pid], T = DATEN.texte, t = sp.team >= 0 ? H.teams[sp.team] : null;
+    const s = { gestartet: H.gestartet, pause: H.pause, ende: H.ende, gerettet: H.gerettet, intro: T.intro, regelEi: T.regel_ei, regelHase: T.regel_hase,
+      welt: { stufe: H.hasen, ziel: H.ziel, bemalt: bemalt(), hasen: hasenNamen().slice(0, H.hasen), hasenMax: hasenNamen().length, moehren: H.moehren, moehrenMax: MOEHREN_MAX, rest: H.rest, solo: H.solo },
+      meld: H.meld && Date.now() < H.meld.bis ? H.meld.text : "", ich: { eier: sp.eier || 0, hilfen: sp.hilfen || 0 }, wartet: H.gestartet && !t };
+    if (t) {
+      s.team = { name: t.name, emoji: t.emoji, mitglieder: t.mitglieder.map(p => H.spieler[p].name), ich: t.mitglieder.indexOf(pid), eier: t.eier, hilfen: t.hilfen };
+      s.phase = t.phase; s.art = t.art; s.wissen = t.phase === "raetsel" ? "" : (t.wissen || ""); s.versuche = t.versuche; s.hinweis = t.hinweis; s.andersMoeglich = t.phase === "raetsel" && !t.anders && t.versuche === 0;
+      if (t.phase === "raetsel" && t.inst) { s.taskId = t.inst.id; s.karten = kartenFuer(t, pid); s.frage = t.inst.frage; s.form = t.inst.form; s.typ = t.inst.typ; }
+      if (t.phase === "malen") { const mp = maler(t); s.maler = H.spieler[mp].name; s.binMaler = mp === pid; s.taskId = "mal" + t.eiNr; }
+    }
+    return s;
+  }
+  function senden(pid, m) {
+    if (SP[pid]) { SP[pid].ein(m); return; }
+    if (H.net && H.adressen[pid]) H.net.send(H.adressen[pid], m);
+  }
+  function standSenden(pid) { if (H.spieler[pid]) senden(pid, { t: "stand", s: stand(pid) }); }
+  function alleSenden() { spielerListe().forEach(standSenden); }
+
+  function hostMsg(von, m) {
+    if (!m || typeof m !== "object") return;
+    if (m.t === "join") {
+      const pid = String(m.pid || "").slice(0, 40) || K.rid();
+      H.von2pid[von] = pid; H.adressen[pid] = von;
+      if (!H.spieler[pid]) {
+        const nm = String(m.name || "").trim().toLowerCase(), alt = Object.keys(H.spieler).find(x => H.spieler[x].online === false && String(H.spieler[x].name).trim().toLowerCase() === nm);
+        if (nm && alt) { H.von2pid[von] = alt; H.adressen[alt] = von; H.spieler[alt].online = true; leitRender(); standSenden(alt); return; }
+        H.spieler[pid] = { name: "Gast", team: -1, eier: 0, hilfen: 0, online: true };
+      }
+      H.spieler[pid].online = true;
+      H.spieler[pid].name = String(m.name || "Gast").replace(/[<>]/g, "").trim().slice(0, 40) || "Gast";
+      nachzuegler(pid); standSenden(pid); leitRender(); return;
+    }
+    const pid = H.von2pid[von]; if (!pid || !H.spieler[pid]) return;
+    if (m.t === "wahl") wahl(pid, m);
+    else if (m.t === "abgabe") abgabe(pid, m);
+    else if (m.t === "mal") malen(pid, m);
+    alleSenden(); leitRender();
+  }
+
+  /* ---- Leitstelle starten ---- */
+  function leitungStarten() {
+    H.code = String(1000 + Math.floor(Math.random() * 9000));
+    if (SOLO) { probeStart(); return; }
+    H.net = K.hostNet(H.code, PFX, {
+      open() { H.fehler = ""; leitRender(); }, msg: hostMsg,
+      close(cid) { const p = H.von2pid[cid]; if (p && H.spieler[p]) H.spieler[p].online = false; leitRender(); },
+      err(e) { H.fehler = (e && e.message) || String(e); leitRender(); }
+    });
+    leitRender();
+  }
+  function probeStart() {
+    H.solo = true;
+    const root = $("probe");
+    root.innerHTML = `<header class="kopf probe"><b>🐰 Osterwerkstatt</b><span>Ausprobieren: Du spielst alle drei Kinder eines Teams. Das zählt nicht mit.</span></header><div class="tabs" id="ptabs"></div><div id="pspieler"></div>`;
+    const tabs = $("ptabs"), box = $("pspieler");
+    [1, 2, 3].forEach(i => {
+      const pid = "probe" + i, el = document.createElement("div"); el.className = "sp-box"; el.style.display = i === 1 ? "" : "none"; box.appendChild(el);
+      SP[pid] = spielerBauen(el, m => { hostMsg(pid, m); }, pid);
+      H.von2pid[pid] = pid; H.adressen[pid] = pid;
+      tabs.insertAdjacentHTML("beforeend", `<button class="btn ${i === 1 ? "" : "ghost"}" data-tab="${i}">Kind ${i}</button>`);
+      SP[pid].beitreten("PROBE", "Kind " + i);
+    });
+    tabs.addEventListener("click", e => {
+      const b = e.target.closest("[data-tab]"); if (!b) return;
+      [...box.children].forEach((c, j) => { c.style.display = (j + 1 === Number(b.dataset.tab)) ? "" : "none"; });
+      [...tabs.children].forEach(x => x.classList.toggle("ghost", x !== b));
+    });
+    H.groesse = 3; H.gestartet = true; teamsBilden(); alleSenden(); leitRender();
+  }
+
+  /* ---- Leitstelle zeichnen ---- */
+  function schuelerUrl() {
+    let base = K.LAN && K.lanInfo && K.lanInfo.ips && K.lanInfo.ips.length ? "http://" + K.lanInfo.ips[0] + ":" + K.lanInfo.port + "/" : H.webadr;
+    if (!base) return "";
+    if (!/\/$/.test(base)) base += "/";
+    return base + "Ostern_Schueler.html?code=" + H.code + (K.LAN ? "&lan=1" : "");
+  }
+  function eiHtml(e) {
+    if (!e) return `<span class="eiw"><span class="ei leer"></span></span>`;
+    if (e.bild) return `<span class="eiw"><img class="ei bild" src="${e.bild}" alt=""></span>`;
+    return `<span class="eiw"><span class="ei m${e.muster}${e.hase ? " hase" : ""}"></span></span>`;
+  }
+  function wandHtml(gross) {
+    let h = `<div class="wand${gross ? " gross" : ""}">`;
+    for (let i = 0; i < H.ziel; i++) h += eiHtml(H.eier[i]);
+    return h + `</div>`;
+  }
+  function hasenHtml() {
+    const n = hasenNamen(), schw = SCHWELLEN.map(f => Math.ceil(f * Math.max(1, H.ziel)));
+    return `<div class="hasen">${n.map((x, i) => `<span class="hase ${i < H.hasen ? "an" : "aus"} ${i < H.hasen && H.moehren > 0 ? "malt" : ""}">🐰<small>${esc(x)}${i < H.hasen ? (H.moehren > 0 ? " malt" : " Pause") : " ab " + schw[i] + " Eiern"}</small></span>`).join("")}</div>
+      <div class="moehren">${"🥕".repeat(H.moehren)}${"<span class=\"leer\">▫</span>".repeat(MOEHREN_MAX - H.moehren)} <small>Möhren (Hasen malen nur mit Möhren)</small></div>`;
+  }
+  function leitRender() {
+    const el = $("leit"); if (!el) return;
+    const a = document.activeElement, keep = a && a.id === "webadr" ? a.value : null;
+    if (H.solo) { el.innerHTML = ""; el.style.display = "none"; rankPanel(); return; }
+    const pids = spielerListe();
+    let h = `<header class="kopf"><b>🐰 Osterwerkstatt</b><span>Leitstelle · Rettet Ostern</span></header><canvas class="szene"></canvas><main>`;
+    h += `<section class="karte"><div class="klein">Code für die Lernenden</div><div class="code">${esc(H.code)}</div>
+      <div class="klein">${K.LAN ? "Schulnetz-Modus: Die Nachrichten laufen über den Spielserver." : "Verbindung über das Internet (Vermittlungsdienst)."}${H.fehler ? ` <span class="warn">${esc(H.fehler)}</span>` : ""}</div></section>`;
+    h += `<section class="karte"><b>Schnelleinstieg</b>`;
+    h += schuelerUrl() ? `<div class="qrbox"><canvas id="qr" class="qr"></canvas><div class="klein" id="qrtext"></div></div>` : `<p class="klein" id="qrtext">Trage unten die Webadresse ein, dann erscheint der QR-Code.</p>`;
+    if (!K.LAN) h += `<label class="klein">Webadresse des Ordners mit der Schülerdatei (einmal eintragen):<input id="webadr" value="${esc(H.webadr)}" placeholder="https://bildungshexe.github.io/Mystery/Osterwerkstatt/"></label>`;
+    h += `</section>`;
+    if (!H.gestartet) {
+      const on = pids.filter(p => H.spieler[p].online !== false), nT = teamGroessen(on.length, H.groesse).length, ziel = Math.max(8, nT * STUFEN[H.stufe]);
+      h += `<section class="karte"><b>Vor dem Start</b><p class="klein">Angemeldet (${on.length}): ${on.length ? on.map(p => esc(H.spieler[p].name)).join(" · ") : "noch niemand"}</p>
+        <div class="zeile"><span>Teamgröße:</span> <button class="btn ${H.groesse === 3 ? "" : "ghost"}" data-aktion="gr" data-g="3">3 Kinder</button> <button class="btn ${H.groesse === 4 ? "" : "ghost"}" data-aktion="gr" data-g="4">4 Kinder</button></div>
+        <div class="zeile"><span>Spielzeit:</span> ${[30, 45, 60].map(m => `<button class="btn ${H.minuten === m ? "" : "ghost"}" data-aktion="min" data-m="${m}">${m} Min.</button>`).join(" ")}</div>
+        <div class="zeile"><span>Eierflut:</span> ${["leicht", "normal", "schwer"].map((x, i) => `<button class="btn ${H.stufe === i ? "" : "ghost"}" data-aktion="stufe" data-s="${i}">${x}</button>`).join(" ")}</div>
+        <p class="klein">Mit ${on.length} Kindern gibt es ${nT} Team${nT === 1 ? "" : "s"}. Die Wand hat dann ${ziel} Eier (Richtwert, nicht mit einer Klasse erprobt). Teams haben 2 bis 4 Kinder.</p>
+        <div class="zeile"><button class="btn" data-aktion="start" ${on.length >= 2 ? "" : "disabled"}>Teams bilden und Ostern retten!</button></div></section>`;
+    } else {
+      h += `<section class="karte"><b>Steuerung · Runde ${H.runde}</b><div class="zeile">
+        <button class="btn ${H.pause ? "" : "ghost"}" data-aktion="pause">${H.pause ? "▶ Weiter" : "⏸ Pause: Tablets zu!"}</button>
+        <button class="btn ghost" data-aktion="neu">Neue Runde (Teams neu mischen)</button>
+        <button class="btn ghost" data-aktion="beamer">📺 Beamer</button></div><p class="klein" id="sinfo"></p></section>`;
+    }
+    h += `</main>`;
+    el.innerHTML = h;
+    if (keep != null && $("webadr")) { $("webadr").value = keep; $("webadr").focus(); }
+    qrZeichnen(); rankPanel(); szeneAktual();
+  }
+  function szeneAktual() { document.body.dataset.stufe = H.gestartet ? H.hasen : 0; SZENE.einsetzen($("leit"), H.gestartet ? H.hasen : 0); SZENE.einsetzen($("beamer"), H.hasen); SZENE.einsetzen($("probe"), H.hasen); }
+  function kopfLeiste() {
+    const ziel = H.ziel || 1;
+    return `<div class="stand"><span class="gross">🥚 ${bemalt()} / ${H.ziel}</span><div class="balken"><i style="width:${Math.min(100, Math.round(100 * bemalt() / ziel))}%"></i></div>${H.solo ? "" : `<span class="gross zeit ${H.rest < 300 ? "warn" : ""}">⏱ ${mmss(H.rest)}</span>`}</div>`;
+  }
+  function endeHtml() {
+    if (!H.ende) return "";
+    return H.gerettet ? `<div class="ende ja">🎉 Ostern ist gerettet! Alle ${H.ziel} Eier sind bemalt.</div>` : `<div class="ende nein">⏰ Die Zeit ist um: ${bemalt()} von ${H.ziel} Eiern sind bemalt. Fast geschafft!</div>`;
+  }
+  function beamerRender() {
+    const el = $("beamer"); if (!el) return;
+    if (!H.beamer) { el.style.display = "none"; return; }
+    el.style.display = "block";
+    el.innerHTML = `<div class="bm-kopf"><div><div class="klein">Code</div><div class="bm-code">${esc(H.code)}</div></div>${schuelerUrl() ? `<canvas id="bqr" class="qr"></canvas>` : ""}<div class="bm-mitte"><h1>🐰 Rettet Ostern!</h1><div class="stufe">${esc(SZENE.NAMEN[H.hasen])}</div>${kopfLeiste()}</div><button class="btn ghost" data-aktion="beamer">✕ Beamer schließen</button></div><canvas class="szene gross"></canvas>
+      ${endeHtml()}${H.pause ? `<div class="ende nein">⏸ Pause: Tablets zu!</div>` : ""}${wandHtml(true)}${hasenHtml()}`;
+    const cv = $("bqr"); if (cv && schuelerUrl()) { try { K.qrDraw(cv, schuelerUrl(), 5, "M"); } catch (e) { /* ohne QR */ } }
+    SZENE.einsetzen(el, H.hasen);
+  }
+  function rankPanel() {
+    beamerRender();
+    const el = $("rang"); if (!el) return;
+    if (!H.gestartet) { el.innerHTML = ""; return; }
+    const was = t => t.phase === "wahl" ? "wählt das nächste Rätsel" : t.phase === "malen" ? "🎨 bemalt ein Ei" : (t.art === "ei" ? "🥚 Ei-Rätsel" : "🥕 Hasen-Hilfe");
+    let h = `<section class="karte">${endeHtml()}<h2>Die Eierwand der Klasse · ${esc(SZENE.NAMEN[H.hasen])}</h2>${kopfLeiste()}${wandHtml(false)}${hasenHtml()}</section>`;
+    h += `<section class="karte"><h2>Teams</h2><table class="tab"><tr><th>Team</th><th>Kinder</th><th>Jetzt</th><th>Eier</th><th>Hasen-Hilfen</th></tr>`;
+    H.teams.forEach(t => {
+      const sek = Math.round((Date.now() - t.seit) / 1000);
+      h += `<tr><td><b>${t.emoji} ${esc(t.name)}</b></td><td>${t.mitglieder.map(p => `<span class="${H.spieler[p].online === false ? "off" : ""}">${esc(H.spieler[p].name)}</span>`).join(", ")}</td>
+        <td>${was(t)} <span class="${sek > 300 && t.phase !== "wahl" ? "warn" : "klein"}">${mmss(sek)}</span></td><td class="gross">${t.eier}</td><td class="gross">${t.hilfen}</td></tr>`;
+    });
+    h += `</table><p class="klein">Es gibt keine Rangliste: Alle arbeiten für dieselbe Wand.</p></section>`;
+    el.innerHTML = h; szeneAktual();
+  }
+  function qrZeichnen() {
+    const cv = $("qr"); if (!cv) return;
+    const u = schuelerUrl();
+    $("qrtext").textContent = u ? "Lernende scannen den Code oder öffnen: " + u : "Trage unten die Webadresse ein, dann erscheint der Code.";
+    if (u) { try { K.qrDraw(cv, u, 5, "M"); } catch (e) { cv.replaceWith(Object.assign(document.createElement("div"), { className: "klein", textContent: "QR-Code nicht möglich" })); } }
+  }
+
+  /* =====================================================================
+     SCHÜLERSEITE (auch im Probe-Modus: je Kind eine Instanz)
+     ===================================================================== */
+  const FARBEN = ["#e63946", "#f4a261", "#ffd23f", "#6bbf59", "#2a9d8f", "#4895ef", "#9b5de5", "#f78fb3", "#8d5a2b", "#ffffff"];
+  const EI_B = 220, EI_H = 280;
+  function eiPfad(g) {
+    g.beginPath(); g.moveTo(110, 10); g.bezierCurveTo(175, 10, 205, 130, 205, 175); g.bezierCurveTo(205, 235, 160, 270, 110, 270);
+    g.bezierCurveTo(60, 270, 15, 235, 15, 175); g.bezierCurveTo(15, 130, 45, 10, 110, 10); g.closePath();
+  }
+  function spielerBauen(root, zumHost, fixPid) {
+    const S = { name: "", code: "", pid: fixPid || "", net: null, verb: false, msg: "", stand: null, key: "", ui: {}, toast: "", lokal: !!fixPid };
+    root.innerHTML = `<div class="sp"><div class="s-kopf"></div><div class="s-aufgabe"></div></div>`;
+    const kopf = root.querySelector(".s-kopf"), aufg = root.querySelector(".s-aufgabe");
+    function eigenePid() { let p = null; try { p = sessionStorage.getItem("ow_pid"); } catch (e) { /* ohne Speicher */ } if (!p) { p = K.rid() + K.rid(); try { sessionStorage.setItem("ow_pid", p); } catch (e) { /* ohne Speicher */ } } return p; }
+    S.beitreten = (code, name) => {
+      if (S.net) return;
+      S.name = name; S.code = code; S.pid = S.pid || eigenePid();
+      if (S.lokal) { S.verb = true; zumHost({ t: "join", name, pid: S.pid }); return; }
+      S.msg = "Verbinde …"; kopfRender();
+      S.net = K.playerNet(code, PFX, {
+        open() { S.verb = true; S.msg = ""; S.net.send({ t: "join", name, pid: S.pid }); kopfRender(); },
+        msg(m) { S.ein(m); },
+        lost() { S.verb = false; S.msg = "Verbindung verloren. Sie wird neu aufgebaut …"; kopfRender(); },
+        err(t) { S.verb = false; S.msg = typeof t === "string" ? t : (t && t.message) || "Verbindungsproblem"; S.net = null; kopfRender(); }
+      });
+    };
+    S.senden = m => { if (S.lokal) zumHost(m); else if (S.net) S.net.send(m); };
+    S.ein = m => {
+      if (m.t === "stand") { S.stand = m.s; S.standZeit = Date.now(); }
+      else if (m.t === "rueck") { rueck(m); return; }
+      kopfRender(); aufgabeRender();
+    };
+    function rueck(m) {
+      const f = aufg.querySelector(".fehlermeldung"); if (f) f.textContent = m.ok ? "" : m.msg;
+    }
+    function kopfRender() {
+      const st = S.stand; let h = "";
+      if (!S.net && !S.lokal) {
+        const code = S.joinCode != null ? S.joinCode : (new URLSearchParams(location.search).get("code") || "").toUpperCase();
+        h += `<section class="karte"><h2>🐰 Osterwerkstatt</h2><p>Trage deinen Namen oder dein Kürzel ein. Dazu kommt der Code, den deine Lehrkraft zeigt.</p>
+          <div class="zeile"><input id="name" maxlength="40" placeholder="Name oder Kürzel" value="${esc(S.joinName || "")}">
+          <input id="code" maxlength="8" placeholder="Code" value="${esc(code)}"><button class="btn" data-aktion="beitreten">Beitreten</button></div>
+          <p class="warn">${esc(S.msg)}</p></section>`;
+      } else {
+        h += `<canvas class="szene klein"></canvas><p class="status">${S.verb ? "Verbunden" : "Verbindung wird aufgebaut …"} · ${esc(S.name)}${S.msg ? ` · <span class="warn">${esc(S.msg)}</span>` : ""}</p>`;
+        if (st && st.gestartet) {
+          const w = st.welt;
+          h += `<section class="karte team">${st.team ? `<div class="tname">${st.team.emoji} Team ${esc(st.team.name)}</div><div class="klein">${st.team.mitglieder.map((n, i) => i === st.team.ich ? "<b>" + esc(n) + "</b>" : esc(n)).join(" · ")}</div>` : ""}
+            <div class="stand"><span class="gross">🥚 ${w.bemalt} / ${w.ziel}</span><div class="balken"><i style="width:${Math.min(100, Math.round(100 * w.bemalt / Math.max(1, w.ziel)))}%"></i></div>${w.solo ? "" : `<span class="gross zeit ${w.rest < 300 ? "warn" : ""}">⏱ ${mmss(w.rest - (st.pause || st.ende ? 0 : Math.floor((Date.now() - S.standZeit) / 1000)))}</span>`}</div>
+            <div class="klein">🐰 Malerhasen: ${w.hasen.length ? w.hasen.map(esc).join(", ") : "noch keiner"} (von ${w.hasenMax}) · 🥕 Möhren: ${w.moehren}/${w.moehrenMax}${st.ich ? ` · Ich: ${st.ich.eier} Eier, ${st.ich.hilfen} Hilfen` : ""}</div>
+            ${st.meld ? `<div class="toast">${esc(st.meld)}</div>` : ""}</section>`;
+          if (st.pause) h += `<div class="pause"><div>⏸<br>Pause<br><span>Tablets zu! Schau nach vorn.</span></div></div>`;
+        }
+      }
+      kopf.innerHTML = h;
+      SZENE.einsetzen(kopf, st && st.gestartet ? st.welt.stufe : 0);
+      if (!S.lokal) document.body.dataset.stufe = st && st.gestartet ? st.welt.stufe : 0;
+    }
+    /* ---- Aufgabenbereich ---- */
+    function aufgabeRender() {
+      const st = S.stand;
+      if (!st) { if (S.key !== "warte") { S.key = "warte"; aufg.innerHTML = S.net || S.lokal ? `<section class="karte"><p>Warte auf die Leitstelle …</p></section>` : ""; } return; }
+      let key, h = "";
+      if (st.ende) { key = "ende" + st.gerettet; h = `<section class="karte ende-k">${st.gerettet ? `<h2>🎉 Ostern ist gerettet!</h2><p>Alle Eier sind bemalt. Das habt ihr gemeinsam geschafft.</p>` : `<h2>⏰ Die Zeit ist um</h2><p>${st.welt.bemalt} von ${st.welt.ziel} Eiern sind bemalt. Das war ein starker Einsatz.</p>`}<p class="klein">Ich: ${st.ich.eier} Eier und ${st.ich.hilfen} Hasen-Hilfen.</p></section>`; }
+      else if (!st.gestartet) { key = "vor"; h = `<section class="karte"><h2>Gleich geht es los</h2><p>${esc(st.intro)}</p><p class="klein">Warte, bis die Lehrkraft startet. Dann bildet die Leitstelle die Teams.</p></section>`; }
+      else if (st.wartet) { key = "spaet"; h = `<section class="karte"><h2>Gleich bist du dabei</h2><p>Die Leitstelle teilt dich noch einem Team zu.</p></section>`; }
+      else if (st.phase === "wahl") { key = "wahl:" + st.team.eier + ":" + st.team.hilfen; h = wissenHtml(st) + wahlHtml(st); }
+      else if (st.phase === "raetsel") { key = "r:" + st.taskId + ":" + st.karten.map(k => k.b).join(""); h = raetselHtml(st); }
+      else if (st.phase === "malen") { key = "m:" + st.taskId + ":" + st.binMaler; h = wissenHtml(st) + malHtml(st); }
+      else { key = "x"; h = ""; }
+      if (st.phase === "raetsel" && S.key === key) { const hw = aufg.querySelector("#hinweis"); if (hw) { hw.textContent = st.hinweis ? "💡 Hasen-Tipp: " + st.hinweis : ""; hw.style.display = st.hinweis ? "" : "none"; } const an = aufg.querySelector("#anders"); if (an) an.style.display = st.andersMoeglich ? "" : "none"; return; }
+      if (key === S.key) return;
+      S.key = key; aufg.innerHTML = h;
+      if (st.phase === "malen" && st.binMaler && !st.ende) malInit();
+    }
+    const wissenHtml = st => st.wissen ? `<section class="karte wissen"><h2>📜 Wusstest du?</h2><p>${esc(st.wissen)}</p></section>` : "";
+    function wahlHtml(st) {
+      return `<section class="karte"><h2>Was macht ihr als Nächstes?</h2><p>Sprecht im Team ab, dann tippt eine Person auf eine Karte.</p>
+        <div class="wahlen"><button class="btn gross-btn" data-aktion="wahl" data-art="ei">🥚<b>Ei-Rätsel</b><small>${esc(st.regelEi)}</small></button>
+        <button class="btn gross-btn hase" data-aktion="wahl" data-art="hase">🥕<b>Hasen-Hilfe</b><small>${esc(st.regelHase)}</small></button></div></section>`;
+    }
+    function raetselHtml(st) {
+      const karten = st.karten.length ? st.karten.map(k => `<div class="kartei"><div class="kb">${esc(k.b)}</div><div><b>${esc(k.titel)}</b><p>${esc(k.text)}</p></div></div>`).join("") : `<p class="klein">Du hast bei diesem Rätsel keine Karte. Hilf deinem Team beim Vergleichen und Schreiben.</p>`;
+      const f = st.form; let feld = "";
+      if (f.typ === "satz") feld = `<label>Der ganze Satz:<textarea id="a-satz" rows="3" maxlength="300" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea></label>`;
+      else if (f.typ === "wort") feld = `<label>Das Kennwort (${f.len} Buchstaben):<input id="a-wort" maxlength="${f.len + 2}" autocomplete="off" autocapitalize="characters"></label>`;
+      else if (f.typ === "reihe") feld = `<label>Die Reihenfolge der Karten (z. B. CABD):<input id="a-reihe" maxlength="${f.len + 3}" autocomplete="off" autocapitalize="characters"></label>`;
+      else if (f.typ === "zwei") { const o = ["", "A", "B", "C", "D"].map(x => `<option>${x}</option>`).join(""); feld = `<label>${esc(f.l1)}: <select id="a-x">${o}</select></label> <label>${esc(f.l2)}: <select id="a-y">${o}</select></label>`; }
+      else if (f.typ === "reihezahl") feld = `<label>Die Reihenfolge der Karten (z. B. CABD):<input id="a-reihe" maxlength="${f.len + 3}" autocomplete="off" autocapitalize="characters"></label> <label>Tage dazwischen: <input id="a-zahl" inputmode="numeric" maxlength="3" style="width:90px"></label>`;
+      return `<section class="karte"><h2>${st.art === "ei" ? "🥚 Ei-Rätsel" : "🥕 Hasen-Hilfe"}</h2><p>${esc(st.frage)}</p><div class="karten">${karten}</div>
+        <div class="antwort">${feld}<div class="zeile"><button class="btn" data-aktion="abgabe" data-id="${esc(st.taskId)}" data-typ="${esc(f.typ)}">Antwort prüfen</button>
+        <button class="btn ghost" id="anders" data-aktion="anders" style="${st.andersMoeglich ? "" : "display:none"}">Anderes Rätsel</button></div><p class="fehlermeldung warn"></p></div>
+        <p class="hinweis" id="hinweis" style="${st.hinweis ? "" : "display:none"}">${st.hinweis ? "💡 Hasen-Tipp: " + esc(st.hinweis) : ""}</p></section>`;
+    }
+    function malHtml(st) {
+      if (!st.binMaler) return `<section class="karte"><h2>🎨 Euer Ei wird bemalt</h2><p><b>${esc(st.maler)}</b> bemalt das Ei. Gebt Ideen für Farben und Muster!</p></section>`;
+      return `<section class="karte"><h2>🎨 Du bemalst das Ei</h2><p class="klein">Wähle eine Farbe, male mit dem Finger oder Stift und nutze die Muster. Dann tippe auf „Fertig“. Das Ei kommt an die Wand der Klasse.</p>
+        <div class="malbereich"><canvas id="mal" width="${EI_B}" height="${EI_H}"></canvas>
+        <div class="maltools"><div class="farben">${FARBEN.map((c, i) => `<button class="farbe${i === 0 ? " an" : ""}" data-aktion="farbe" data-c="${c}" style="background:${c}" aria-label="Farbe ${i + 1}"></button>`).join("")}</div>
+        <div class="zeile"><button class="btn small an" data-aktion="dicke" data-d="4">dünn</button><button class="btn small ghost" data-aktion="dicke" data-d="10">mittel</button><button class="btn small ghost" data-aktion="dicke" data-d="22">dick</button></div>
+        <div class="zeile"><button class="btn small ghost" data-aktion="muster" data-m="streifen">Streifen</button><button class="btn small ghost" data-aktion="muster" data-m="punkte">Punkte</button><button class="btn small ghost" data-aktion="muster" data-m="zack">Zickzack</button></div>
+        <div class="zeile"><button class="btn small ghost" data-aktion="zurueck">↶ Zurück</button><button class="btn small ghost" data-aktion="leeren">Neu</button><button class="btn" data-aktion="fertig">Fertig ✔</button></div></div></div></section>`;
+    }
+    function malInit() {
+      const cv = aufg.querySelector("#mal"); if (!cv) return;
+      const g = cv.getContext("2d"), M = { farbe: FARBEN[0], dicke: 4, stapel: [], zeichnet: false, x: 0, y: 0 };
+      S.mal = M; M.cv = cv; M.g = g;
+      const leer = () => { g.save(); eiPfad(g); g.clip(); g.fillStyle = "#fff"; g.fillRect(0, 0, EI_B, EI_H); g.restore(); };
+      leer(); M.stapel.push(g.getImageData(0, 0, EI_B, EI_H));
+      const pos = e => { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) * EI_B / r.width, (e.clientY - r.top) * EI_H / r.height]; };
+      const innen = () => { g.save(); eiPfad(g); g.clip(); };
+      cv.addEventListener("pointerdown", e => { e.preventDefault(); try { cv.setPointerCapture(e.pointerId); } catch (x) { /* ignorieren */ } M.zeichnet = true; [M.x, M.y] = pos(e); innen(); g.fillStyle = g.strokeStyle = M.farbe; g.lineWidth = M.dicke; g.lineCap = g.lineJoin = "round"; g.beginPath(); g.arc(M.x, M.y, M.dicke / 2, 0, 7); g.fill(); g.restore(); });
+      cv.addEventListener("pointermove", e => { if (!M.zeichnet) return; e.preventDefault(); const [x, y] = pos(e); innen(); g.strokeStyle = M.farbe; g.lineWidth = M.dicke; g.lineCap = g.lineJoin = "round"; g.beginPath(); g.moveTo(M.x, M.y); g.lineTo(x, y); g.stroke(); g.restore(); M.x = x; M.y = y; });
+      const ende = () => { if (!M.zeichnet) return; M.zeichnet = false; M.stapel.push(g.getImageData(0, 0, EI_B, EI_H)); if (M.stapel.length > 12) M.stapel.shift(); };
+      cv.addEventListener("pointerup", ende); cv.addEventListener("pointercancel", ende);
+      M.leer = leer; M.innen = innen;
+    }
+    function muster(art) {
+      const M = S.mal; if (!M) return; const g = M.g; M.innen(); g.fillStyle = g.strokeStyle = M.farbe;
+      if (art === "streifen") for (let y = 40; y < EI_H; y += 44) g.fillRect(0, y, EI_B, 16);
+      else if (art === "punkte") for (let y = 40; y < EI_H; y += 36) for (let x = (y / 36) % 2 ? 40 : 22; x < EI_B; x += 44) { g.beginPath(); g.arc(x, y, 9, 0, 7); g.fill(); }
+      else { g.lineWidth = 8; g.lineJoin = "miter"; for (let y = 50; y < EI_H; y += 52) { g.beginPath(); g.moveTo(0, y); for (let x = 0; x <= EI_B; x += 22) g.lineTo(x, y + ((x / 22) % 2 ? -14 : 14)); g.stroke(); } }
+      g.restore(); M.stapel.push(g.getImageData(0, 0, EI_B, EI_H));
+    }
+    function bildErzeugen() {
+      const M = S.mal; if (!M) return null; const g = M.g;
+      g.save(); eiPfad(g); g.lineWidth = 4; g.strokeStyle = "#5b3b1a"; g.stroke(); g.restore();
+      const kl = document.createElement("canvas"); kl.width = 110; kl.height = 140; kl.getContext("2d").drawImage(M.cv, 0, 0, 110, 140);
+      return kl.toDataURL("image/png");
+    }
+    root.addEventListener("click", e => {
+      const b = e.target.closest("[data-aktion]"); if (!b) return; const a = b.dataset.aktion;
+      if (a === "beitreten") {
+        const n = (root.querySelector("#name").value || "").trim(), c = (root.querySelector("#code").value || "").trim().toUpperCase();
+        S.joinName = n; S.joinCode = c;
+        if (!n || !c) { S.msg = "Bitte Name und Code eintragen."; kopfRender(); return; }
+        S.beitreten(c, n); return;
+      }
+      if (a === "wahl") S.senden({ t: "wahl", art: b.dataset.art });
+      else if (a === "anders") S.senden({ t: "wahl", art: "anders" });
+      else if (a === "abgabe") {
+        const v = id => { const el = aufg.querySelector("#" + id); return el ? el.value : ""; };
+        const typ = b.dataset.typ, an = typ === "satz" ? { satz: v("a-satz") } : typ === "wort" ? { wort: v("a-wort") } : typ === "reihe" ? { reihe: v("a-reihe") } : typ === "zwei" ? { x: v("a-x"), y: v("a-y") } : { reihe: v("a-reihe"), zahl: v("a-zahl") };
+        const leer = Object.values(an).some(x => !String(x).trim()); const f = aufg.querySelector(".fehlermeldung");
+        if (leer) { if (f) f.textContent = "Bitte fülle alle Felder aus."; return; }
+        S.senden({ t: "abgabe", taskId: b.dataset.id, a: an });
+      }
+      else if (a === "farbe" && S.mal) { S.mal.farbe = b.dataset.c; aufg.querySelectorAll(".farbe").forEach(x => x.classList.toggle("an", x === b)); }
+      else if (a === "dicke" && S.mal) { S.mal.dicke = Number(b.dataset.d); aufg.querySelectorAll("[data-aktion=dicke]").forEach(x => x.classList.toggle("ghost", x !== b)); }
+      else if (a === "muster") muster(b.dataset.m);
+      else if (a === "zurueck" && S.mal && S.mal.stapel.length > 1) { S.mal.stapel.pop(); S.mal.g.putImageData(S.mal.stapel[S.mal.stapel.length - 1], 0, 0); }
+      else if (a === "leeren" && S.mal) { S.mal.leer(); S.mal.stapel.push(S.mal.g.getImageData(0, 0, EI_B, EI_H)); }
+      else if (a === "fertig" && S.mal) { const bild = bildErzeugen(); S.mal = null; S.senden({ t: "mal", bild }); }
+    });
+    S.neu = () => { kopfRender(); aufgabeRender(); };
+    setInterval(() => { const st = S.stand; if (!st || !st.gestartet || st.welt.solo) return; const r = st.welt.rest - (st.pause || st.ende ? 0 : Math.floor((Date.now() - S.standZeit) / 1000)); root.querySelectorAll(".zeit").forEach(x => { x.textContent = "⏱ " + mmss(r); }); }, 1000);
+    return S;
+  }
+
+  /* =====================================================================
+     Ereignisse Leitstelle und Start
+     ===================================================================== */
+  document.addEventListener("click", e => {
+    if (ROLLE !== "lehrkraft") return;
+    const b = e.target.closest("#leit [data-aktion], #beamer [data-aktion]"); if (!b) return; const a = b.dataset.aktion;
+    if (a === "gr") { H.groesse = Number(b.dataset.g) === 4 ? 4 : 3; leitRender(); }
+    else if (a === "min") { H.minuten = Number(b.dataset.m); leitRender(); }
+    else if (a === "stufe") { H.stufe = Number(b.dataset.s); leitRender(); }
+    else if (a === "start") { H.gestartet = true; H.pause = false; teamsBilden(); alleSenden(); leitRender(); }
+    else if (a === "pause") { H.pause = !H.pause; alleSenden(); leitRender(); }
+    else if (a === "beamer") { H.beamer = !H.beamer; beamerRender(); }
+    else if (a === "neu") { if (!confirm("Neue Runde starten? Die Eierwand wird geleert und die Teams werden neu gemischt.")) return; H.runde++; H.pause = false; H.gestartet = true; teamsBilden(); alleSenden(); leitRender(); }
+  });
+  document.addEventListener("change", e => {
+    const t = e.target; if (!t) return;
+    if (t.id === "webadr") { H.webadr = t.value.trim(); try { localStorage.setItem("ow_webadr", H.webadr); } catch (x) { /* ignorieren */ } qrZeichnen(); }
+  });
+
+  (function start() {
+    if (ROLLE === "lehrkraft") {
+      (K.HTTP ? K.lanProbe() : Promise.resolve()).then(leitungStarten);
+      setInterval(tick, 1000);
+    } else {
+      const S = spielerBauen($("app"), null);
+      SCHUELER = S;
+      (K.HTTP ? K.lanProbe() : Promise.resolve()).then(() => S.neu());
+    }
+  })();
+  return { H, SP, DATEN, instanz, pruefe, hostMsg, teamsBilden, alleSenden, stand, tick, STUFEN, get S() { return SCHUELER; } };
+})();
+</script>
+</body></html>

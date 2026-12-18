@@ -4,6 +4,7 @@ Hier liegen die **Schülerdateien** der Mysteries von Bildungshexe (je Mystery e
 
 | Mystery | Ordner | Adresse |
 |---|---|---|
+| Osterwerkstatt (Klasse 6, Deutsch und Medien, Ostern) | `Osterwerkstatt/` | https://bildungshexe.github.io/Mystery/Osterwerkstatt/ |
 | Tablet-Staffel (Klasse 6, Tablet-Training) | `Tablet-Staffel/` | https://bildungshexe.github.io/Mystery/Tablet-Staffel/ |
 | Weihnachtsmysterium (Klasse 8) | `Weihnachtsmysterium/` | https://bildungshexe.github.io/Mystery/Weihnachtsmysterium/ |
 | Der Schlüssel zur Turmuhr (Advent, Klasse 8) | `Turmuhr/` | https://bildungshexe.github.io/Mystery/Turmuhr/ |
